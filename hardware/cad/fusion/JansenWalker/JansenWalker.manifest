@@ -1,0 +1,10 @@
+{
+	"autodeskProduct": "Fusion",
+	"type": "script",
+	"author": "",
+	"description": {
+		"": "Build the Jansen walker: parameters, skeleton, parts, assembly and joints."
+	},
+	"supportedOS": "windows|mac",
+	"editEnabled": true
+}

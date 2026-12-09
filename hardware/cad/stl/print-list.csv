@@ -1,0 +1,24 @@
+folder,file,quantity,material,orientation
+0-test-fits,fit_bearing.stl,1,PETG,as exported (wall slice upright)
+0-test-fits,fit_shaft.stl,1,PETG,as exported (shaft socket up)
+0-test-fits,fit_pivot.stl,1,PLA,as exported (two coupons)
+1-body,chassis.stl,1,PETG,floor down
+1-body,deck.stl,1,PETG,underside down
+1-body,battery_tray.stl,1,PETG,floor down
+1-body,motor_clamp.stl,2,PETG,flat
+2-drive,coupler.stl,4,PETG,bearing end down; motor socket up; supports under the sprocket only
+2-drive,crank.stl,4,PETG,outer face (arrow) down; sleeve up
+2-drive,pivot_post.stl,4,PETG,flange down
+2-drive,pin_spacer.stl,12,PETG,flat
+3-chain,chain_link.stl,52,PETG,spine down
+4-legs,bar_k_L.stl,2,PLA,inner face down; boss up
+4-legs,bar_k_R.stl,2,PLA,inner face down; boss up
+4-legs,bar_j.stl,4,PLA,inner face down; boss up
+4-legs,bar_f.stl,4,PLA,inner face down; bosses up
+4-legs,bar_c.stl,4,PLA,outer face down; counterbore up
+4-legs,upper_triangle_L.stl,2,PLA,outer face down
+4-legs,upper_triangle_R.stl,2,PLA,outer face down
+4-legs,lower_triangle_L.stl,2,PLA,outer face down; foot blade up
+4-legs,lower_triangle_R.stl,2,PLA,outer face down; foot blade up
+5-feet,foot_pad.stl,4,TPU,standing on its closed end
+3-chain,chain_link_plate_x26.stl,2,PETG,spine down (26 links per plate; use instead of chain_link.stl)

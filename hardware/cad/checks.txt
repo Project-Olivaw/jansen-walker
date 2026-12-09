@@ -1,0 +1,31 @@
+interference over 80 crank angles: none
+  smallest gap, bar k to post neck: 1.44 mm at 192 deg
+  smallest gap, upper to lower triangle: 2.23 mm at 12 deg
+  smallest gap, bar c to bar f: 2.13 mm at 192 deg
+  smallest gap, bar j to bar c: 8.63 mm at 192 deg
+  smallest gap, front leg to rear leg, left: 33.00 mm at 0 deg
+  smallest gap, front leg to rear leg, right: 33.00 mm at 0 deg
+  smallest gap, leg member to chassis, deck or tray: 7.00 mm at 0 deg
+  chassis            PETG x1    134439 mm3  solid 170.74 g  printed 151.22 g
+  deck               PETG x1     39615 mm3  solid  50.31 g  printed  50.31 g
+  battery_tray       PETG x1     20430 mm3  solid  25.95 g  printed  25.95 g
+  motor_clamp        PETG x2      1974 mm3  solid   2.51 g  printed   2.51 g
+  coupler            PETG x4      3998 mm3  solid   5.08 g  printed   4.43 g
+  crank              PETG x4      2822 mm3  solid   3.58 g  printed   3.26 g
+  pin_spacer         PETG x12        6 mm3  solid   0.01 g  printed   0.01 g
+  pivot_post         PETG x4      1330 mm3  solid   1.69 g  printed   1.69 g
+  chain_link         PETG x52      241 mm3  solid   0.31 g  printed   0.31 g
+  bar_k_L            PLA  x2      2730 mm3  solid   3.38 g  printed   3.38 g
+  bar_k_R            PLA  x2      2730 mm3  solid   3.38 g  printed   3.38 g
+  bar_j              PLA  x4      2555 mm3  solid   3.17 g  printed   3.17 g
+  bar_c              PLA  x4      1747 mm3  solid   2.17 g  printed   2.17 g
+  bar_f              PLA  x4      2300 mm3  solid   2.85 g  printed   2.85 g
+  upper_triangle_L   PLA  x2      5043 mm3  solid   6.25 g  printed   6.21 g
+  upper_triangle_R   PLA  x2      5043 mm3  solid   6.25 g  printed   6.21 g
+  lower_triangle_L   PLA  x2      7629 mm3  solid   9.46 g  printed   9.06 g
+  lower_triangle_R   PLA  x2      7629 mm3  solid   9.46 g  printed   9.06 g
+  foot_pad           TPU  x4      1163 mm3  solid   1.41 g  printed   1.41 g
+  printed: 399 g, centre of mass (0.7, -0.0, -11.0)
+  prompt basis (printed + motors + battery + electronics): 689 g, centre of mass (0.2, -0.0, -12.8)
+  with bearings: 750 g, centre of mass (0.1, -0.0, -11.7)
+checks took 51 s

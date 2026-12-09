@@ -1,0 +1,101 @@
+# CAD package: Jansen walker
+
+Everything here was generated in Autodesk Fusion by the scripts in [`fusion/`](fusion/) from
+[`FUSION_PROMPT.md`](FUSION_PROMPT.md). Checks, masses and the list of changes from the prompt are
+in [`CAD_REPORT.md`](CAD_REPORT.md); [`checks.txt`](checks.txt) is the raw output of the last check
+run. Nothing has been printed yet.
+
+![Walker, left side](renders/walker-side-left.png)
+
+| Folder | What is in it |
+| --- | --- |
+| [`model/`](model/) | `jansen-walker.f3d` (full Fusion design: parameters, skeleton, 25 components, joints), `walker-assembly.step`, `fit-tests.f3d` |
+| [`stl/`](stl/) | Print-ready STL files, one folder per group, each part already in its print orientation. `print-list.csv` lists quantity, material and orientation |
+| [`step/`](step/) | The same parts as STEP, same folders |
+| [`fusion/`](fusion/) | The scripts that build the design, run the checks and export |
+| [`renders/`](renders/) | Screenshots |
+
+## What to print
+
+Print the three pieces in `stl/0-test-fits/` first and tune `press`, `fit` and `pivot_bore`
+(see "After the test pieces" below).
+
+| Folder | File | Qty | Material | Way up |
+| --- | --- | --- | --- | --- |
+| `0-test-fits` | `fit_bearing`, `fit_shaft`, `fit_pivot` | 1 each | as the real part | as exported |
+| `1-body` | `chassis` | 1 | PETG | floor down |
+| | `deck` | 1 | PETG | underside down |
+| | `battery_tray` | 1 | PETG | floor down |
+| | `motor_clamp` | 2 | PETG | flat |
+| `2-drive` | `coupler` | 4 | PETG | bearing end down, motor socket up |
+| | `crank` | 4 | PETG | arrow face down |
+| | `pivot_post` | 4 | PETG | flange down |
+| | `pin_spacer` | 12 | PETG | flat |
+| `3-chain` | `chain_link_plate_x26` | 2 | PETG | spine down (or `chain_link` x 52) |
+| `4-legs` | `bar_k_L`, `bar_k_R` | 2 each | PLA | inner face down, boss up |
+| | `bar_j`, `bar_f` | 4 each | PLA | inner face down, bosses up |
+| | `bar_c` | 4 | PLA | counterbore up |
+| | `upper_triangle_L`, `upper_triangle_R` | 2 each | PLA | outer face down |
+| | `lower_triangle_L`, `lower_triangle_R` | 2 each | PLA | outer face down, foot blade up |
+| `5-feet` | `foot_pad` | 4 | TPU 95A | standing on its closed end |
+
+`_L` parts build the front-left and rear-right legs, `_R` parts the front-right and rear-left
+legs. Bars j, c and f are straight, so their left and right versions are the same shape: there is
+one file of each and four to print.
+
+Settings the design assumes: 0.4 mm nozzle, 0.2 mm layers, 4 walls, 40 % infill for PETG and PLA.
+The only part that needs supports is the coupler: 3.3 mm of support under its sprocket ring, from
+the build plate. Everything else prints without. The largest part is the chassis, 194 x 70 x 39 mm.
+
+## After the test pieces
+
+- `fit_bearing`: a 627ZZ should press into the upright wall slice by hand with firm pressure and
+  a 623ZZ into the flat eye. Too tight or loose: change `press`.
+- `fit_shaft`: the TT shaft should push into the top socket without play; the key of a printed
+  crank should enter the bottom socket. Change `fit`.
+- `fit_pivot`: press an insert into the boss coupon from its flat face, put the eye coupon on
+  (counterbore towards the collar) and fit an M3 x 8 with a washer. The eye must turn freely
+  without wobble. Change `pivot_bore` or `pivot_play`.
+
+Put the final values in `fusion/walker_params.py` (and in `../params.toml`), rebuild, re-export.
+
+## Assembly notes that are specific to this model
+
+- Heat-set inserts (52): bars j, f and k from their flat inner face; cranks from the arrow face;
+  couplers from the bearing end, through the key socket; posts from the flange end, sunk 1.5 mm;
+  chassis, deck standoffs as marked by the 4 mm holes.
+- Each pivot screw carries one M3 washer under its head: M3 x 8 at C, D and F, M3 x 12 at E,
+  M3 x 20 at the post. The washer clamps the end of the boss, not the triangle.
+- Crank pin, from the crank outward: spacer, bar k, spacer, bar j, spacer, washer, M3 x 16. The
+  washer is required: without it the screw tip reaches the chassis wall.
+- Crank axle: M3 x 20 without a washer, head in the counterbore of the crank.
+- Timing: every sprocket has a dot. Fit both chains with all four dots pointing up, then mount the
+  cranks so the arrows on one side are parallel and the two arrows of one axle point opposite ways.
+- Mount the ESP32 board in its clips with the header pins pointing up.
+- The battery slides into the tray from the rear. Thread the strap through the two floor slots and
+  over the pack before pushing the pack in; it closes under the tray.
+
+## Using the Fusion design
+
+Open `model/jansen-walker.f3d` (File > Open > Open from my computer). Drag a crank, or use
+Drive Joints on "Crank front" in small steps: one joint turns all four legs. Large jumps (more
+than about 5 degrees at once) can make Fusion's solver flip a leg into its mirrored solution; undo
+if that happens. The `skeleton` component is hidden by default; switch it on in the browser and
+change the `crank_angle` parameter to see the four constrained sketches move.
+
+Parameters are in Modify > Change Parameters. Fits, bores, thicknesses, widths and the bought-part
+sizes update the parts live. Linkage lengths and layer positions also move parts in the assembly,
+so after changing those, rebuild:
+
+1. Edit `fusion/walker_params.py`.
+2. In Fusion: Utilities > Add-Ins > Scripts and Add-Ins, press +, pick the folder
+   `fusion/JansenWalker` and run it. It creates a new design; allow about five minutes.
+3. For the checks and exports, in Fusion's Text Commands window (Python mode), or through the
+   Fusion connector:
+
+   ```python
+   import walker_state, build_walker
+   W = walker_state.W
+   print("\n".join(build_walker.checks(W)))    # interference, gaps, masses: about two minutes
+   print("\n".join(build_walker.export(W)))    # rewrites stl/, step/ and model/
+   ```
