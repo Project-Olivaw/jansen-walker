@@ -17,6 +17,8 @@ run. Nothing has been printed yet.
 
 ## What to print
 
+The order to print in, with what to check after each step, is in [`PRINT_ORDER.md`](PRINT_ORDER.md).
+
 Print the three pieces in `stl/0-test-fits/` first and tune `press`, `fit` and `pivot_bore`
 (see "After the test pieces" below).
 
@@ -82,6 +84,11 @@ Drive Joints on "Crank front" in small steps: one joint turns all four legs. Lar
 than about 5 degrees at once) can make Fusion's solver flip a leg into its mirrored solution; undo
 if that happens. The `skeleton` component is hidden by default; switch it on in the browser and
 change the `crank_angle` parameter to see the four constrained sketches move.
+
+The parts and all exported files use the robot's frame, with Z up. Fusion's view cube defaults
+to Y up, so a freshly built design lies on its side; `W.set_up(True)` stands the assembly up and
+rebuilds the joints. For a screen recording, `import walker_video; walker_video.spin()` circles
+the camera once while the legs walk (see `fusion/walker_video.py`).
 
 Parameters are in Modify > Change Parameters. Fits, bores, thicknesses, widths and the bought-part
 sizes update the parts live. Linkage lengths and layer positions also move parts in the assembly,
