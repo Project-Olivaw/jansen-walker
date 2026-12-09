@@ -1,0 +1,103 @@
+"""Manual content, first half: overview, parts, fit tests, inserts. See build_docs.py for the block types."""
+REPO = "https://github.com/Project-Olivaw/jansen-walker"
+
+# key -> (label, picture or screw length)
+CATALOG = {
+    "M3x6": ("M3 x 6", 6), "M3x8": ("M3 x 8", 8), "M3x12": ("M3 x 12", 12), "M3x16": ("M3 x 16", 16),
+    "M3x20": ("M3 x 20", 20), "washer": ("M3 washer", "washer"), "insert": ("M3 insert", "insert"),
+    "pin": ("filament pin", "pin"),
+    "627": ("627ZZ", "part-brg_627"), "623": ("623ZZ", "part-brg_623"), "motor": ("TT motor", "part-tt_motor"),
+    "chassis": ("chassis", "part-chassis"), "deck": ("deck", "part-deck"), "tray": ("battery tray", "part-battery_tray"),
+    "clamp": ("motor clamp", "part-motor_clamp"), "coupler": ("coupler", "part-coupler"), "crank": ("crank", "part-crank"),
+    "post": ("pivot post", "part-pivot_post"), "spacer": ("pin spacer", "part-pin_spacer"),
+    "link": ("chain link", "part-chain_link"), "bar_k": ("bar k", "part-bar_k_L"), "bar_j": ("bar j", "part-bar_j"),
+    "bar_c": ("bar c", "part-bar_c"), "bar_f": ("bar f", "part-bar_f"), "upper": ("upper triangle", "part-upper_triangle_L"),
+    "lower": ("lower triangle", "part-lower_triangle_L"), "pad": ("foot pad", "part-foot_pad"),
+    "l298n": ("L298N", "part-l298n"), "esp32": ("ESP32", "part-esp32"), "buck": ("5 V buck", "part-buck"),
+    "switch": ("switch", "part-switch"), "battery": ("3S battery", "part-battery"),
+}
+
+BLOCKS = [
+    ("h", "How this manual works"),
+    ("p", "Six small builds, then they go together. Do them in this order."),
+    ("img", "map", 0.74),
+    ("table", ["", "Build", "What you make"], [
+        ["**A**", "Drive unit", "2 motors, 4 couplers, 2 chains"],
+        ["**B**", "Chassis", "bearings, posts, drive unit, cranks"],
+        ["**C**", "Leg, 4 times", "2 left-hand legs, 2 right-hand legs"],
+        ["**D**", "Legs on the chassis", "the robot can walk by hand"],
+        ["**E**", "Deck", "boards, switch, wiring"],
+        ["**F**", "Battery", "tray, pack, strap"]]),
+    ("p", "In every picture the **coloured** parts are the ones you add in that step. **Pale** parts are already "
+          "there. A blue arrow shows the way a part goes on."),
+    ("screws",),
+    ("h", "Parts"),
+    ("p", "Printed parts. The number is how many you need. Files and print settings: "
+          "[`hardware/cad/PRINT_ORDER.md`](../../hardware/cad/PRINT_ORDER.md)."),
+    ("parts", [(1, "chassis"), (1, "deck"), (1, "tray"), (2, "clamp"), (4, "coupler"), (4, "crank"), (4, "post"),
+               (12, "spacer"), (52, "link"), (4, "bar_k"), (4, "bar_j"), (4, "bar_c"), (4, "bar_f"), (4, "upper"),
+               (4, "lower"), (4, "pad")]),
+    ("note", "Bar k and both triangles come in two hands: print 2 of the `_L` file and 2 of the `_R` file. "
+             "Bars j, c and f are the same for both hands."),
+    ("p", "Bought parts."),
+    ("parts", [(4, "627"), (8, "623"), (2, "motor"), (1, "l298n"), (1, "esp32"), (1, "buck"), (1, "switch"), (1, "battery")]),
+    ("table", ["Hardware", "Qty", "Where"], [
+        ["M3 x 20", "8", "4 crank axles, 4 pivot posts"],
+        ["M3 x 16", "4", "4 crank pins"],
+        ["M3 x 12", "8", "4 pivots E, 4 motor clamp screws"],
+        ["M3 x 8", "28", "12 pivots C, D, F; 8 post flanges; 4 deck; 4 battery tray"],
+        ["M3 x 6", "4", "L298N"],
+        ["M3 washer", "24", "6 per leg"],
+        ["M3 heat-set insert", "52", "see Inserts"],
+        ["1.75 mm filament", "52 x 10 mm", "chain pins"],
+        ["20 mm hook-and-loop strap", "1", "battery"]]),
+    ("p", "Tools: 2 mm hex key, soldering iron for the inserts, calipers, flush cutters, a small vice or clamp."),
+
+    ("h", "Fit tests"),
+    ("p", "Three small prints that tell you if your printer makes holes the right size, before you print "
+          "109 pieces that depend on them. Nothing else gets built onto them: test, write down the result, keep them."),
+    ("step", "T1", "Bearing seats", "`fit_bearing`, PETG", [(1, "627"), (1, "623")], "fit-bearing",
+     "Push the 627ZZ into the upright square and the 623ZZ into the flat ring. Use your thumb, square to the hole. "
+     "If it needs more, squeeze it in a vice with something flat on the **outer** ring. Never hammer.", 6.2),
+    ("good", "**Good:** it goes in with a firm push and stops flush against the lip. It does not fall out when you "
+             "shake the piece. The inner ring still spins freely with a finger. No cracks or white marks in the plastic. "
+             "A tight bearing that stays put is the result you want."),
+    ("table", ["If", "Then", "Change in `walker_params.py`"], [
+        ["it drops in, falls out, or the outer ring turns in the seat", "too loose", "`press` from 0.05 to 0.10 (then 0.15)"],
+        ["it will not go in by vice, the plastic cracks, or the bearing feels rough afterwards", "too tight", "`press` from 0.05 to 0.00"]]),
+    ("note", "Why the big seat stands upright: in the chassis it prints the same way, with its axis lying down, so the "
+             "hole comes out very slightly oval. The test piece copies that. To get a bearing back out, push it from behind "
+             "through the small hole."),
+    ("step", "T2", "Motor shaft socket", "`fit_shaft`, PETG", [(1, "motor")], "fit-shaft",
+     "Push the top of the piece (the hole with two flats) onto the TT motor shaft. The bottom hole is for the key of a "
+     "printed crank: try that once the first crank is printed.", 4.6),
+    ("good", "**Good:** it pushes on by hand and you cannot twist it on the shaft. No wobble."),
+    ("table", ["If", "Then", "Change"], [
+        ["it rocks or twists on the shaft", "too loose", "`fit` from 0.15 to 0.10"],
+        ["it will not go on by hand", "too tight", "`fit` from 0.15 to 0.20"]]),
+    ("step", "T3", "A leg pivot", "`fit_pivot`, PLA, two pieces", [(1, "insert"), (1, "washer"), (1, "M3x8")], "fit-pivot-2",
+     "Melt the insert into the piece with the pin, from its flat face, until it is flush. Put the ring piece on the "
+     "pin with its wide recess down. Add the washer and the screw and tighten.", 6.0),
+    ("good", "**Good:** with the screw tight the ring still turns freely, and it does not rock from side to side."),
+    ("table", ["If", "Then", "Change"], [
+        ["the ring locks when you tighten the screw", "pin too short", "`pivot_play` from 0.2 to 0.3"],
+        ["the ring is stiff even without the screw", "hole too small", "`pivot_bore` from 6.3 to 6.4"],
+        ["the ring rocks or rattles", "hole too big", "`pivot_bore` from 6.3 to 6.2"]]),
+    ("note", "After changing a number: rebuild and re-export ([`hardware/cad/README.md`](../../hardware/cad/README.md)), "
+             "then reprint only the test piece that failed."),
+
+    ("h", "Inserts"),
+    ("p", "52 M3 heat-set inserts. Set them all before you build. Soldering iron at about 220 C for PLA and 240 C for "
+          "PETG, push straight and slowly, stop when the insert is flush."),
+    ("imgs", [("ins-bar-j", "bar j: 1, flat face, x 4"), ("ins-bar-f", "bar f: 2, flat face, x 4"),
+              ("ins-bar-k", "bar k: 1, flat face, x 4")], 3),
+    ("imgs", [("ins-crank", "crank: 1, arrow face, x 4"), ("ins-coupler", "coupler: 1, inside the key socket, x 4"),
+              ("ins-post", "post: 1, flange end, 1.5 mm below flush, x 4")], 3),
+    ("imgs", [("ins-chassis-top", "chassis: 4 deck, 4 motor clamp, 4 post holes on each side wall"),
+              ("ins-chassis-under", "chassis, underside: 4 battery tray")], 2),
+    ("imgs", [("ins-deck", "deck: 4 for the L298N")], 1),
+    ("table", ["Part", "Each", "Parts", "Inserts"], [
+        ["bar j", "1", "4", "4"], ["bar f", "2", "4", "8"], ["bar k", "1", "4", "4"], ["crank", "1", "4", "4"],
+        ["coupler", "1", "4", "4"], ["pivot post", "1", "4", "4"], ["chassis", "20", "1", "20"], ["deck", "4", "1", "4"],
+        ["**Total**", "", "", "**52**"]]),
+]
