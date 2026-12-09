@@ -9,8 +9,17 @@ report are in [`hardware/cad/`](hardware/cad/). Nothing has been printed or run.
 geometry is checked by the script in `sim/` and again in the CAD; every dimension of a bought part
 is still a typical value marked `[measure]`.
 
+## Building one
+
+Follow the **assembly manual**: [read it on GitHub](docs/manual/README.md) or download the
+[PDF](docs/manual/jansen-walker-assembly-manual.pdf) (23 pages). It covers the three fit-test
+prints, where the 52 inserts go, six step-by-step builds with pictures, the wiring and the first run.
+
+<p align="center"><a href="docs/manual/README.md"><img src="docs/manual/img/map.png" width="520" alt="The six builds of the assembly manual"></a></p>
+
 | File | What it is |
 | --- | --- |
+| [`docs/manual/`](docs/manual/README.md) | Assembly manual with step pictures, fit tests and wiring ([PDF](docs/manual/jansen-walker-assembly-manual.pdf)) |
 | [`docs/reverse-engineering.md`](docs/reverse-engineering.md) | How the reference robot works and what this version changes |
 | [`hardware/params.toml`](hardware/params.toml) | Single source of truth for dimensions, parts and masses |
 | [`hardware/bom.md`](hardware/bom.md) | Parts, driver choice, fastener counts |
