@@ -1,5 +1,5 @@
 """Read the STEP assembly; write one mesh per occurrence in assembled position."""
-import sys, json
+import json, os, sys
 import numpy as np
 import pyvista as pv
 from OCP.STEPCAFControl import STEPCAFControl_Reader
@@ -18,6 +18,7 @@ from OCP.TopoDS import TopoDS
 from OCP.IFSelect import IFSelect_RetDone
 
 src, out = sys.argv[1], sys.argv[2]
+os.makedirs(out, exist_ok=True)
 doc = TDocStd_Document(TCollection_ExtendedString("x"))
 r = STEPCAFControl_Reader(); r.SetNameMode(True)
 assert r.ReadFile(src) == IFSelect_RetDone

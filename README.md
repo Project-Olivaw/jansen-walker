@@ -20,6 +20,7 @@ prints, where the 52 inserts go, six step-by-step builds with pictures, the wiri
 | File | What it is |
 | --- | --- |
 | [`docs/manual/`](docs/manual/README.md) | Assembly manual with step pictures, fit tests and wiring ([PDF](docs/manual/jansen-walker-assembly-manual.pdf)) |
+| [`video/`](video/README.md) | The YouTube build tutorial as a Remotion project: storyboard, shot list, overlays, thumbnail. Current render: [`video/dist/jansen-walker-tutorial.mp4`](video/dist/jansen-walker-tutorial.mp4) (placeholders until the footage is in) |
 | [`docs/reverse-engineering.md`](docs/reverse-engineering.md) | How the reference robot works and what this version changes |
 | [`hardware/params.toml`](hardware/params.toml) | Single source of truth for dimensions, parts and masses |
 | [`hardware/bom.md`](hardware/bom.md) | Parts, driver choice, fastener counts |

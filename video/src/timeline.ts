@@ -1,0 +1,85 @@
+/**
+ * The whole video as data. A `slot` is a piece of your footage: it shows a placeholder until
+ * footage/<id>.mp4 exists. A `card` is drawn in code. Build steps come from the assembly manual
+ * (docs/manual/steps.json), so the video and the manual cannot drift apart.
+ *
+ * To finish the edit: drop clips into footage/, run `pnpm sync`, then set `in` / `out` (seconds
+ * inside the clip) on a slot here to trim it.
+ */
+import stepsJson from "../../docs/manual/steps.json";
+import { C } from "./kit/theme";
+import { Seg, Step, card, slot, stepSegments } from "./kit/types";
+
+/** What to film and what to say for each manual step. Steps not listed are left out of the video. */
+const SHOTS: Record<string, [film: string, say: string]> = {
+  T1: ["Press the 627ZZ into the test piece by thumb, shake it, spin the inner ring", "Before the big prints, three small tests. A bearing should press in by hand, and stay."],
+  T2: ["Push the test piece onto the motor shaft, try to twist it", "The coupler test goes on the motor shaft with no wobble."],
+  T3: ["Insert, ring piece, washer, screw; then spin the ring with a finger", "And the pivot must still spin with the screw tight."],
+  A1: ["Top view: push a coupler onto each end of one motor", "Start with the drive. A coupler on each end of both motors."],
+  A2: ["Close-up: join four or five links with filament pins, then show a finished strip", "Twenty-six links per chain, pinned with bits of filament."],
+  A3: ["Top view: motors 64 mm apart, dots up, wrap the chain and push in the last pin", "Dots up, chain on, last pin in."],
+  B1: ["Press one bearing into the wall from the inside, then show all four", "Four big bearings go in from the inside."],
+  B2: ["Post into its pocket, two screws, from the side", ""],
+  B3: ["Lower the whole drive unit into the tub in one move", "The whole drive unit drops in as one piece."],
+  B4: ["Clamps on, four screws, top view", ""],
+  B5: ["Crank through the bearing, long screw in, from the side", "A crank on each corner, keyed into its coupler."],
+  B6: ["Top view of the four cranks, point at the arrows with a finger", "Check the arrows: left side back, right side forward."],
+  C1: ["Press the small bearings into bar k and bar j", "Now a leg. Small bearings first."],
+  C2: ["Bar c drops on the pin of bar k", ""],
+  C3: ["Lower triangle on, washers, long screw at E, short at F", "Each joint is a pin, a washer and one screw."],
+  C4: ["Upper triangle on, two screws", ""],
+  C5: ["Slide the TPU pad on, then fold the finished leg by hand", "Fold it by hand. Every joint must move freely. Then make three more."],
+  D1: ["Slide a leg onto its post, from the side", "Legs go on a post and a crank pin."],
+  D2: ["Washer and long screw into the post", ""],
+  D3: ["Close-up of the stack: spacer, bar k, spacer, bar j, spacer, washer, screw", "This order matters. Do not forget the washer."],
+  D4: ["All four legs on. Turn one crank slowly by hand, wide shot", "Turn one crank, and all four legs walk."],
+  E1: ["Boards onto the deck, top view", "Electronics: an ESP32, an L298N and a five volt converter."],
+  E2: ["Deck onto the chassis, four screws", ""],
+  F1: ["Robot on its back, tray on, four screws", ""],
+  F2: ["Battery slides in from the rear, strap closed", "Battery in. That is the build."],
+};
+
+/** Trims for step clips once the footage exists: seconds inside the clip. Example: a1: { in: 2, out: 14 }. */
+const TRIMS: Record<string, { in?: number; out?: number; mute?: boolean }> = {};
+
+const CHAPTER: Record<string, [name: string, makes: string]> = {
+  T: ["Fit tests", "three small prints first"],
+  A: ["Drive unit", "2 motors, 4 couplers, 2 chains"],
+  B: ["Chassis", "bearings, posts, drive unit, cranks"],
+  C: ["Leg", "build it four times"],
+  D: ["Legs on", "now it walks by hand"],
+  E: ["Deck", "boards, switch, wiring"],
+  F: ["Battery", "tray, pack, strap"],
+};
+
+const builds = stepSegments(stepsJson as Step[], {
+  shots: SHOTS,
+  chapters: CHAPTER,
+  noCard: ["T"],
+  trims: TRIMS,
+  after: {
+    T3: [slot({ id: "inserts", chapter: "Inserts", badge: "52", title: "Heat-set inserts", pic: "ins-bar-f", film: "Soldering iron pushing one insert into a bar, close-up", say: "Fifty-two heat-set inserts. Set them all before you build." })],
+    E1: [
+      card("wiring", "Deck", "pairs", "Wiring", "", 14, "Six signal wires, and power through one switch. The table is in the manual.", {
+        pairs: {
+          left: "ESP32",
+          right: "L298N",
+          rows: [["GPIO 22", "ENA", C.yellow], ["GPIO 16", "IN1", C.blue], ["GPIO 17", "IN2", C.blue], ["GPIO 23", "ENB", C.yellow], ["GPIO 18", "IN3", C.green], ["GPIO 19", "IN4", C.green]],
+          note: "Battery → switch → L298N 12V and the 5 V buck · buck → ESP32 VIN and L298N 5V · all grounds together",
+        },
+      }),
+    ],
+  },
+});
+
+export const TIMELINE: Seg[] = [
+  slot({ id: "hook", chapter: "Intro", badge: "", title: "", secs: 12, film: "The finished robot walking across the floor. Low angle, side on, your best 12 seconds", say: "This robot walks with two cheap motors and no servos. Here is how to build it." }),
+  card("title", "Intro", "title", "Jansen Walker", "Full build guide", 5),
+  card("how", "How it works", "how", "How it works", "", 22, "Each leg is a Jansen linkage: one turn of the crank is one step. Two chains tie front and rear together, so diagonal legs always move as a pair."),
+  card("parts", "Parts", "parts", "What you need", "109 printed pieces", 12, "A hundred and nine printed pieces, twelve bearings, two TT motors, an ESP32 and an L298N. Files and the manual are free, link below."),
+  slot({ id: "print", chapter: "Parts", badge: "", title: "Printing", film: "Printer timelapse, or the bed full of orange leg parts", say: "Legs in PLA, body in PETG, feet in TPU. Only the couplers need supports." }),
+  ...builds,
+  slot({ id: "run-air", chapter: "First walk", badge: "", title: "First run", film: "Robot on a box, feet in the air, legs walking under power. Phone with the app in frame if you can", say: "First run with the feet in the air. If the motors only hum, swap the wires of one motor." }),
+  slot({ id: "run-floor", chapter: "First walk", badge: "", title: "", secs: 14, film: "First steps on the floor: a wide shot, then one low close shot of the feet", say: "And it walks." }),
+  card("end", "First walk", "end", "Build your own", "", 10, "Everything is on GitHub: models, manual, firmware and the app. If you build one, show me."),
+];

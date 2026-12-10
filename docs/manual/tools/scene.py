@@ -1,27 +1,22 @@
+# Olivaw makerkit file. Do not edit it in a project: change it in olivaw-makerkit and run `kit apply`.
 """Loads the meshes and draws one manual picture: placed parts pale, new parts in colour, lifted
 off along the way they go on, with arrows and labels drawn on top."""
 import fnmatch, json, os
 import numpy as np
 import pyvista as pv
 from PIL import Image, ImageDraw, ImageFont
-import hardware as hw
+import project
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, "..", "latex", "fonts", "SourceSansPro-Bold.otf")
 SS = 2                                   # render at twice the size, then scale down
 BLUE, INK = (31, 95, 191), (30, 40, 48)
 
-# colour by name prefix; first match wins. Screw colours code the length (see the legend page).
-COLORS = [
-    ("scr6_", "#d84f9f"), ("scr8_", "#2f7de1"), ("scr12_", "#2e9e4f"), ("scr16_", "#f0a500"),
-    ("scr20_", "#d7263d"), ("wsh", "#e9edf1"), ("ins_", "#d9a514"),
-    ("chassis", "#8d99a6"), ("deck", "#a7b2bd"), ("battery_tray", "#6f7c89"), ("motor_clamp", "#56636f"),
-    ("tt_motor", "#f2c230"), ("tt_shaft", "#fbfbfb"), ("brg_", "#cfd6dc"),
-    ("coupler", "#3b4652"), ("crank", "#3b4652"), ("pivot_post", "#3b4652"), ("pin_spacer", "#35b6c9"),
-    ("chain_link", "#e8622a"), ("chain_pin", "#fbfbfb"),
-    ("bar_", "#3b4652"), ("upper_triangle", "#f28c28"), ("lower_triangle", "#f5a54a"), ("foot_pad", "#22272c"),
-    ("pcb_l298n", "#c0392b"), ("pcb_esp32", "#22272c"), ("pcb_buck", "#2f7de1"), ("blk_", "#aab3bb"),
-    ("trm_", "#2f7de1"), ("hdr_", "#22272c"), ("swt_", "#22272c"), ("bat_", "#3a66c4"),
+# Colour by name prefix; first match wins. A project's own list (project.COLORS) is searched first.
+# Screw colours code the length (the legend page of the manual explains it).
+COLORS = list(getattr(project, "COLORS", [])) + [
+    ("scr6_", "#d84f9f"), ("scr8_", "#2f7de1"), ("scr10_", "#7a52c7"), ("scr12_", "#2e9e4f"), ("scr16_", "#f0a500"),
+    ("scr20_", "#d7263d"), ("wsh", "#e9edf1"), ("ins_", "#d9a514"), ("nut_", "#aab3bb"), ("brg_", "#cfd6dc"),
 ]
 
 
@@ -33,13 +28,14 @@ def color_of(name):
 
 
 def load(meshdir):
-    """name -> mesh for every part of the STEP file plus the generated hardware."""
+    """name -> mesh for every part of the STEP file, plus whatever project.extra_parts() adds
+    (screws, boards and other bought parts the STEP file does not carry)."""
     parts = {}
     for e in json.load(open(os.path.join(meshdir, "index.json"))):
         parts[e["name"]] = pv.read(os.path.join(meshdir, e["file"]))
-    for leg in hw.LEGS:
-        parts.update(hw.leg_hardware(leg))
-    parts.update(hw.body_hardware())
+    extra = getattr(project, "extra_parts", None)
+    if extra:
+        parts.update(extra(parts))
     return parts
 
 

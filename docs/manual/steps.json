@@ -1,0 +1,267 @@
+[
+ {
+  "id": "T1",
+  "title": "Bearing seats",
+  "tag": "`fit_bearing`, PETG",
+  "need": [
+   "1 x 627ZZ",
+   "1 x 623ZZ"
+  ],
+  "img": "fit-bearing",
+  "text": "Push the 627ZZ into the upright square and the 623ZZ into the flat ring. Use your thumb, square to the hole. If it needs more, squeeze it in a vice with something flat on the **outer** ring. Never hammer."
+ },
+ {
+  "id": "T2",
+  "title": "Motor shaft socket",
+  "tag": "`fit_shaft`, PETG",
+  "need": [
+   "1 x TT motor"
+  ],
+  "img": "fit-shaft",
+  "text": "Push the top of the piece (the hole with two flats) onto the TT motor shaft. The bottom hole is for the key of a printed crank: try that once the first crank is printed."
+ },
+ {
+  "id": "T3",
+  "title": "A leg pivot",
+  "tag": "`fit_pivot`, PLA, two pieces",
+  "need": [
+   "1 x M3 insert",
+   "1 x M3 washer",
+   "1 x M3 x 8"
+  ],
+  "img": "fit-pivot-2",
+  "text": "Melt the insert into the piece with the pin, from its flat face, until it is flush. Put the ring piece on the pin with its wide recess down. Add the washer and the screw and tighten."
+ },
+ {
+  "id": "A1",
+  "title": "Couplers on a motor",
+  "tag": "x 2",
+  "need": [
+   "1 x TT motor",
+   "2 x coupler"
+  ],
+  "img": "a1",
+  "text": "Push a coupler onto each end of the shaft."
+ },
+ {
+  "id": "A2",
+  "title": "Two chains",
+  "tag": "x 2",
+  "need": [
+   "26 x chain link",
+   "26 x filament pin"
+  ],
+  "img": "a2",
+  "text": "Join 26 links with filament pins. Leave each chain open for now."
+ },
+ {
+  "id": "A3",
+  "title": "Close the chains",
+  "tag": "",
+  "need": [],
+  "img": "a3",
+  "text": "Lay the motors 64 mm apart, shaft to shaft, cans pointing out. Turn every sprocket so its dot is up. Wrap each chain round two sprockets and push in the last pin."
+ },
+ {
+  "id": "B1",
+  "title": "Bearings",
+  "tag": "",
+  "need": [
+   "4 x 627ZZ"
+  ],
+  "img": "b1",
+  "text": "Press them in from the inside until they stop."
+ },
+ {
+  "id": "B2",
+  "title": "Pivot posts",
+  "tag": "both sides",
+  "need": [
+   "4 x pivot post",
+   "8 x M3 x 8"
+  ],
+  "img": "b2",
+  "text": "Flange into the pocket in the wall. Two screws each, no washers."
+ },
+ {
+  "id": "B3",
+  "title": "Drive unit in",
+  "tag": "",
+  "need": [],
+  "img": "b3",
+  "text": "Lower the drive unit into the tub. Squeeze each pair of couplers towards its motor so they pass between the bearings."
+ },
+ {
+  "id": "B4",
+  "title": "Motor clamps",
+  "tag": "",
+  "need": [
+   "2 x motor clamp",
+   "4 x M3 x 12"
+  ],
+  "img": "b4",
+  "text": "One clamp over each gearbox."
+ },
+ {
+  "id": "B5",
+  "title": "Cranks",
+  "tag": "both sides",
+  "need": [
+   "4 x crank",
+   "4 x M3 x 20"
+  ],
+  "img": "b5",
+  "text": "Sleeve through the bearing, key into the coupler, screw through the crank. No washer."
+ },
+ {
+  "id": "B6",
+  "title": "Check the timing",
+  "tag": "",
+  "need": [],
+  "img": "b6",
+  "text": "Seen from above: left cranks point back, right cranks point forward. If a crank is wrong, take it off and put it back half a turn round."
+ },
+ {
+  "id": "C1",
+  "title": "Bearings",
+  "tag": "",
+  "need": [
+   "1 x bar k",
+   "1 x bar j",
+   "2 x 623ZZ"
+  ],
+  "img": "c1",
+  "text": "Press a 623ZZ into the big eye of bar k and of bar j."
+ },
+ {
+  "id": "C2",
+  "title": "Bar c on bar k",
+  "tag": "",
+  "need": [
+   "1 x bar c"
+  ],
+  "img": "c2",
+  "text": "Bar k with its pin up. Bar c goes on the pin, recess down."
+ },
+ {
+  "id": "C3",
+  "title": "Lower triangle",
+  "tag": "",
+  "need": [
+   "1 x bar f",
+   "1 x lower triangle",
+   "2 x M3 washer",
+   "1 x M3 x 12",
+   "1 x M3 x 8"
+  ],
+  "img": "c3",
+  "text": "Lay bar f beside, pins up. The triangle goes on pin E and on one pin of bar f, recesses down. Long screw at E, short screw at F."
+ },
+ {
+  "id": "C4",
+  "title": "Upper triangle",
+  "tag": "",
+  "need": [
+   "1 x upper triangle",
+   "2 x M3 washer",
+   "2 x M3 x 8"
+  ],
+  "img": "c4",
+  "text": "Bar j beside, pin up. The triangle goes on the free pin of bar f and on the pin of bar j."
+ },
+ {
+  "id": "C5",
+  "title": "Foot pad",
+  "tag": "",
+  "need": [
+   "1 x foot pad"
+  ],
+  "img": "c5",
+  "text": "Slide the pad onto the foot rail."
+ },
+ {
+  "id": "D1",
+  "title": "Leg on the post",
+  "tag": "",
+  "need": [],
+  "img": "d1",
+  "text": "Slide the free ends of bar c and the upper triangle onto the post."
+ },
+ {
+  "id": "D2",
+  "title": "Post screw",
+  "tag": "",
+  "need": [
+   "1 x M3 washer",
+   "1 x M3 x 20"
+  ],
+  "img": "d2",
+  "text": "Washer, then the screw into the end of the post."
+ },
+ {
+  "id": "D3",
+  "title": "Crank pin",
+  "tag": "",
+  "need": [
+   "3 x pin spacer",
+   "1 x M3 washer",
+   "1 x M3 x 16"
+  ],
+  "img": "d3",
+  "text": "Stack in this order, then screw into the crank. Do not leave out the washer."
+ },
+ {
+  "id": "D4",
+  "title": "All four legs",
+  "tag": "x 4",
+  "need": [],
+  "img": "d4",
+  "text": "Left-hand legs (L) go front-left and rear-right. Right-hand legs (R) go front-right and rear-left."
+ },
+ {
+  "id": "E1",
+  "title": "Boards",
+  "tag": "",
+  "need": [
+   "1 x deck",
+   "1 x L298N",
+   "4 x M3 x 6",
+   "1 x ESP32",
+   "1 x 5 V buck",
+   "1 x switch"
+  ],
+  "img": "e1",
+  "text": "L298N on its four standoffs. ESP32 and buck click into their clips, ESP32 pins up. Switch into its cut-out."
+ },
+ {
+  "id": "E2",
+  "title": "Deck on",
+  "tag": "",
+  "need": [
+   "4 x M3 x 8"
+  ],
+  "img": "e2",
+  "text": "Motor wires up to the L298N, then four screws in the corners."
+ },
+ {
+  "id": "F1",
+  "title": "Battery tray",
+  "tag": "",
+  "need": [
+   "1 x battery tray",
+   "4 x M3 x 8"
+  ],
+  "img": "f1",
+  "text": "Robot on its back. Four screws."
+ },
+ {
+  "id": "F2",
+  "title": "Battery",
+  "tag": "",
+  "need": [
+   "1 x 3S battery"
+  ],
+  "img": "f2",
+  "text": "Thread the strap through the two slots in the tray floor. Slide the pack in from the rear and close the strap."
+ }
+]

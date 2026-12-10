@@ -48,7 +48,8 @@ def fit_parts(P, stl):
     return F
 
 
-def render(P, out, stl):
+def render(P, out, root):
+    stl = os.path.join(root, "hardware", "cad", "stl")
     o = lambda n: os.path.join(out, n + ".png")
     shot(P, o("hero"), old="*", pale=False, view=(1, -1.3, 0.7), size=(1700, 1250))
     shot(P, o("hero-side"), old="*", pale=False, view=(0.02, 1, 0.12), size=(1700, 1000))

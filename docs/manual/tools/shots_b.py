@@ -8,7 +8,8 @@ MIRROR = (np.diag([-1.0, 1, 1, 1]) @ np.array(BENCH, float)).tolist()
 E0 = (0, 0, 0)
 
 
-def render(P, out, stl):
+def render(P, out, root):
+    stl = os.path.join(root, "hardware", "cad", "stl")
     o = lambda n: os.path.join(out, n + ".png")
     L = P["_legs"]
     top, left = (1, -1.3, 1.1), (1, 1.5, 0.9)

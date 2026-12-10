@@ -1,14 +1,8 @@
+% Olivaw makerkit file. Do not edit it in a project: change it in olivaw-makerkit and run `kit apply`.
 % Settings for the assembly manual. Same look as the monitor stand build guide.
 
-% --- Metadata ---------------------------------------------------------------------------------
-\newcommand\guidetitle{Jansen Walker}
-\newcommand\guideshort{Assembly manual}
-\newcommand\guidesubtitle{A four-leg walker with Jansen-linkage legs, two TT motors and two printed chains}
-\newcommand\guideauthor{Juan Manuel Young Hoyos}
-\newcommand\guidehandle{@Youngermaster}
-\newcommand\guideversion{1.0}
-\newcommand\placeanddate{Medellín, December 2026}
-\newcommand\repourl{https://github.com/Project-Olivaw/jansen-walker}
+% --- Metadata: General/Meta.tex is generated from tools/project.py -----------------------------
+\input{General/Meta}
 
 % --- Colours ----------------------------------------------------------------------------------
 \definecolor{StandBlue}{HTML}{1F5FBF}
@@ -27,6 +21,7 @@
 % screw lengths, the same colours as in the pictures (tools/scene.py)
 \definecolor{Scr6}{HTML}{D84F9F}
 \definecolor{Scr8}{HTML}{2F7DE1}
+\definecolor{Scr10}{HTML}{7A52C7}
 \definecolor{Scr12}{HTML}{2E9E4F}
 \definecolor{Scr16}{HTML}{F0A500}
 \definecolor{Scr20}{HTML}{D7263D}
@@ -38,7 +33,7 @@
 \hypersetup{
     colorlinks = true, linkcolor = StandBlueDark, urlcolor = StandBlueDark, citecolor = StandBlueDark,
     pdftitle = {\guidetitle\ - Assembly manual}, pdfsubject = {\guidesubtitle}, pdfauthor = {\guideauthor},
-    pdfkeywords = {3D printing, Jansen linkage, walking robot, ESP32, heat-set inserts}, bookmarksnumbered = true,
+    pdfkeywords = {\guidekeywords}, bookmarksnumbered = true,
 }
 \urlstyle{same}
 
@@ -169,15 +164,6 @@
   {\heavyfont\large #1\,{\small\color{StandMuted}×}}\enskip{\small #3}\end{minipage}\hfill}
 
 % Screw key, drawn at real size.
-\newcommand{\screwlegend}{\begin{nota}
-  \textbf{Screws are colour-coded by length} in the pictures (the real ones are all the same colour).
-  They are drawn here at real size: hold a screw against the page.\par\vspace{6pt}
-  \begin{tabular}{@{}l@{\hspace{1.5em}}l@{\hspace{2.5em}}l@{\hspace{1.5em}}l@{}}
-    \screwpic{6}{Scr6} & M3\,×\,6 & \screwpic{16}{Scr16} & M3\,×\,16 \\[3pt]
-    \screwpic{8}{Scr8} & M3\,×\,8 & \screwpic{20}{Scr20} & M3\,×\,20 \\[3pt]
-    \screwpic{12}{Scr12} & M3\,×\,12 & \washerpic\quad\insertpic\quad\pinpic & washer, insert, chain pin \\
-  \end{tabular}\end{nota}}
-
 \newcommand{\code}[1]{\texttt{#1}}
 \DeclareUrlCommand\ruta{\urlstyle{tt}}
 \newcommand{\piece}[1]{\textbf{\color{StandBlueDark}#1}}
