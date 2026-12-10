@@ -28,6 +28,7 @@ prints, where the 52 inserts go, six step-by-step builds with pictures, the wiri
 | [`hardware/cad/README.md`](hardware/cad/README.md) | The CAD package: model, STL and STEP folders, what to print and how |
 | [`hardware/cad/CAD_REPORT.md`](hardware/cad/CAD_REPORT.md) | Checks, masses, and what the CAD changed from the prompt |
 | [`sim/`](sim/) | Leg kinematics, clearances, torque estimate |
+| [`docs/papers/`](docs/papers/README.md) | Reading list of related papers and projects |
 
 ## Order of work
 
