@@ -31,9 +31,24 @@ BLOCKS = [
     ("p", "In every picture the **coloured** parts are the ones you add in that step. **Pale** parts are already "
           "there. A blue arrow shows the way a part goes on."),
     ("screws",),
+    ("h", "How it walks"),
+    ("p", "Each leg is a Jansen linkage: one crank turning a full circle moves the foot along a flat path on the "
+          "ground and a raised one back. One turn of the crank is one step of 63 mm, and the foot lifts 22.5 mm "
+          "on the way back. The figure is the front-left leg on a bench, its foot path drawn from `sim/linkage.py`."),
+    ("img", "fig-linkage", 0.7),
+    ("p", "The two motors are tied together. Each one turns an axle, and a printed chain on each side links the "
+          "front axle to the rear one, so all four cranks turn as one. On each axle the left and right cranks point "
+          "opposite ways; front and rear cranks on the same side point the same way. That puts diagonal legs in step: "
+          "the robot trots."),
+    ("img", "fig-drivetrain", 0.7),
     ("h", "Parts"),
     ("p", "Printed parts. The number is how many you need. Files and print settings: "
           "[`hardware/cad/PRINT_ORDER.md`](../../hardware/cad/PRINT_ORDER.md)."),
+    ("table", ["Spool", "Parts"], [
+        ["white PETG", "chassis, deck, battery tray"],
+        ["black PETG", "couplers, cranks, pivot posts, pin spacers, chain links, motor clamps"],
+        ["orange PLA+", "bars k, j, c, f and both triangles"],
+        ["black TPU 95A", "foot pads"]]),
     ("parts", [(1, "chassis"), (1, "deck"), (1, "tray"), (2, "clamp"), (4, "coupler"), (4, "crank"), (4, "post"),
                (12, "spacer"), (52, "link"), (4, "bar_k"), (4, "bar_j"), (4, "bar_c"), (4, "bar_f"), (4, "upper"),
                (4, "lower"), (4, "pad")]),
@@ -51,7 +66,8 @@ BLOCKS = [
         ["M3 heat-set insert", "52", "see Inserts"],
         ["1.75 mm filament", "52 x 10 mm", "chain pins"],
         ["20 mm hook-and-loop strap", "1", "battery"]]),
-    ("p", "Tools: 2 mm hex key, soldering iron for the inserts, calipers, flush cutters, a small vice or clamp."),
+    ("p", "Tools: 2 mm hex key, soldering iron for the inserts and the wiring, multimeter (to set the buck to 5.0 V), "
+          "wire stripper, calipers, flush cutters, a small vice or clamp."),
 
     ("h", "Fit tests"),
     ("p", "Three small prints that tell you if your printer makes holes the right size, before you print "

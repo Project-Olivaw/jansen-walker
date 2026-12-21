@@ -24,15 +24,21 @@ FACTS = [("Pieces", "109 printed (PETG, PLA, TPU), 12 bearings, 52 screws")]    
 CONTENT_MODULES = ["content_a", "content_b"]
 SHOT_MODULES = ["shots_a", "shots_b"]
 
-# part-name prefix -> colour, first match wins (screws, washers, inserts and bearings come from the kit)
+# part-name prefix -> colour, first match wins (screws, washers, inserts and bearings come from the kit).
+# Printed parts take the brand's spool colours (olivaw-makerkit/docs/brand.md, section 5): white body,
+# orange legs, black for what turns (drive, cranks, posts, chains), black TPU feet. Bought parts keep
+# their own colours as finish names (kit_colors.FINISHES).
 COLORS = [
-    ("chassis", "#8d99a6"), ("deck", "#a7b2bd"), ("battery_tray", "#6f7c89"), ("motor_clamp", "#56636f"),
-    ("tt_motor", "#f2c230"), ("tt_shaft", "#fbfbfb"),
-    ("coupler", "#3b4652"), ("crank", "#3b4652"), ("pivot_post", "#3b4652"), ("pin_spacer", "#35b6c9"),
-    ("chain_link", "#e8622a"), ("chain_pin", "#fbfbfb"),
-    ("bar_", "#3b4652"), ("upper_triangle", "#f28c28"), ("lower_triangle", "#f5a54a"), ("foot_pad", "#22272c"),
-    ("pcb_l298n", "#c0392b"), ("pcb_esp32", "#22272c"), ("pcb_buck", "#2f7de1"), ("blk_", "#aab3bb"),
-    ("trm_", "#2f7de1"), ("hdr_", "#22272c"), ("swt_", "#22272c"), ("bat_", "#3a66c4"),
+    ("chassis", "print_white"), ("deck", "print_white"), ("battery_tray", "print_white"),
+    ("motor_clamp", "print_black"), ("coupler", "print_black"), ("crank", "print_black"),
+    ("pivot_post", "print_black"), ("pin_spacer", "print_black"), ("chain_link", "print_black"), ("chain_pin", "print_black"),
+    ("bar_", "print_orange"), ("upper_triangle", "print_orange"), ("lower_triangle", "print_orange"),
+    ("foot_pad", "tpu_black"),
+    ("tt_motor", "plastic_yellow"), ("tt_shaft", "plastic_white"),
+    ("pcb_l298n", "mask_red"), ("blk_l298n_sink", "alu_black"), ("trm_buck_cap", "alu"), ("trm_", "plastic_blue"),
+    ("pcb_esp32", "mask_black"), ("blk_esp32_can", "shield"), ("hdr_", "plastic_black"),
+    ("pcb_buck", "mask_green"), ("blk_buck_coil", "plastic_black"), ("blk_", "plastic_grey"),
+    ("swt_", "plastic_black"), ("bat_", "wrap_grey"),
 ]
 
 

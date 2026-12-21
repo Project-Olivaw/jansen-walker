@@ -28,9 +28,29 @@ are drawn here at real size: hold a screw against the page.
     \screwpic{12}{Scr12} & M3\,×\,12 & \washerpic\quad\insertpic\quad\pinpic & washer, insert, filament pin \\[3pt]
 \end{tabular}\end{nota}
 
+\section{How it walks}
+
+Each leg is a Jansen linkage: one crank turning a full circle moves the foot along a flat path on the ground and a raised one back. One turn of the crank is one step of 63 mm, and the foot lifts 22.5 mm on the way back. The figure is the front-left leg on a bench, its foot path drawn from \code{sim/linkage.py}.
+
+\begin{center}\includegraphics[width=0.70\linewidth]{fig-linkage}\end{center}
+
+The two motors are tied together. Each one turns an axle, and a printed chain on each side links the front axle to the rear one, so all four cranks turn as one. On each axle the left and right cranks point opposite ways; front and rear cranks on the same side point the same way. That puts diagonal legs in step: the robot trots.
+
+\begin{center}\includegraphics[width=0.70\linewidth]{fig-drivetrain}\end{center}
+
 \section{Parts}
 
 Printed parts. The number is how many you need. Files and print settings: \href{https://github.com/Project-Olivaw/jansen-walker/blob/master/hardware/cad/PRINT\_ORDER.md}{\code{hardware/cad/PRINT\_\allowbreak ORDER.md}}.
+
+{\small\zebra\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\thd{Spool} & \thd{Parts} \\ \midrule
+white PETG & chassis, deck, battery tray \\
+black PETG & couplers, cranks, pivot posts, pin spacers, chain links, motor clamps \\
+orange PLA+ & bars k, j, c, f and both triangles \\
+black TPU 95A & foot pads \\
+\bottomrule
+\end{tabularx}}
 
 \begin{center}
 \partcell{1}{part-chassis}{chassis}\partcell{1}{part-deck}{deck}\partcell{1}{part-battery_tray}{battery tray}\partcell{2}{part-motor_clamp}{motor clamp}\par\vspace{4pt}
@@ -63,7 +83,7 @@ M3 heat-set insert & 52 & see Inserts \\
 \bottomrule
 \end{tabularx}}
 
-Tools: 2 mm hex key, soldering iron for the inserts, calipers, flush cutters, a small vice or clamp.
+Tools: 2 mm hex key, soldering iron for the inserts and the wiring, multimeter (to set the buck to 5.0 V), wire stripper, calipers, flush cutters, a small vice or clamp.
 
 \section{Fit tests}
 
@@ -227,14 +247,20 @@ Build four: two left-hand legs from the \code{\_\allowbreak L} parts and two rig
 \need{1}{\thumb{part-buck}}{5 V buck}
 \need{1}{\thumb{part-switch}}{switch}}{e1}{L298N on its four standoffs. ESP32 and buck click into their clips, ESP32 pins up. Switch into its cut-out.}{6.8cm}
 
-Wire it before the deck goes on. Power:
+\begin{nota}The deck's buck clip is drawn for a 43\,×\,21 mm LM2596 board. The MP1584EN buck from the parts box is 22\,×\,17 mm and does not click in: hold it in the clip with double-sided foam tape.\end{nota}
 
-{\small\zebra\begin{tabularx}{\linewidth}{@{}lY@{}}
+Wire it before the deck goes on. The figure shows every wire with the boards laid out on a bench; the 1000 uF capacitor is left out of it.
+
+\begin{center}\includegraphics[width=0.86\linewidth]{fig-wiring}\end{center}
+
+Power:
+
+{\small\zebra\begin{tabularx}{\linewidth}{@{}YY@{}}
 \toprule
 \thd{From} & \thd{To} \\ \midrule
 Battery + & switch, then L298N \code{12V} and buck \code{IN+} \\
 Battery - & L298N \code{GND}, buck \code{IN-}, ESP32 \code{GND} (all grounds together) \\
-Buck \code{OUT+} (set to 5.0 V first) & ESP32 \code{VIN} and L298N \code{5V}. Remove the L298N 5V-EN jumper \\
+Buck \code{OUT+} (measure 5.0 V first) & ESP32 \code{VIN} and L298N \code{5V}. Remove the L298N 5V-EN jumper \\
 1000 uF capacitor & across L298N \code{12V} and \code{GND}, stripe to \code{GND} \\
 Front motor & L298N \code{OUT1}, \code{OUT2} \\
 Rear motor & L298N \code{OUT3}, \code{OUT4} \\

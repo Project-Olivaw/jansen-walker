@@ -53,11 +53,16 @@ BLOCKS = [
     ("h", "E  Deck"),
     ("step", "E1", "Boards", "", [(1, "deck"), (1, "l298n"), (4, "M3x6"), (1, "esp32"), (1, "buck"), (1, "switch")], "e1",
      "L298N on its four standoffs. ESP32 and buck click into their clips, ESP32 pins up. Switch into its cut-out.", 6.8),
-    ("p", "Wire it before the deck goes on. Power:"),
+    ("note", "The deck's buck clip is drawn for a 43 x 21 mm LM2596 board. The MP1584EN buck from the parts box is "
+             "22 x 17 mm and does not click in: hold it in the clip with double-sided foam tape."),
+    ("p", "Wire it before the deck goes on. The figure shows every wire with the boards laid out on a bench; "
+          "the 1000 uF capacitor is left out of it."),
+    ("img", "fig-wiring", 0.86),
+    ("p", "Power:"),
     ("table", ["From", "To"], [
         ["Battery +", "switch, then L298N `12V` and buck `IN+`"],
         ["Battery -", "L298N `GND`, buck `IN-`, ESP32 `GND` (all grounds together)"],
-        ["Buck `OUT+` (set to 5.0 V first)", "ESP32 `VIN` and L298N `5V`. Remove the L298N 5V-EN jumper"],
+        ["Buck `OUT+` (measure 5.0 V first)", "ESP32 `VIN` and L298N `5V`. Remove the L298N 5V-EN jumper"],
         ["1000 uF capacitor", "across L298N `12V` and `GND`, stripe to `GND`"],
         ["Front motor", "L298N `OUT1`, `OUT2`"],
         ["Rear motor", "L298N `OUT3`, `OUT4`"]]),

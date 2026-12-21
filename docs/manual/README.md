@@ -39,9 +39,26 @@ Screws are colour-coded by length in the pictures (real ones are all the same co
 
 Yellow cylinders are heat-set inserts, light grey discs are washers.
 
+## How it walks
+
+Each leg is a Jansen linkage: one crank turning a full circle moves the foot along a flat path on the ground and a raised one back. One turn of the crank is one step of 63 mm, and the foot lifts 22.5 mm on the way back. The figure is the front-left leg on a bench, its foot path drawn from `sim/linkage.py`.
+
+<p align="center"><img src="img/fig-linkage.png" width="70%"></p>
+
+The two motors are tied together. Each one turns an axle, and a printed chain on each side links the front axle to the rear one, so all four cranks turn as one. On each axle the left and right cranks point opposite ways; front and rear cranks on the same side point the same way. That puts diagonal legs in step: the robot trots.
+
+<p align="center"><img src="img/fig-drivetrain.png" width="70%"></p>
+
 ## Parts
 
 Printed parts. The number is how many you need. Files and print settings: [`hardware/cad/PRINT_ORDER.md`](../../hardware/cad/PRINT_ORDER.md).
+
+| Spool | Parts |
+| --- | --- |
+| white PETG | chassis, deck, battery tray |
+| black PETG | couplers, cranks, pivot posts, pin spacers, chain links, motor clamps |
+| orange PLA+ | bars k, j, c, f and both triangles |
+| black TPU 95A | foot pads |
 
 | <img src="img/part-chassis.png" width="150"> | <img src="img/part-deck.png" width="150"> | <img src="img/part-battery_tray.png" width="150"> | <img src="img/part-motor_clamp.png" width="150"> |
 | :---: | :---: | :---: | :---: |
@@ -85,7 +102,7 @@ Bought parts.
 | 1.75 mm filament | 52 x 10 mm | chain pins |
 | 20 mm hook-and-loop strap | 1 | battery |
 
-Tools: 2 mm hex key, soldering iron for the inserts, calipers, flush cutters, a small vice or clamp.
+Tools: 2 mm hex key, soldering iron for the inserts and the wiring, multimeter (to set the buck to 5.0 V), wire stripper, calipers, flush cutters, a small vice or clamp.
 
 ## Fit tests
 
@@ -335,13 +352,19 @@ Left-hand legs (L) go front-left and rear-right. Right-hand legs (R) go front-ri
 
 L298N on its four standoffs. ESP32 and buck click into their clips, ESP32 pins up. Switch into its cut-out.
 
-Wire it before the deck goes on. Power:
+> The deck's buck clip is drawn for a 43 x 21 mm LM2596 board. The MP1584EN buck from the parts box is 22 x 17 mm and does not click in: hold it in the clip with double-sided foam tape.
+
+Wire it before the deck goes on. The figure shows every wire with the boards laid out on a bench; the 1000 uF capacitor is left out of it.
+
+<p align="center"><img src="img/fig-wiring.png" width="86%"></p>
+
+Power:
 
 | From | To |
 | --- | --- |
 | Battery + | switch, then L298N `12V` and buck `IN+` |
 | Battery - | L298N `GND`, buck `IN-`, ESP32 `GND` (all grounds together) |
-| Buck `OUT+` (set to 5.0 V first) | ESP32 `VIN` and L298N `5V`. Remove the L298N 5V-EN jumper |
+| Buck `OUT+` (measure 5.0 V first) | ESP32 `VIN` and L298N `5V`. Remove the L298N 5V-EN jumper |
 | 1000 uF capacitor | across L298N `12V` and `GND`, stripe to `GND` |
 | Front motor | L298N `OUT1`, `OUT2` |
 | Rear motor | L298N `OUT3`, `OUT4` |
