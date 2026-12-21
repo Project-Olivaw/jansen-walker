@@ -60,11 +60,13 @@ const builds = stepSegments(stepsJson as Step[], {
   after: {
     T3: [slot({ id: "inserts", chapter: "Inserts", badge: "52", title: "Heat-set inserts", pic: "ins-bar-f", film: "Soldering iron pushing one insert into a bar, close-up", say: "Fifty-two heat-set inserts. Set them all before you build." })],
     E1: [
+      card("wiring-fig", "Deck", "figure", "Battery to legs", "", 9, "The battery goes through the switch to the L298N, and a five volt converter feeds the ESP32.", { figure: "wiring" }),
       card("wiring", "Deck", "pairs", "Wiring", "", 14, "Six signal wires, and power through one switch. The table is in the manual.", {
         pairs: {
           left: "ESP32",
           right: "L298N",
-          rows: [["GPIO 22", "ENA", C.yellow], ["GPIO 16", "IN1", C.blue], ["GPIO 17", "IN2", C.blue], ["GPIO 23", "ENB", C.yellow], ["GPIO 18", "IN3", C.green], ["GPIO 19", "IN4", C.green]],
+          // the wire colours of the wiring figure (white drawn grey, brown drawn slate on the light card)
+          rows: [["GPIO 22", "ENA", C.yellow], ["GPIO 16", "IN1", C.blue], ["GPIO 17", "IN2", C.green], ["GPIO 23", "ENB", C.orange], ["GPIO 18", "IN3", C.gray], ["GPIO 19", "IN4", C.slate]],
           note: "Battery → switch → L298N 12V and the 5 V buck · buck → ESP32 VIN and L298N 5V · all grounds together",
         },
       }),
@@ -75,9 +77,10 @@ const builds = stepSegments(stepsJson as Step[], {
 export const TIMELINE: Seg[] = [
   slot({ id: "hook", chapter: "Intro", badge: "", title: "", secs: 12, film: "The finished robot walking across the floor. Low angle, side on, your best 12 seconds", say: "This robot walks with two cheap motors and no servos. Here is how to build it." }),
   card("title", "Intro", "title", "Jansen Walker", "Full build guide", 5),
-  card("how", "How it works", "how", "How it works", "", 22, "Each leg is a Jansen linkage: one turn of the crank is one step. Two chains tie front and rear together, so diagonal legs always move as a pair."),
+  card("how-leg", "How it works", "figure", "One turn, one step", "", 10, "Each leg is a Jansen linkage. One turn of the crank is one step: the foot pushes along the ground, then lifts and comes back.", { figure: "linkage" }),
+  card("how-drive", "How it works", "figure", "Two motors, one mechanism", "", 9, "Two chains tie the front axle to the rear one, so all four cranks turn together and diagonal legs move as a pair.", { figure: "drivetrain" }),
   card("parts", "Parts", "parts", "What you need", "109 printed pieces", 12, "A hundred and nine printed pieces, twelve bearings, two TT motors, an ESP32 and an L298N. Files and the manual are free, link below."),
-  slot({ id: "print", chapter: "Parts", badge: "", title: "Printing", film: "Printer timelapse, or the bed full of orange leg parts", say: "Legs in PLA, body in PETG, feet in TPU. Only the couplers need supports." }),
+  slot({ id: "print", chapter: "Parts", badge: "", title: "Printing", film: "Printer timelapse, or the bed full of orange leg parts", say: "Legs in orange PLA, body in white PETG, the drive parts in black PETG, feet in TPU. Only the couplers need supports." }),
   ...builds,
   slot({ id: "run-air", chapter: "First walk", badge: "", title: "First run", film: "Robot on a box, feet in the air, legs walking under power. Phone with the app in frame if you can", say: "First run with the feet in the air. If the motors only hum, swap the wires of one motor." }),
   slot({ id: "run-floor", chapter: "First walk", badge: "", title: "", secs: 14, film: "First steps on the floor: a wide shot, then one low close shot of the feet", say: "And it walks." }),
