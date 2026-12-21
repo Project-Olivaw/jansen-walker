@@ -8,16 +8,23 @@ from [`params.toml`](params.toml); the fastener counts follow the joints describ
 
 | Part | Qty | Used for | Notes |
 | --- | --- | --- | --- |
-| TT gearmotor, 1:48, dual shaft | 2 | one per axle | measure the shaft before printing couplers |
-| L298N module | 1 | both motors, one channel each | remove the 5V-EN jumper on 3S, feed its 5 V pin from the buck |
+| TT gearmotor, 1:48, dual shaft | 2 | one per axle | the pair on the Olivaw car; measure the shaft before printing couplers |
+| L298N module | 1 | both motors, one channel each | on the Olivaw car; remove the 5V-EN jumper on 3S, feed its 5 V pin from the buck |
 | ESP32 DevKit V1 (30 pin, WROOM-32) | 1 | BLE control | one of the three ELEGOO boards; not an S2 Mini, which has no Bluetooth |
-| 3S LiPo 2200 mAh, XT60 | 1 | power | about 175 g, the heaviest single item |
+| 5 V buck, MP1584EN fixed 5 V, 3 A | 1 | ESP32 and L298N logic | one of the five on the bench; 22 x 17 mm, so it does not fit the deck clip drawn for a 43 x 21 mm LM2596 (tape it) |
 | 627ZZ bearing (7 x 22 x 7) | 4 | crank axles, in the chassis walls | from the 68-piece kit |
 | 623ZZ bearing (3 x 10 x 4) | 8 | crank pins, two per leg | from the kit |
 | M3 heat-set inserts | 52 | see below | from the 600-piece kit |
 | M3 button-head screws | 60 | see below | from the 2640-piece kit |
 | M3 washers | about 30 | pivots and posts | from the kit |
-| Filament: PETG black, PLA+ orange, TPU 95A black | | printed parts | about 400 g in total (CAD estimate: 286 g PETG, 107 g PLA, 6 g TPU) |
+| Filament: PETG black 2 kg, PLA+ orange 1 kg, TPU 95A black 1 kg | | printed parts except the white ones | see the spool for each part under Printed parts; about 400 g in total (CAD estimate: 286 g PETG, 107 g PLA, 6 g TPU) |
+
+## In transit
+
+| Part | Qty | Used for | Notes |
+| --- | --- | --- | --- |
+| OVONIC 3S LiPo 2200 mAh 95C, XT60 | 1 of 2 | power | LiHV, 3.8 V a cell nominal: charge it as LiHV. Until it arrives the car's 3S 3300 mAh pack works, but it is heavier |
+| ELEGOO Rapid PETG white, 2 kg x 2 | | chassis, deck, battery tray | due 29 December; until then print those three in black PETG |
 
 Count the kit before printing: the bearing assortment is 68 pieces across six sizes, so there
 should be around ten of each. Four 627ZZ and eight 623ZZ are needed. The 693ZZ, 624ZZ, 685ZZ and
@@ -27,7 +34,6 @@ should be around ten of each. Four 627ZZ and eight 623ZZ are needed. The 693ZZ, 
 
 | Part | Qty | Notes |
 | --- | --- | --- |
-| 5 V buck module, 2 A or more (LM2596 or MP1584) | 1 | powers the ESP32 and the L298N logic; the car's BOM lists one, a second is needed if that stays on the car |
 | Electrolytic capacitor, 1000 uF, 16 V or more | 1 | across the L298N supply |
 | Resistors 100 kOhm and 22 kOhm, capacitor 100 nF | 1 each | battery divider to GPIO34, same as the car |
 | Rocker switch, 20 x 13 mm cut-out, 3 A or more | 1 | in the battery lead |
@@ -78,17 +84,20 @@ Chain pins: 52 lengths of 1.75 mm filament, 10 mm each.
 
 ## Printed parts
 
-| Part | Qty | Material |
+The spools follow the Olivaw colours: a white body, orange legs, black drive parts and feet. The
+manual and the figures draw the parts in these colours.
+
+| Part | Qty | Spool |
 | --- | --- | --- |
-| chassis, deck, battery_tray | 1 each | PETG |
-| motor_clamp | 2 | PETG |
-| coupler, crank, pivot_post | 4 each | PETG |
-| pin_spacer | 12 | PETG |
-| chain_link | 52 | PETG |
-| bar_k | 2 left + 2 right | PLA+ |
-| bar_j, bar_c, bar_f | 4 each (left and right are the same shape) | PLA+ |
-| upper_triangle, lower_triangle | 2 left + 2 right each | PLA+ |
-| foot_pad | 4 | TPU |
+| chassis, deck, battery_tray | 1 each | white PETG (Rapid PETG, in transit) |
+| motor_clamp | 2 | black PETG |
+| coupler, crank, pivot_post | 4 each | black PETG |
+| pin_spacer | 12 | black PETG |
+| chain_link | 52 | black PETG |
+| bar_k | 2 left + 2 right | orange PLA+ |
+| bar_j, bar_c, bar_f | 4 each (left and right are the same shape) | orange PLA+ |
+| upper_triangle, lower_triangle | 2 left + 2 right each | orange PLA+ |
+| foot_pad | 4 | black TPU 95A |
 
 ## Mass and torque budget
 

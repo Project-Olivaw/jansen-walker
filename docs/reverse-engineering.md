@@ -36,10 +36,14 @@ the robot walks in a straight line and cannot steer.
 The chains are there for timing, not for power: without them the two motors would drift apart
 and the gait would fall out of step.
 
+![The drive unit of our version: two motors, two chains, four cranks](manual/img/fig-drivetrain.png)
+
 A Jansen leg turns the rotation of its crank into a foot path with a long, nearly flat bottom
 (the foot on the ground, pushing) and a quick lifted return. One foot is on the ground for about
 half a turn. With four legs in two alternating diagonal pairs there are always two feet down,
 and the wide feet stop it tipping sideways.
+
+![One leg of our version on a bench, with its foot path from sim/linkage.py](manual/img/fig-linkage.png)
 
 ## What we could not tell
 
@@ -74,9 +78,10 @@ From `python3 sim/report.py` at scale 1.0:
 | Lowest foot below the axle | 91.8 mm |
 | Body bob | 2.2 mm |
 | Speed at about 120 rpm | about 0.25 m/s |
-| Torque margin at 705 g | 1.8 |
+| Torque margin at 824 g | 1.5 |
 
-![Leg at crank angle 0 with the foot path](../sim/out/leg.svg)
+The leg at crank angle 0 as a flat drawing is in [`sim/out/leg.svg`](../sim/out/leg.svg); the
+figures above draw the same numbers as parts. Their sources are in [`figures/`](figures/).
 
 ## Steering, later
 

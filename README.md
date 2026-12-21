@@ -1,9 +1,17 @@
+<a href="https://github.com/Project-Olivaw"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/olivaw-lockup-project-dark.png">
+  <img src="docs/brand/olivaw-lockup-project-light.png" alt="Project Olivaw" width="300">
+</picture></a>
+
 # Jansen walker
 
 A 3D printed four-leg walker with Jansen-linkage legs, two TT gearmotors and two printed chains,
 reverse engineered from the clips in `../inspo/linkage.mp4` and `../inspo/linkage-2.mp4` and
 adapted to parts already on the bench.
 
+![The walker as it will be printed: white body, orange legs, black drive](docs/manual/img/hero.png)
+
+Part of [Project Olivaw](https://github.com/Project-Olivaw) ([brand](https://github.com/Project-Olivaw/.github/blob/main/brand/README.md)).
 **Status: modelled, not printed.** The Fusion model, print-ready STL and STEP files and the CAD
 report are in [`hardware/cad/`](hardware/cad/). Nothing has been printed or run. The linkage
 geometry is checked by the script in `sim/` and again in the CAD; every dimension of a bought part
@@ -12,7 +20,7 @@ is still a typical value marked `[measure]`.
 ## Building one
 
 Follow the **assembly manual**: [read it on GitHub](docs/manual/README.md) or download the
-[PDF](docs/manual/jansen-walker-assembly-manual.pdf) (23 pages). It covers the three fit-test
+[PDF](docs/manual/jansen-walker-assembly-manual.pdf) (26 pages). It covers the three fit-test
 prints, where the 52 inserts go, six step-by-step builds with pictures, the wiring and the first run.
 
 <p align="center"><a href="docs/manual/README.md"><img src="docs/manual/img/map.png" width="520" alt="The six builds of the assembly manual"></a></p>
@@ -21,6 +29,7 @@ prints, where the 52 inserts go, six step-by-step builds with pictures, the wiri
 | --- | --- |
 | [`docs/manual/`](docs/manual/README.md) | Assembly manual with step pictures, fit tests and wiring ([PDF](docs/manual/jansen-walker-assembly-manual.pdf)) |
 | [`video/`](video/README.md) | The YouTube build tutorial as a Remotion project: storyboard, shot list, overlays, thumbnail. Current render: [`video/dist/jansen-walker-tutorial.mp4`](video/dist/jansen-walker-tutorial.mp4) (placeholders until the footage is in) |
+| [`docs/figures/`](docs/figures/) | The explanatory figures (one leg and its foot path, the drive unit, the wiring): sources, live pages and the stills in the manual |
 | [`docs/reverse-engineering.md`](docs/reverse-engineering.md) | How the reference robot works and what this version changes |
 | [`hardware/params.toml`](hardware/params.toml) | Single source of truth for dimensions, parts and masses |
 | [`hardware/bom.md`](hardware/bom.md) | Parts, driver choice, fastener counts |
@@ -29,6 +38,23 @@ prints, where the 52 inserts go, six step-by-step builds with pictures, the wiri
 | [`hardware/cad/CAD_REPORT.md`](hardware/cad/CAD_REPORT.md) | Checks, masses, and what the CAD changed from the prompt |
 | [`sim/`](sim/) | Leg kinematics, clearances, torque estimate |
 | [`docs/papers/`](docs/papers/README.md) | Reading list of related papers and projects |
+
+## How it walks
+
+| | |
+| --- | --- |
+| ![One leg on a bench with its foot path](docs/manual/img/fig-linkage.png) | ![The drive unit: two motors, two chains, four cranks](docs/manual/img/fig-drivetrain.png) |
+| One crank turn is one 63 mm step; the foot lifts 22.5 mm on the way back | The chains tie both axles together: diagonal legs step as a pair |
+
+The wiring under the deck is drawn the same way in the manual, step E1.
+
+## Parts
+
+Almost everything is already on the bench (see [`hardware/bom.md`](hardware/bom.md)): the TT
+motors and the L298N from the Olivaw car, an ELEGOO ESP32 DevKit, an MP1584EN 5 V buck, the bearing,
+insert and screw kits, and the black PETG, orange PLA+ and black TPU spools. The white PETG for the
+body and the OVONIC 3S packs are in transit. Still to buy: a rocker switch, a 1000 uF capacitor, the
+100 k and 22 k divider resistors, an XT60 pigtail, a 20 mm hook-and-loop strap and a 3S cell alarm.
 
 ## Order of work
 
