@@ -27,13 +27,14 @@ can follow with the PDF open.
 | 0:39 | Parts (code) + printing (footage) | It is mostly printed, and the bought parts are cheap and common |
 | 1:01 | Fit tests T1 to T3, inserts | Test small before printing big |
 | 1:41 | A Drive unit | The drive is built on the bench as one piece |
-| 2:15 | B Chassis | Bearings, posts, drive in, cranks on, arrows checked |
+| 2:12 | B Keel | Bearings, posts, drive in, cranks on, arrows checked |
 | 3:19 | C Leg | A leg is pins, washers and screws; build four |
 | 4:13 | D Legs on | The crank pin stack order; turning one crank moves all four legs |
 | 4:57 | E Deck + wiring card | Three boards, six signal wires |
-| 5:35 | F Battery | Done |
-| 5:59 | First walk (footage) | The feet-in-the-air test, then it walks |
-| 6:23 | End card | Where to get everything |
+| 5:41 | F Battery | A thin spacer, then the pack |
+| 6:05 | G Hull | Chin, head, two white masses and the black spine between them; orange livery. Done |
+| 7:09 | First walk (footage) | The feet-in-the-air test, then it walks |
+| 7:33 | End card | Where to get everything |
 
 Times are with every slot at its placeholder length; `pnpm docs` rewrites the real ones into
 `SHOTLIST.md` and `YOUTUBE.md`.

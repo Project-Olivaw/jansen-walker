@@ -18,7 +18,7 @@ Models, manual, parts list: https://github.com/Project-Olivaw/jansen-walker
 Firmware: https://github.com/Project-Olivaw/olivaw-fw
 Phone app: https://github.com/Project-Olivaw/olivaw-pilot
 
-Parts: 2 TT gearmotors (dual shaft), ESP32 DevKit V1, L298N, MP1584EN 5 V buck, 3S LiPo, 4 x 627ZZ and 8 x 623ZZ bearings, M3 screws and heat-set inserts. White PETG body, orange PLA+ legs, black PETG drive, black TPU feet.
+Parts: 2 TT gearmotors (dual shaft), ESP32 DevKit V1, L298N, MP1584EN 5 V buck, 3S LiPo, 4 x 627ZZ and 8 x 623ZZ bearings, M3 screws and heat-set inserts. White PLA+ armour, black PETG keel and drive, black PLA+ spine, orange PLA+ legs, black TPU feet.
 
 Chapters
 0:00 Intro
@@ -27,12 +27,13 @@ Chapters
 0:58 Fit tests
 1:28 Inserts
 1:38 Drive unit
-2:12 Chassis
+2:12 Keel
 3:16 Leg
 4:10 Legs on
 4:54 Deck
 5:41 Battery
-6:05 First walk
+6:05 Hull
+7:09 First walk
 
 Juan Manuel Young Hoyos · Project Olivaw
 ```

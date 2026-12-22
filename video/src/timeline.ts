@@ -34,9 +34,15 @@ const SHOTS: Record<string, [film: string, say: string]> = {
   D3: ["Close-up of the stack: spacer, bar k, spacer, bar j, spacer, washer, screw", "This order matters. Do not forget the washer."],
   D4: ["All four legs on. Turn one crank slowly by hand, wide shot", "Turn one crank, and all four legs walk."],
   E1: ["Boards onto the deck, top view", "Electronics: an ESP32, an L298N and a five volt converter."],
-  E2: ["Deck onto the chassis, four screws", ""],
+  E2: ["Deck onto the keel, four screws", ""],
   F1: ["Robot on its back, tray on, four screws", ""],
-  F2: ["Battery slides in from the rear, strap closed", "Battery in. That is the build."],
+  F2: ["Spacer pushed to the front wall, then the battery slides in from the rear, strap closed", "A thin spacer first, then the battery. It sets the balance for the hull."],
+  G1: ["Chin plate onto the keel's front face, two screws", "Now the hull. The chin goes on the front of the keel."],
+  G2: ["Glue the lens into the head, then the head onto the chin, two screws from below", "The head sits on the chin. The eye takes a little display later, if you want one."],
+  G3: ["Front mass lowered on, two long screws down through the roof", ""],
+  G4: ["Spine's front end into the front mass, rear mass slid forward over it", "The spine slides into both masses, so the middle stays open."],
+  G5: ["Two spine screws, caps pressed in, mast into its socket", ""],
+  G6: ["Inlays and plates glued on; slow turntable of the finished robot", "Orange inlays, the name on the tail. That is the build."],
 };
 
 /** Trims for step clips once the footage exists: seconds inside the clip. Example: a1: { in: 2, out: 14 }. */
@@ -45,11 +51,12 @@ const TRIMS: Record<string, { in?: number; out?: number; mute?: boolean }> = {};
 const CHAPTER: Record<string, [name: string, makes: string]> = {
   T: ["Fit tests", "three small prints first"],
   A: ["Drive unit", "2 motors, 4 couplers, 2 chains"],
-  B: ["Chassis", "bearings, posts, drive unit, cranks"],
+  B: ["Keel", "bearings, posts, drive unit, cranks"],
   C: ["Leg", "build it four times"],
   D: ["Legs on", "now it walks by hand"],
   E: ["Deck", "boards, switch, wiring"],
-  F: ["Battery", "tray, pack, strap"],
+  F: ["Battery", "tray, spacer, pack, strap"],
+  G: ["Hull", "chin, head, masses, spine, livery"],
 };
 
 const builds = stepSegments(stepsJson as Step[], {
@@ -58,7 +65,7 @@ const builds = stepSegments(stepsJson as Step[], {
   noCard: ["T"],
   trims: TRIMS,
   after: {
-    T3: [slot({ id: "inserts", chapter: "Inserts", badge: "52", title: "Heat-set inserts", pic: "ins-bar-f", film: "Soldering iron pushing one insert into a bar, close-up", say: "Fifty-two heat-set inserts. Set them all before you build." })],
+    T3: [slot({ id: "inserts", chapter: "Inserts", badge: "58", title: "Heat-set inserts", pic: "ins-bar-f", film: "Soldering iron pushing one insert into a bar, close-up", say: "Fifty-eight heat-set inserts. Set them all before you build." })],
     E1: [
       card("wiring-fig", "Deck", "figure", "Battery to legs", "", 9, "The battery goes through the switch to the L298N, and a five volt converter feeds the ESP32.", { figure: "wiring" }),
       card("wiring", "Deck", "pairs", "Wiring", "", 14, "Six signal wires, and power through one switch. The table is in the manual.", {
@@ -79,8 +86,8 @@ export const TIMELINE: Seg[] = [
   card("title", "Intro", "title", "Jansen Walker", "Full build guide", 5),
   card("how-leg", "How it works", "figure", "One turn, one step", "", 10, "Each leg is a Jansen linkage. One turn of the crank is one step: the foot pushes along the ground, then lifts and comes back.", { figure: "linkage" }),
   card("how-drive", "How it works", "figure", "Two motors, one mechanism", "", 9, "Two chains tie the front axle to the rear one, so all four cranks turn together and diagonal legs move as a pair.", { figure: "drivetrain" }),
-  card("parts", "Parts", "parts", "What you need", "109 printed pieces", 12, "A hundred and nine printed pieces, twelve bearings, two TT motors, an ESP32 and an L298N. Files and the manual are free, link below."),
-  slot({ id: "print", chapter: "Parts", badge: "", title: "Printing", film: "Printer timelapse, or the bed full of orange leg parts", say: "Legs in orange PLA, body in white PETG, the drive parts in black PETG, feet in TPU. Only the couplers need supports." }),
+  card("parts", "Parts", "parts", "What you need", "128 printed pieces", 12, "A hundred and twenty-eight printed pieces, twelve bearings, two TT motors, an ESP32 and an L298N. Files and the manual are free, link below."),
+  slot({ id: "print", chapter: "Parts", badge: "", title: "Printing", film: "Printer timelapse, or the bed full of orange leg parts", say: "Legs in orange PLA, the armour in white, the keel, spine and drive in black, feet in TPU. Only the couplers need supports." }),
   ...builds,
   slot({ id: "run-air", chapter: "First walk", badge: "", title: "First run", film: "Robot on a box, feet in the air, legs walking under power. Phone with the app in frame if you can", say: "First run with the feet in the air. If the motors only hum, swap the wires of one motor." }),
   slot({ id: "run-floor", chapter: "First walk", badge: "", title: "", secs: 14, film: "First steps on the floor: a wide shot, then one low close shot of the feet", say: "And it walks." }),
