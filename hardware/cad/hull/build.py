@@ -27,6 +27,9 @@ import config as K  # noqa: E402
 import pieces as P  # noqa: E402
 
 REPLACES = ("chassis", "deck")
+# Parts of the Fusion assembly to drop: the bodies the hull replaces, and the hull itself once Fusion
+# imports it (model/walker-assembly.step then holds hull_* bodies too; counting them twice is wrong).
+DROP = REPLACES + ("hull",)
 TOL, ANG = 0.02, 0.1
 
 
@@ -137,7 +140,7 @@ def fusion_parts():
 def manual_step(pcs):
     a = cq.Assembly(name="walker")
     for n, s, loc in fusion_parts():
-        if not n.startswith(REPLACES):
+        if not n.startswith(DROP):
             a.add(s, name=n, loc=loc)
     for p in pcs:
         if not (p.bought or p.optional):
@@ -153,7 +156,7 @@ def render_meshes(pcs, out, options=()):
     os.makedirs(out, exist_ok=True)
     idx = []
     for n, s0, loc in fusion_parts():
-        if n.startswith(REPLACES):
+        if n.startswith(DROP):
             continue
         s = s0.moved(loc)
         key = ("orange" if n.startswith(("bar_", "upper_", "lower_", "crank")) else

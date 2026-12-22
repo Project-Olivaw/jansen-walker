@@ -82,7 +82,7 @@ def walker_meshes():
                         "python", os.path.join(K.ROOT, "docs/manual/tools/step2mesh.py"),
                         os.path.join(K.ROOT, "hardware/cad/model/walker-assembly.step"), out],
                        check=True, stdout=subprocess.DEVNULL)
-    return {n: m for n, m in pose.load_walker(out).items() if not n.startswith(("chassis", "deck"))}
+    return {n: m for n, m in pose.load_walker(out).items() if not n.startswith(("chassis", "deck", "hull"))}
 
 
 # ---------------------------------------------------------------- geometry of the pieces
