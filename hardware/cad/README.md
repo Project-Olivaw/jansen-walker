@@ -5,11 +5,19 @@ Everything here was generated in Autodesk Fusion by the scripts in [`fusion/`](f
 in [`CAD_REPORT.md`](CAD_REPORT.md); [`checks.txt`](checks.txt) is the raw output of the last check
 run. Nothing has been printed yet.
 
+**The body is now the Vanguard hull** (CadQuery, [`hull/`](hull/)): `hull_keel` and `hull_deck`
+replace the Fusion `chassis` and `deck` (listed in [`hull/replaces.txt`](hull/replaces.txt)), and
+the armour, spine and head go on top. Its print files are `stl/1-body/hull_*.stl` and
+`step/1-body/hull_*.step`, its assembly `step/1-body/hull_assembly.step`; the whole print list by
+colour is [`../print/`](../print/README.md). The Fusion `chassis.stl` and `deck.stl` stay in
+`stl/1-body/` as Fusion exports them: do not print them.
+
 ![Walker, left side](renders/walker-side-left.png)
 
 | Folder | What is in it |
 | --- | --- |
-| [`model/`](model/) | `jansen-walker.f3d` (full Fusion design: parameters, skeleton, 25 components, joints), `walker-assembly.step`, `fit-tests.f3d` |
+| [`model/`](model/) | `jansen-walker.f3d` (full Fusion design: parameters, skeleton, 25 components, joints), `walker-assembly.step`, `fit-tests.f3d`; `walker-assembly-hull.step` (the Fusion assembly with the hull in place of the chassis and deck, from `hull/build.py --manual`) |
+| [`hull/`](hull/) | The Vanguard hull: CadQuery source, `check.py`, `slicecheck.py`, `printlist.py` |
 | [`stl/`](stl/) | Print-ready STL files, one folder per group, each part already in its print orientation. `print-list.csv` lists quantity, material and orientation |
 | [`step/`](step/) | The same parts as STEP, same folders |
 | [`fusion/`](fusion/) | The scripts that build the design, run the checks and export |
@@ -25,8 +33,9 @@ Print the three pieces in `stl/0-test-fits/` first and tune `press`, `fit` and `
 | Folder | File | Qty | Material | Way up |
 | --- | --- | --- | --- | --- |
 | `0-test-fits` | `fit_bearing`, `fit_shaft`, `fit_pivot` | 1 each | as the real part | as exported |
-| `1-body` | `chassis` | 1 | PETG | floor down |
-| | `deck` | 1 | PETG | underside down |
+| `1-body` | `chassis` | - | - | not printed: `hull_keel` replaces it |
+| | `deck` | - | - | not printed: `hull_deck` replaces it |
+| | `hull_*` | see [`../print/`](../print/README.md) | | |
 | | `battery_tray` | 1 | PETG | floor down |
 | | `motor_clamp` | 2 | PETG | flat |
 | `2-drive` | `coupler` | 4 | PETG | bearing end down, motor socket up |

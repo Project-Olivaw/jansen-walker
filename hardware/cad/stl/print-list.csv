@@ -2,8 +2,8 @@ folder,file,quantity,material,orientation
 0-test-fits,fit_bearing.stl,1,PETG,as exported (wall slice upright)
 0-test-fits,fit_shaft.stl,1,PETG,as exported (shaft socket up)
 0-test-fits,fit_pivot.stl,1,PLA,as exported (two coupons)
-1-body,chassis.stl,1,PETG,floor down
-1-body,deck.stl,1,PETG,underside down
+1-body,chassis.stl,0,PETG,not printed: replaced by hull_keel (hardware/print/)
+1-body,deck.stl,0,PETG,not printed: replaced by hull_deck (hardware/print/)
 1-body,battery_tray.stl,1,PETG,floor down
 1-body,motor_clamp.stl,2,PETG,flat
 2-drive,coupler.stl,4,PETG,bearing end down; motor socket up; supports under the sprocket only
