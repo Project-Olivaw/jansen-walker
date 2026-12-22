@@ -1,0 +1,940 @@
+{
+ "keep": {
+  "zones": 25,
+  "all_same": true,
+  "different": []
+ },
+ "bed": {
+  "all_fit": true,
+  "pieces": [
+   {
+    "piece": "hull_keel",
+    "size": [
+     194.0,
+     70.0,
+     39.0
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_deck",
+    "size": [
+     194.0,
+     70.0,
+     12.2
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_front",
+    "size": [
+     56.3,
+     128.4,
+     27.9
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_rear",
+    "size": [
+     70.0,
+     128.4,
+     37.0
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_spine",
+    "size": [
+     118.2,
+     128.4,
+     34.4
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_head",
+    "size": [
+     37.0,
+     42.0,
+     26.8
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_chin",
+    "size": [
+     22.0,
+     38.0,
+     29.0
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_bezel",
+    "size": [
+     20.0,
+     31.0,
+     2.4
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_eye_blank",
+    "size": [
+     15.9,
+     26.7,
+     2.0
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_status",
+    "size": [
+     3.4,
+     3.4,
+     1.8
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_mast",
+    "size": [
+     13.0,
+     49.0,
+     5.0
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_name_plate",
+    "size": [
+     58.5,
+     16.0,
+     2.2
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_model_plate",
+    "size": [
+     43.8,
+     27.8,
+     2.2
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_inlay_chevrons",
+    "size": [
+     20.9,
+     35.8,
+     0.6
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_inlay_pin_L",
+    "size": [
+     168.8,
+     1.8,
+     0.6
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_inlay_pin_R",
+    "size": [
+     168.8,
+     1.8,
+     0.6
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_inlay_number",
+    "size": [
+     12.6,
+     8.0,
+     0.6
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_inlay_hazard",
+    "size": [
+     15.8,
+     5.2,
+     0.6
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_inlay_hazard_bars",
+    "size": [
+     15.8,
+     5.2,
+     0.6
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_caps",
+    "size": [
+     44.6,
+     8.6,
+     4.6
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_battery_spacer",
+    "size": [
+     21.6,
+     30.0,
+     2.0
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_voice_box",
+    "size": [
+     36.2,
+     23.6,
+     19.6
+    ],
+    "fits": true
+   },
+   {
+    "piece": "hull_voice_lid",
+    "size": [
+     36.2,
+     32.1,
+     9.6
+    ],
+    "fits": true
+   }
+  ]
+ },
+ "supports": {
+  "none_needed": true,
+  "pieces_needing": [],
+  "pieces": [
+   {
+    "piece": "hull_keel",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_deck",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_front",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_rear",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_spine",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_head",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_chin",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_bezel",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_eye_blank",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_status",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_mast",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_name_plate",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_model_plate",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_inlay_chevrons",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_inlay_pin_L",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_inlay_pin_R",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_inlay_number",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_inlay_hazard",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_inlay_hazard_bars",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_caps",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_battery_spacer",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_voice_box",
+    "needs_support": false,
+    "where": []
+   },
+   {
+    "piece": "hull_voice_lid",
+    "needs_support": false,
+    "where": []
+   }
+  ]
+ },
+ "clashes": [],
+ "lettering": {
+  "min_stroke_mm": 1.07,
+  "rows": [
+   {
+    "text": "JANSEN",
+    "cap_mm": 8.0,
+    "stroke_mm": 1.56
+   },
+   {
+    "text": "PROJECT",
+    "cap_mm": 5.0,
+    "stroke_mm": 1.07
+   },
+   {
+    "text": "OLIVAW",
+    "cap_mm": 5.0,
+    "stroke_mm": 1.11
+   },
+   {
+    "text": "JW-1",
+    "cap_mm": 5.0,
+    "stroke_mm": 1.09
+   },
+   {
+    "text": "01 (stencil inlay)",
+    "cap_mm": 8.0,
+    "stroke_mm": 1.53
+   }
+  ]
+ },
+ "spacer": {
+  "thickness_mm": 2.0,
+  "pack_x_mm": -1.0,
+  "in_range": true,
+  "against_front_wall": true,
+  "spacer_choices_mm": [
+   0.0,
+   1.0,
+   2.0
+  ],
+  "note": "the tray's front wall (inner face x 54) and rear lip (x -54) leave 1 mm at each end of the 106 mm pack: the spacer can move it back 1 mm at most"
+ },
+ "mass": {
+  "no_voice": {
+   "net_g": 78.4,
+   "total_g": 902.4,
+   "com": [
+    0.52,
+    0.03,
+    -6.37
+   ],
+   "margin": 1.385,
+   "margin_today": 1.517,
+   "stance_mm": 0.2,
+   "spacer_mm": 2.0,
+   "pack_x_mm": -1.0,
+   "options": [],
+   "ballast_g": 0.0
+  },
+  "buzzer": {
+   "net_g": 81.4,
+   "total_g": 905.4,
+   "com": [
+    0.23,
+    0.03,
+    -6.21
+   ],
+   "margin": 1.38,
+   "margin_today": 1.517,
+   "stance_mm": 0.3,
+   "spacer_mm": 2.0,
+   "pack_x_mm": -1.0,
+   "options": [
+    "buzzer"
+   ],
+   "ballast_g": 0.0
+  },
+  "full_voice": {
+   "net_g": 94.1,
+   "total_g": 918.1,
+   "com": [
+    -0.58,
+    -0.08,
+    -5.27
+   ],
+   "margin": 1.361,
+   "margin_today": 1.517,
+   "stance_mm": 0.1,
+   "spacer_mm": 0.0,
+   "pack_x_mm": 1.0,
+   "options": [
+    "buzzer",
+    "box",
+    "full"
+   ],
+   "ballast_g": 0.0
+  },
+  "speaker_only": {
+   "net_g": 91.1,
+   "total_g": 915.1,
+   "com": [
+    -0.29,
+    -0.08,
+    -5.43
+   ],
+   "margin": 1.366,
+   "margin_today": 1.517,
+   "stance_mm": 0.3,
+   "spacer_mm": 0.0,
+   "pack_x_mm": 1.0,
+   "options": [
+    "box",
+    "full"
+   ],
+   "ballast_g": 0.0
+  },
+  "eye": {
+   "net_g": 86.6,
+   "total_g": 910.6,
+   "com": [
+    1.6,
+    0.03,
+    -6.13
+   ],
+   "margin": 1.372,
+   "margin_today": 1.517,
+   "stance_mm": -0.3,
+   "spacer_mm": 2.0,
+   "pack_x_mm": -1.0,
+   "options": [
+    "eye"
+   ],
+   "ballast_g": 0.0
+  },
+  "eye_buzzer": {
+   "net_g": 89.6,
+   "total_g": 913.6,
+   "com": [
+    1.31,
+    0.03,
+    -5.96
+   ],
+   "margin": 1.368,
+   "margin_today": 1.517,
+   "stance_mm": -0.2,
+   "spacer_mm": 2.0,
+   "pack_x_mm": -1.0,
+   "options": [
+    "eye",
+    "buzzer"
+   ],
+   "ballast_g": 0.0
+  },
+  "eye_ballast": {
+   "net_g": 99.9,
+   "total_g": 923.9,
+   "com": [
+    0.54,
+    -0.06,
+    -5.25
+   ],
+   "margin": 1.353,
+   "margin_today": 1.517,
+   "stance_mm": 0.2,
+   "spacer_mm": 2.0,
+   "pack_x_mm": -1.0,
+   "options": [
+    "eye",
+    "box",
+    "ballast"
+   ],
+   "ballast_g": 6.0
+  },
+  "eye_buzzer_ballast": {
+   "net_g": 98.9,
+   "total_g": 922.9,
+   "com": [
+    0.57,
+    -0.04,
+    -5.34
+   ],
+   "margin": 1.354,
+   "margin_today": 1.517,
+   "stance_mm": 0.2,
+   "spacer_mm": 2.0,
+   "pack_x_mm": -1.0,
+   "options": [
+    "eye",
+    "buzzer",
+    "box",
+    "ballast"
+   ],
+   "ballast_g": 2.0
+  },
+  "eye_full_voice": {
+   "net_g": 103.9,
+   "total_g": 927.9,
+   "com": [
+    0.2,
+    -0.08,
+    -5.09
+   ],
+   "margin": 1.347,
+   "margin_today": 1.517,
+   "stance_mm": 0.3,
+   "spacer_mm": 2.0,
+   "pack_x_mm": -1.0,
+   "options": [
+    "eye",
+    "buzzer",
+    "box",
+    "full"
+   ],
+   "ballast_g": 0.0
+  },
+  "full_vanguard_round2": {
+   "net_g": 97.8,
+   "margin": 1.356,
+   "source": "docs/design/2026-12-redesign.md, round two, concept E"
+  },
+  "full_vanguard_plus_buzzer": {
+   "net_g": 101.8,
+   "margin": 1.35,
+   "note": "margin scaled as 1/mass from round two's figure"
+  },
+  "full_vanguard_plus_full_voice": {
+   "net_g": 118.8,
+   "margin": 1.326,
+   "note": "margin scaled as 1/mass from round two's figure"
+  },
+  "full_vanguard_plus_eye": {
+   "net_g": 106.8,
+   "margin": 1.343,
+   "note": "margin scaled as 1/mass from round two's figure"
+  },
+  "replaced": {
+   "chassis": {
+    "g": 119.3,
+    "com": [
+     -0.1,
+     0.1,
+     -7.3
+    ]
+   },
+   "deck": {
+    "g": 39.2,
+    "com": [
+     2.7,
+     -0.3,
+     19.9
+    ]
+   }
+  }
+ },
+ "pieces": [
+  {
+   "name": "hull_keel",
+   "spool": "black",
+   "g": 117.45,
+   "com": [
+    0.4,
+    0.1,
+    -6.8
+   ],
+   "option": null
+  },
+  {
+   "name": "hull_deck",
+   "spool": "black",
+   "g": 35.24,
+   "com": [
+    1.3,
+    -0.3,
+    19.9
+   ],
+   "option": null
+  },
+  {
+   "name": "hull_front",
+   "spool": "white",
+   "g": 12.75,
+   "com": [
+    71.3,
+    -0.0,
+    53.7
+   ],
+   "option": null
+  },
+  {
+   "name": "hull_rear",
+   "spool": "white",
+   "g": 24.5,
+   "com": [
+    -75.4,
+    1.5,
+    59.0
+   ],
+   "option": null
+  },
+  {
+   "name": "hull_spine",
+   "spool": "black_pla",
+   "g": 18.36,
+   "com": [
+    2.0,
+    0.0,
+    56.7
+   ],
+   "option": null
+  },
+  {
+   "name": "hull_head",
+   "spool": "white",
+   "g": 7.48,
+   "com": [
+    119.8,
+    -0.2,
+    17.6
+   ],
+   "option": null
+  },
+  {
+   "name": "hull_chin",
+   "spool": "black",
+   "g": 3.64,
+   "com": [
+    102.3,
+    -0.0,
+    2.0
+   ],
+   "option": null
+  },
+  {
+   "name": "hull_bezel",
+   "spool": "black_pla",
+   "g": 0.6,
+   "com": [
+    133.0,
+    0.0,
+    20.5
+   ],
+   "option": null
+  },
+  {
+   "name": "hull_eye_blank",
+   "spool": "ice",
+   "g": 0.84,
+   "com": [
+    130.9,
+    0.0,
+    20.5
+   ],
+   "option": "blank"
+  },
+  {
+   "name": "hull_status",
+   "spool": "yellow",
+   "g": 0.02,
+   "com": [
+    131.7,
+    12.5,
+    7.6
+   ],
+   "option": null
+  },
+  {
+   "name": "hull_mast",
+   "spool": "black_pla",
+   "g": 1.27,
+   "com": [
+    -100.1,
+    37.0,
+    78.9
+   ],
+   "option": null
+  },
+  {
+   "name": "hull_name_plate",
+   "spool": "white",
+   "g": 2.01,
+   "com": [
+    -103.6,
+    -0.1,
+    63.6
+   ],
+   "option": null
+  },
+  {
+   "name": "hull_model_plate",
+   "spool": "white",
+   "g": 2.56,
+   "com": [
+    -68.9,
+    -18.0,
+    70.9
+   ],
+   "option": null
+  },
+  {
+   "name": "hull_inlay_chevrons",
+   "spool": "orange",
+   "g": 0.2,
+   "com": [
+    88.5,
+    -0.0,
+    56.7
+   ],
+   "option": null
+  },
+  {
+   "name": "hull_inlay_pin_L",
+   "spool": "orange",
+   "g": 0.22,
+   "com": [
+    -13.9,
+    63.9,
+    36.9
+   ],
+   "option": null
+  },
+  {
+   "name": "hull_inlay_pin_R",
+   "spool": "orange",
+   "g": 0.22,
+   "com": [
+    -13.9,
+    -63.9,
+    36.9
+   ],
+   "option": null
+  },
+  {
+   "name": "hull_inlay_number",
+   "spool": "black_pla",
+   "g": 0.05,
+   "com": [
+    -56.0,
+    25.9,
+    69.7
+   ],
+   "option": null
+  },
+  {
+   "name": "hull_inlay_hazard",
+   "spool": "yellow",
+   "g": 0.03,
+   "com": [
+    -90.1,
+    -63.9,
+    42.9
+   ],
+   "option": null
+  },
+  {
+   "name": "hull_inlay_hazard_bars",
+   "spool": "black_pla",
+   "g": 0.03,
+   "com": [
+    -89.9,
+    -63.9,
+    42.9
+   ],
+   "option": null
+  },
+  {
+   "name": "hull_caps",
+   "spool": "black_pla",
+   "g": 0.9,
+   "com": [
+    -0.0,
+    -0.0,
+    63.1
+   ],
+   "option": null
+  },
+  {
+   "name": "hull_battery_spacer",
+   "spool": "black",
+   "g": 1.57,
+   "com": [
+    53.0,
+    -0.0,
+    -35.8
+   ],
+   "option": null
+  },
+  {
+   "name": "hull_voice_box",
+   "spool": "black_pla",
+   "g": 4.83,
+   "com": [
+    -72.6,
+    -5.8,
+    53.5
+   ],
+   "option": "box"
+  },
+  {
+   "name": "hull_voice_lid",
+   "spool": "black_pla",
+   "g": 2.44,
+   "com": [
+    -70.7,
+    -8.1,
+    64.2
+   ],
+   "option": "box"
+  },
+  {
+   "name": "buy_oled",
+   "spool": "black",
+   "g": 8.0,
+   "com": [
+    128.9,
+    -0.0,
+    20.3
+   ],
+   "option": "eye"
+  },
+  {
+   "name": "buy_buzzer",
+   "spool": "black",
+   "g": 2.0,
+   "com": [
+    -102.7,
+    0.0,
+    50.0
+   ],
+   "option": "buzzer"
+  },
+  {
+   "name": "buy_speaker",
+   "spool": "black",
+   "g": 3.5,
+   "com": [
+    -72.6,
+    -5.8,
+    48.4
+   ],
+   "option": "full"
+  },
+  {
+   "name": "buy_amp",
+   "spool": "black",
+   "g": 1.5,
+   "com": [
+    -72.6,
+    -19.6,
+    53.1
+   ],
+   "option": "full"
+  },
+  {
+   "name": "buy_cable",
+   "spool": "black",
+   "g": 1.0,
+   "com": [
+    99.1,
+    -16.5,
+    14.9
+   ],
+   "option": null
+  }
+ ],
+ "legs": {
+  "gap": 4.65,
+  "crank_deg": 0,
+  "leg_part": "scr8_P1_1",
+  "concept_part": "keel_added",
+  "at": [
+   82.8,
+   35.0,
+   -7.8
+  ],
+  "method": "exact sweep, 120 crank angles"
+ },
+ "chains": {
+  "gap": 15.4,
+  "part": "hull_battery_spacer"
+ },
+ "statics": [
+  {
+   "part": "keel_added",
+   "nearest": "tt_motor_1",
+   "gap": 1.61
+  },
+  {
+   "part": "hull_chin",
+   "nearest": "tt_motor_1",
+   "gap": 6.5
+  }
+ ],
+ "warnings": [
+  "stance full_voice only 0.1 mm: check it on the bench",
+  "stance eye -0.3 mm: the display needs the ballast in the tail (build eye_ballast)",
+  "stance eye_buzzer -0.2 mm: the display needs the ballast in the tail (build eye_buzzer_ballast)"
+ ],
+ "supports_note": "no piece needs supports",
+ "fails": []
+}

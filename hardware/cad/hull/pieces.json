@@ -1,0 +1,543 @@
+{
+ "name": "JANSEN",
+ "model": [
+  "PROJECT",
+  "OLIVAW",
+  "JW-1"
+ ],
+ "replaces": [
+  "chassis",
+  "deck"
+ ],
+ "pieces": [
+  {
+   "name": "hull_keel",
+   "spool": "black",
+   "material": "Black PETG",
+   "colour": "black",
+   "role": "structure: replaces the Fusion chassis (keep zones copied); chin inserts",
+   "orientation": "as the chassis: floor down",
+   "qty": 1,
+   "optional": false,
+   "option": null,
+   "group": "keel",
+   "swap": null,
+   "grams": 117.4,
+   "print_size_mm": [
+    194.0,
+    70.0,
+    39.0
+   ],
+   "step": "hardware/cad/step/1-body/hull_keel.step",
+   "stl": "hardware/cad/stl/1-body/hull_keel.stl"
+  },
+  {
+   "name": "hull_deck",
+   "spool": "black",
+   "material": "Black PETG",
+   "colour": "black",
+   "role": "structure: the Fusion deck with faceted corners and three windows",
+   "orientation": "as the deck: underside down",
+   "qty": 1,
+   "optional": false,
+   "option": null,
+   "group": "keel",
+   "swap": null,
+   "grams": 35.2,
+   "print_size_mm": [
+    194.0,
+    70.0,
+    12.2
+   ],
+   "step": "hardware/cad/step/1-body/hull_deck.step",
+   "stl": "hardware/cad/stl/1-body/hull_deck.stl"
+  },
+  {
+   "name": "hull_front",
+   "spool": "white",
+   "material": "White ELEGOO PLA+",
+   "colour": "white",
+   "role": "armour: the front mass, on the two front deck screws; holds the spine's front end",
+   "orientation": "roof down (the sloped roof on the bed), no supports",
+   "qty": 1,
+   "optional": false,
+   "option": null,
+   "group": "hull",
+   "swap": null,
+   "grams": 12.7,
+   "print_size_mm": [
+    56.3,
+    128.4,
+    27.9
+   ],
+   "step": "hardware/cad/step/1-body/hull_front.step",
+   "stl": "hardware/cad/stl/1-body/hull_front.stl"
+  },
+  {
+   "name": "hull_rear",
+   "spool": "white",
+   "material": "White ELEGOO PLA+",
+   "colour": "white",
+   "role": "armour: the rear mass, on the two rear deck screws; switch port, mast socket, buzzer guides and grille, speaker bosses",
+   "orientation": "roof down, no supports",
+   "qty": 1,
+   "optional": false,
+   "option": null,
+   "group": "hull",
+   "swap": null,
+   "grams": 24.5,
+   "print_size_mm": [
+    70.0,
+    128.4,
+    37.0
+   ],
+   "step": "hardware/cad/step/1-body/hull_rear.step",
+   "stl": "hardware/cad/stl/1-body/hull_rear.stl"
+  },
+  {
+   "name": "hull_spine",
+   "spool": "black_pla",
+   "material": "Black ELEGOO PLA+",
+   "colour": "black",
+   "role": "the exposed middle: beam, grille hatch over the L298N, ribs, rams, flanks",
+   "orientation": "top down (the top plane on the bed), no supports; the flank edges bridge 19 mm",
+   "qty": 1,
+   "optional": false,
+   "option": null,
+   "group": "hull",
+   "swap": null,
+   "grams": 18.4,
+   "print_size_mm": [
+    118.2,
+    128.4,
+    34.4
+   ],
+   "step": "hardware/cad/step/1-body/hull_spine.step",
+   "stl": "hardware/cad/stl/1-body/hull_spine.stl"
+  },
+  {
+   "name": "hull_head",
+   "spool": "white",
+   "material": "White ELEGOO PLA+",
+   "colour": "white",
+   "role": "droid head, on the chin; eye window and standoffs for the 0.96 inch display, three cheek vents",
+   "orientation": "face down, no supports",
+   "qty": 1,
+   "optional": false,
+   "option": null,
+   "group": "hull",
+   "swap": null,
+   "grams": 7.5,
+   "print_size_mm": [
+    37.0,
+    42.0,
+    26.8
+   ],
+   "step": "hardware/cad/step/1-body/hull_head.step",
+   "stl": "hardware/cad/stl/1-body/hull_head.stl"
+  },
+  {
+   "name": "hull_chin",
+   "spool": "black",
+   "material": "Black PETG",
+   "colour": "black",
+   "role": "chin bracket: keel front face to the head",
+   "orientation": "plate down (its back on the bed)",
+   "qty": 1,
+   "optional": false,
+   "option": null,
+   "group": "hull",
+   "swap": null,
+   "grams": 3.6,
+   "print_size_mm": [
+    22.0,
+    38.0,
+    29.0
+   ],
+   "step": "hardware/cad/step/1-body/hull_chin.step",
+   "stl": "hardware/cad/stl/1-body/hull_chin.stl"
+  },
+  {
+   "name": "hull_bezel",
+   "spool": "black_pla",
+   "material": "Black ELEGOO PLA+",
+   "colour": "black",
+   "role": "eye bezel hood, glued round the eye window",
+   "orientation": "back face down",
+   "qty": 1,
+   "optional": false,
+   "option": null,
+   "group": "hull",
+   "swap": null,
+   "grams": 0.6,
+   "print_size_mm": [
+    20.0,
+    31.0,
+    4.7
+   ],
+   "step": "hardware/cad/step/1-body/hull_bezel.step",
+   "stl": "hardware/cad/stl/1-body/hull_bezel.stl"
+  },
+  {
+   "name": "hull_eye_blank",
+   "spool": "ice",
+   "material": "Ice blue ELEGOO matte PLA",
+   "colour": "iceblue",
+   "role": "blank lens with a ring and a pupil, glued into the eye window when no display is fitted",
+   "orientation": "flange down (the ring and pupil face up)",
+   "qty": 1,
+   "optional": false,
+   "option": "blank",
+   "group": "hull",
+   "swap": null,
+   "grams": 0.8,
+   "print_size_mm": [
+    15.9,
+    26.7,
+    2.0
+   ],
+   "step": "hardware/cad/step/1-body/hull_eye_blank.step",
+   "stl": "hardware/cad/stl/1-body/hull_eye_blank.stl"
+  },
+  {
+   "name": "hull_status",
+   "spool": "yellow",
+   "material": "Yellow ELEGOO matte PLA",
+   "colour": "yellow",
+   "role": "status window, glued in",
+   "orientation": "flat",
+   "qty": 1,
+   "optional": false,
+   "option": null,
+   "group": "hull",
+   "swap": null,
+   "grams": 0.0,
+   "print_size_mm": [
+    3.4,
+    3.4,
+    1.8
+   ],
+   "step": "hardware/cad/step/1-body/hull_status.step",
+   "stl": "hardware/cad/stl/1-body/hull_status.stl"
+  },
+  {
+   "name": "hull_mast",
+   "spool": "black_pla",
+   "material": "Black ELEGOO PLA+",
+   "colour": "black",
+   "role": "sensor mast, plugs into the rear mass",
+   "orientation": "lying on a flat",
+   "qty": 1,
+   "optional": false,
+   "option": null,
+   "group": "hull",
+   "swap": null,
+   "grams": 1.3,
+   "print_size_mm": [
+    13.0,
+    49.0,
+    5.0
+   ],
+   "step": "hardware/cad/step/1-body/hull_mast.step",
+   "stl": "hardware/cad/stl/1-body/hull_mast.stl"
+  },
+  {
+   "name": "hull_name_plate",
+   "spool": "white",
+   "material": "White ELEGOO PLA+",
+   "colour": "white",
+   "role": "JANSEN plate, letters raised 0.6 mm in orange (glued on)",
+   "orientation": "flat, back down; at 1.6 mm pause and swap to orange for the letters",
+   "qty": 1,
+   "optional": false,
+   "option": null,
+   "group": "hull",
+   "swap": [
+    "orange",
+    1.6
+   ],
+   "grams": 2.0,
+   "print_size_mm": [
+    58.5,
+    16.0,
+    2.2
+   ],
+   "step": "hardware/cad/step/1-body/hull_name_plate.step",
+   "stl": "hardware/cad/stl/1-body/hull_name_plate.stl"
+  },
+  {
+   "name": "hull_model_plate",
+   "spool": "white",
+   "material": "White ELEGOO PLA+",
+   "colour": "white",
+   "role": "PROJECT / OLIVAW / JW-1 plate, letters raised 0.6 mm in orange (glued on)",
+   "orientation": "flat, back down; at 1.6 mm pause and swap to orange for the letters",
+   "qty": 1,
+   "optional": false,
+   "option": null,
+   "group": "hull",
+   "swap": [
+    "orange",
+    1.6
+   ],
+   "grams": 2.6,
+   "print_size_mm": [
+    43.8,
+    27.8,
+    2.2
+   ],
+   "step": "hardware/cad/step/1-body/hull_model_plate.step",
+   "stl": "hardware/cad/stl/1-body/hull_model_plate.stl"
+  },
+  {
+   "name": "hull_inlay_chevrons",
+   "spool": "orange",
+   "material": "Orange ELEGOO PLA+",
+   "colour": "orange",
+   "role": "inlay: two chevrons on the nose",
+   "orientation": "flat, outer face down (0.6 mm)",
+   "qty": 1,
+   "optional": false,
+   "option": null,
+   "group": "inlay",
+   "swap": null,
+   "grams": 0.2,
+   "print_size_mm": [
+    20.9,
+    35.8,
+    0.6
+   ],
+   "step": "hardware/cad/step/1-body/hull_inlay_chevrons.step",
+   "stl": "hardware/cad/stl/1-body/hull_inlay_chevrons.stl"
+  },
+  {
+   "name": "hull_inlay_pin_L",
+   "spool": "orange",
+   "material": "Orange ELEGOO PLA+",
+   "colour": "orange",
+   "role": "inlay: pinstripe, left side (front, middle, rear)",
+   "orientation": "flat, outer face down (0.6 mm)",
+   "qty": 1,
+   "optional": false,
+   "option": null,
+   "group": "inlay",
+   "swap": null,
+   "grams": 0.2,
+   "print_size_mm": [
+    168.8,
+    1.8,
+    0.6
+   ],
+   "step": "hardware/cad/step/1-body/hull_inlay_pin_L.step",
+   "stl": "hardware/cad/stl/1-body/hull_inlay_pin_L.stl"
+  },
+  {
+   "name": "hull_inlay_pin_R",
+   "spool": "orange",
+   "material": "Orange ELEGOO PLA+",
+   "colour": "orange",
+   "role": "inlay: pinstripe, right side",
+   "orientation": "flat, outer face down (0.6 mm)",
+   "qty": 1,
+   "optional": false,
+   "option": null,
+   "group": "inlay",
+   "swap": null,
+   "grams": 0.2,
+   "print_size_mm": [
+    168.8,
+    1.8,
+    0.6
+   ],
+   "step": "hardware/cad/step/1-body/hull_inlay_pin_R.step",
+   "stl": "hardware/cad/stl/1-body/hull_inlay_pin_R.stl"
+  },
+  {
+   "name": "hull_inlay_number",
+   "spool": "black_pla",
+   "material": "Black ELEGOO PLA+",
+   "colour": "black",
+   "role": "inlay: stencilled 01 on the rear deck",
+   "orientation": "flat, outer face down (0.6 mm)",
+   "qty": 1,
+   "optional": false,
+   "option": null,
+   "group": "inlay",
+   "swap": null,
+   "grams": 0.0,
+   "print_size_mm": [
+    12.6,
+    8.0,
+    0.6
+   ],
+   "step": "hardware/cad/step/1-body/hull_inlay_number.step",
+   "stl": "hardware/cad/stl/1-body/hull_inlay_number.stl"
+  },
+  {
+   "name": "hull_inlay_hazard",
+   "spool": "yellow",
+   "material": "Yellow ELEGOO matte PLA",
+   "colour": "yellow",
+   "role": "inlay: hazard mark, right rear (yellow)",
+   "orientation": "flat, outer face down (0.6 mm)",
+   "qty": 1,
+   "optional": false,
+   "option": null,
+   "group": "inlay",
+   "swap": null,
+   "grams": 0.0,
+   "print_size_mm": [
+    15.8,
+    5.2,
+    0.6
+   ],
+   "step": "hardware/cad/step/1-body/hull_inlay_hazard.step",
+   "stl": "hardware/cad/stl/1-body/hull_inlay_hazard.stl"
+  },
+  {
+   "name": "hull_inlay_hazard_bars",
+   "spool": "black_pla",
+   "material": "Black ELEGOO PLA+",
+   "colour": "black",
+   "role": "inlay: hazard mark bars (black)",
+   "orientation": "flat, outer face down (0.6 mm)",
+   "qty": 1,
+   "optional": false,
+   "option": null,
+   "group": "inlay",
+   "swap": null,
+   "grams": 0.0,
+   "print_size_mm": [
+    15.8,
+    5.2,
+    0.6
+   ],
+   "step": "hardware/cad/step/1-body/hull_inlay_hazard_bars.step",
+   "stl": "hardware/cad/stl/1-body/hull_inlay_hazard_bars.stl"
+  },
+  {
+   "name": "hull_caps",
+   "spool": "black_pla",
+   "material": "Black ELEGOO PLA+",
+   "colour": "black",
+   "role": "four caps over the screwdriver holes (pull out)",
+   "orientation": "head down, in a row",
+   "qty": 1,
+   "optional": false,
+   "option": null,
+   "group": "hull",
+   "swap": null,
+   "grams": 0.9,
+   "print_size_mm": [
+    44.6,
+    8.6,
+    4.6
+   ],
+   "step": "hardware/cad/step/1-body/hull_caps.step",
+   "stl": "hardware/cad/stl/1-body/hull_caps.stl"
+  },
+  {
+   "name": "hull_battery_spacer",
+   "spool": "black",
+   "material": "Black PETG",
+   "colour": "black",
+   "role": "battery spacer at the tray's front wall: 2.0 mm, sets the pack 1.0 mm back",
+   "orientation": "flat",
+   "qty": 1,
+   "optional": false,
+   "option": null,
+   "group": "hull",
+   "swap": null,
+   "grams": 1.6,
+   "print_size_mm": [
+    21.6,
+    30.0,
+    2.0
+   ],
+   "step": "hardware/cad/step/1-body/hull_battery_spacer.step",
+   "stl": "hardware/cad/stl/1-body/hull_battery_spacer.stl"
+  },
+  {
+   "name": "hull_voice_box",
+   "spool": "black_pla",
+   "material": "Black ELEGOO PLA+",
+   "colour": "black",
+   "role": "optional: speaker back box (sealed, glue the lid on)",
+   "orientation": "floor down",
+   "qty": 1,
+   "optional": true,
+   "option": "box",
+   "group": "voice",
+   "swap": null,
+   "grams": 4.8,
+   "print_size_mm": [
+    36.2,
+    23.6,
+    19.6
+   ],
+   "step": "hardware/cad/step/1-body/hull_voice_box.step",
+   "stl": "hardware/cad/stl/1-body/hull_voice_box.stl"
+  },
+  {
+   "name": "hull_voice_lid",
+   "spool": "black_pla",
+   "material": "Black ELEGOO PLA+",
+   "colour": "black",
+   "role": "optional: speaker box lid with the port, two tabs to the rear mass",
+   "orientation": "port tube up",
+   "qty": 1,
+   "optional": true,
+   "option": "box",
+   "group": "voice",
+   "swap": null,
+   "grams": 2.4,
+   "print_size_mm": [
+    36.2,
+    32.1,
+    9.6
+   ],
+   "step": "hardware/cad/step/1-body/hull_voice_lid.step",
+   "stl": "hardware/cad/stl/1-body/hull_voice_lid.stl"
+  },
+  {
+   "name": "buy_oled",
+   "bought": true,
+   "role": "0.96 inch SSD1306 module, 128 x 64 (olivaw-eyes) [measure]",
+   "grams": 8.0,
+   "optional": true,
+   "option": "eye"
+  },
+  {
+   "name": "buy_buzzer",
+   "bought": true,
+   "role": "KY-006 passive buzzer [measure]",
+   "grams": 2.0,
+   "optional": true,
+   "option": "buzzer"
+  },
+  {
+   "name": "buy_speaker",
+   "bought": true,
+   "role": "1 W 8 ohm micro speaker [measure]",
+   "grams": 3.5,
+   "optional": true,
+   "option": "full"
+  },
+  {
+   "name": "buy_amp",
+   "bought": true,
+   "role": "Mini PAM8403 [measure]",
+   "grams": 1.5,
+   "optional": true,
+   "option": "full"
+  },
+  {
+   "name": "buy_cable",
+   "bought": true,
+   "role": "4 mm braided sleeve, deck to head",
+   "grams": 1.0,
+   "optional": false,
+   "option": null
+  }
+ ]
+}

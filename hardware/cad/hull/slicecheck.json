@@ -1,0 +1,98 @@
+{
+ "slicer": "OrcaSlicer-2.5.4",
+ "settings": "0.2 mm layers, 4 walls, 40 % infill, supports off",
+ "pieces": {
+  "hull_battery_spacer": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_bezel": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_caps": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_chin": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_deck": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_eye_blank": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_front": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_head": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_inlay_chevrons": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_inlay_hazard": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_inlay_hazard_bars": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_inlay_number": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_inlay_pin_L": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_inlay_pin_R": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_keel": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_mast": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_model_plate": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_name_plate": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_rear": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_spine": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_status": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_voice_box": {
+   "sliced": true,
+   "warnings": []
+  },
+  "hull_voice_lid": {
+   "sliced": true,
+   "warnings": []
+  }
+ }
+}
