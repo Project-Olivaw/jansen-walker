@@ -1,5 +1,8 @@
 # Jansen walker: three body concepts (stage A)
 
+> **Round two** ([below](#round-two-a-hull-not-a-box-with-things-on-it)) replaces these three
+> concepts: the owner asked for a body designed as one machine, without a cage.
+
 **Status: concepts for the owner to choose from. Nothing on the robot changes yet.** The tub, the
 deck, the legs, the drive and every file under `hardware/` are exactly as they were; these are
 massing models (main volumes, silhouette, chamfers, panel lines and the name plate), not printable
@@ -319,3 +322,407 @@ printed flat, with the colour swap at the last 0.6 mm.
 - The manual tools have no way to pose a moving mechanism; `work/pose.py` does it for this walker
   from `sim/linkage.py`. A kit hook ("move these parts with these joints") would let any manual
   show a pose.
+
+## Round two: a hull, not a box with things on it
+
+**Status: three concepts for the owner to choose from. Nothing under `hardware/` changed.** The
+owner's answer to round one: "those are ideas", but go with something that could come from Arc
+Raiders, Star Wars or Halo; no cage (it is not needed, and it makes the robot harder to build and
+more fragile); the base body should be great and interesting from the start.
+
+![Round two, three concepts at one scale: three-quarter front and side](img/round2-concepts.png)
+
+### Why round one did not work
+
+All three round-one concepts left the rectangular tub as it was and bolted shapes onto it: a cage
+(A), humps (B), a torso (C). From any angle the tub was still there, so the robot still read as a
+box with things on it. Round two changes the body itself: the tub becomes a faceted **keel** that
+is the structural chassis, and the armour above it is shaped as one machine with shoulders over the
+front legs, a body, hips over the rear legs and a head forward.
+
+### The design language, in my own words
+
+Only the language is taken. None of the three concepts uses a recognisable shape from the three
+sources: no walker head from the films, no vehicle from the games, no specific machine.
+
+- **Arc Raiders (the machines).** Heavy industrial plating, cut with deep chamfers and laid in
+  layers so one panel always sits on top of another. The mechanism is not hidden: dark joints,
+  rams and spines show between the plates. The "face" is a cluster of sensors of different sizes
+  rather than eyes. Everything looks made to do a job, and a little worn.
+- **Star Wars (walkers and droids).** A silhouette you can read from twenty metres: one strong
+  mass, a head or cockpit pushed forward on a chin or a neck. Long flat slab sides broken by
+  recessed bands, vents and small greebles so the size reads. Asymmetry used once and on purpose
+  (one antenna, one dish), never everywhere.
+- **Halo (the UNSC side).** Hard, angular faceting with no rounded toy shapes. Thick bevelled
+  edges, armour plates that overlap like scales so you see their edges and the shadow under them,
+  and a visor slit rather than a face.
+
+Common to all three, and what the round-one concepts lacked: a hierarchy (one big mass, a few
+medium ones, many small details), plates at different depths, and a head that gives the machine
+a heading.
+
+### What every concept shares: the keel and the deck
+
+`work/round2/hull.py` builds the new structural keel from today's tub. It is not drawn again from
+scratch. Every functional interface is carved out of `hardware/cad/step/1-body/chassis.step` as a
+"keep" zone and copied bit for bit; only the outside of the ends changes:
+
+- the R14 corners become 45 degree facets (8 mm legs), so the keel is an octagon in plan;
+- the lower end edges get a 9 mm 45 degree chamfer, closed inside by a new 3 mm skin that stays
+  more than 4 mm from the motor can;
+- two windows in the floor under the motor cans (21 x 18 mm), where the floor carries nothing.
+
+The deck (`hull.deck()`) is the Fusion deck with the same corner facets and three windows where it
+carries nothing (x -61 to -30, -11 to 15 and 34 to 73): about 4 g lighter, and the windows let air
+past the L298N and the buck.
+
+**The proof.** `hull.keep_proof()` compares, inside each keep zone, the new part with the old one
+by volume and by surface area. They must be equal. The last run checked 25 zones (24 on the keel, 1 on the deck); all 25 are identical (`work/round2/build2.py proof`, result in `keep_proof.json`).
+
+| Keep zone (each is a box or cylinder round the interface) | Count |
+| --- | --- |
+| 627ZZ bearing seat, with the `press` fit, front and rear, left and right | 4 |
+| Post flange pocket and its two inserts | 4 |
+| Deck screw insert | 4 |
+| Side wall the crank runs against (31 to 35.6 mm off the centre line, x within 86) | 4 |
+| Motor cradle with its cheeks, clamp posts and tray inserts | 2 |
+| Chain relief | 2 |
+| Hall sensor pad and wire slot | 2 |
+| Drain and wire hole | 1 |
+| Rim under the deck | 1 |
+| Deck: the whole plate except its three windows | 1 |
+
+So the bearing bores, post holes, cradle faces, chain paths, deck and tray screws, the battery
+tray (unchanged, still the Fusion part), the switch cut-out and the wire paths are today's. The
+ESP32's USB port keeps its place on the deck; every concept leaves it open from the side or
+behind a lift-off piece.
+
+**What this means for the Fusion scripts.** The final hull will be a CadQuery part that
+supersedes the Fusion `chassis` and `deck`. Following `hardware/cad/FUSION_PROMPT_HULL.md`, it
+would live in `hardware/cad/hull/`, export `hull_<piece>.step` and `.stl` plus
+`hull_assembly.step` in the robot frame, and `hardware/cad/hull/replaces.txt` would read
+`chassis` and `deck` for every concept here (the battery tray stays a Fusion part). The Fusion
+scripts keep the legs, cranks, couplers, sprockets, chains, bearings, posts and motors; once the
+owner runs that prompt, Fusion imports the hull instead of modelling the tub and deck, and stops
+exporting their print files. Nothing in Fusion changes in this round.
+
+**Balance.** The walker stands on two diagonal feet for most of the turn, and the line between
+them passes within half a millimetre of the middle of the robot, so the centre of mass must stay
+within about 0.5 mm of x = 0 (`work/round2/stance.py`). A head out front moves it forward by 1 to
+3 mm. Every concept puts it back by sliding the battery a few millimetres rearwards in its tray
+(the tray is open at the back; a printed spacer of that thickness sits against the front wall).
+Today's walker has 0.4 mm of static margin; without the voice the concepts have 0.4 to 0.5 mm, so they balance as well as today. D's spacer is 4 mm, E's 4.5 mm and F's 7.5 mm.
+
+### D: Hauler (Arc Raiders language)
+
+![D, three-quarter front](img/r2-d-front.png)
+
+| Side | Top | Back | Mid-stride |
+| --- | --- | --- | --- |
+| ![](img/r2-d-side.png) | ![](img/r2-d-top.png) | ![](img/r2-d-back.png) | ![](img/r2-d-stride.png) |
+
+An industrial work machine. Two heavy armour masses ride over the leg pairs: the shoulders lean
+forward and the hips lean back (each is sheared 0.22 and 0.12), which gives a hunched stance with
+the weight over the front. Each mass is a core between the legs with a crest, two pauldron plates
+standing 1.6 mm proud of it over the legs (the layered look), skirts that hang outside the upper
+leg triangles and a chest plate. Between them the drive stays in view under a black spine: a box
+beam with three fins and two dummy rams, the "exposed mechanism" of the language. The head is low
+and forward on a ribbed black neck, with a sensor cluster for a face: one big ice-blue lens in a
+bezel, two small sensors and a yellow status light. A power pack with vents sits behind the hips,
+on a black bumper. JANSEN is on the hips, the PROJECT OLIVAW / JW-1 plate on the power pack.
+
+| Piece | Spool | Prints | Size (mm) | Mass (g) |
+| --- | --- | --- | --- | --- |
+| `d_keel`, `d_deck` | black PETG | as the chassis and deck today | 194 x 70 x 39, 194 x 70 x 12 | 116.8, 35.2 |
+| `d_shoulder` | white PLA+ | roof down, no supports | 68 x 135 x 47 | 32.7 |
+| `d_hip` (switch well) | white PLA+ | roof down, no supports | 61 x 135 x 36 | 27.1 |
+| `d_spine` | black PETG | on its side | 84 x 37 x 62 | 10.3 |
+| `d_head`, `d_neck` | white PLA+, black PETG | open back down; on its side | 41 x 42 x 36, 20 x 20 x 26 | 11.5, 2.9 |
+| `d_tail`, `d_tail_mount` | white PLA+, black PETG | open front down; flat | 30 x 56 x 36, 45 x 44 x 22 | 10.6, 2.9 |
+| face, lens, sensors, status light | black, ice blue, yellow PLA | flat | up to 23 x 31 x 4 | 2.2 |
+| name and model plates | white PLA+, letters orange after a swap at 2.0 mm | flat | 52 x 14, 47 x 28 | 5.1 |
+| inlays (stripes, 01, hazard), caps, sleeve | orange, black, yellow PLA; bought sleeve | flat | small | 2.4 |
+
+Every piece fits the 200 x 200 mm bed.
+
+### E: Vanguard (Star Wars language)
+
+![E, three-quarter front](img/r2-e-front.png)
+
+| Side | Top | Back | Mid-stride |
+| --- | --- | --- | --- |
+| ![](img/r2-e-side.png) | ![](img/r2-e-top.png) | ![](img/r2-e-back.png) | ![](img/r2-e-stride.png) |
+
+One long wedge hull: pointed in plan at the front, rising from z 58 at the nose to z 74 over the
+rear half, with flat slab sides outside the legs. The sides are broken by two recessed bands and a
+row of vents, the top by panel lines, a hatch and three small greebles. A black rail runs along the
+nose crest. One sensor mast stands on the left rear corner, the only asymmetric thing on the robot.
+The head is a wide, flat droid head with a black visor band and one big eye, carried forward of the
+hull on a black chin mount that bolts to the keel's front end. JANSEN sits on the sloped nose (the
+plate follows the slope), PROJECT OLIVAW / JW-1 on the flat rear deck. The hull splits at x -12
+into a front and a rear piece for the bed; the front piece lifts off for the USB port.
+
+| Piece | Spool | Prints | Size (mm) | Mass (g) |
+| --- | --- | --- | --- | --- |
+| `e_keel`, `e_deck` | black PETG | as the chassis and deck today | 194 x 70 x 39, 194 x 70 x 12 | 116.8, 35.2 |
+| `e_hull_front` | white PLA+ | roof down, no supports | 116 x 129 x 40 | 37.9 |
+| `e_hull_rear` (switch well) | white PLA+ | roof down, no supports | 98 x 129 x 41 | 41.1 |
+| `e_head`, `e_chin` | white PLA+, black PETG | open back down; on its side | 33 x 50 x 34, 23 x 16 x 24 | 9.7, 3.6 |
+| `e_mast`, `e_spine` (nose rail) | black PETG | lying down | 32 x 10 x 10, 20 x 5 x 8 | 1.3 |
+| face, lens, status light | black, ice blue, yellow PLA | flat | 19 x 43 x 4 | 1.8 |
+| name and model plates | white PLA+, letters orange after a swap at 2.0 mm | flat (JANSEN follows the nose slope) | 58 x 16, 47 x 28 | 5.5 |
+| inlays (chevrons, pinstripes, 01, hazard), caps, sleeve | orange, black, yellow PLA; bought sleeve | flat | small | 3.4 |
+
+Every piece fits the 200 x 200 mm bed.
+
+### F: Bastion (Halo language)
+
+![F, three-quarter front](img/r2-f-front.png)
+
+| Side | Top | Back | Mid-stride |
+| --- | --- | --- | --- |
+| ![](img/r2-f-side.png) | ![](img/r2-f-top.png) | ![](img/r2-f-back.png) | ![](img/r2-f-stride.png) |
+
+Armour in overlapping scales. A big shoulder scale over the front legs laps backwards over a
+lower waist scale, and a big hip scale over the rear legs laps forwards over it, so the waist is
+the lowest point and both lips throw a shadow line onto it. Every scale is hexagonal in section
+(crest, 45 degree bevels, a flatter fall to the edge) with thick bevelled ends; the lips are
+undercut at about 55 degrees and are V-shaped in plan. The waist scale is black and carries a
+grille over the L298N heat sink. The head is a low helmet with a brow ridge and a visor slit, on a
+black chin. JANSEN is on the shoulder crest, PROJECT OLIVAW / JW-1 on the hip crest.
+
+| Piece | Spool | Prints | Size (mm) | Mass (g) |
+| --- | --- | --- | --- | --- |
+| `f_keel`, `f_deck` | black PETG | as the chassis and deck today | 194 x 70 x 39, 194 x 70 x 12 | 116.8, 35.2 |
+| `f_shoulder` | white PLA+ | roof down, no supports (lip undercut at about 55 degrees) | 58 x 129 x 39 | 28.3 |
+| `f_hip` (switch well) | white PLA+ | roof down, no supports | 76 x 129 x 38 | 36.5 |
+| `f_waist` (hex grille) | black PETG | roof down | 104 x 88 x 14 | 21.5 |
+| `f_head`, `f_chin` | white PLA+, black PETG | open back down; on its side | 34 x 44 x 32, 17 x 14 x 24 | 10.5, 2.7 |
+| face, lens, status light | black, ice blue, yellow PLA | flat | 19 x 32 x 4 | 1.1 |
+| name and model plates | white PLA+, letters orange after a swap at 2.0 mm | flat | 52 x 14, 47 x 28 | 5.1 |
+| inlays (stripes, 01, hazard), caps, sleeve | orange, black, yellow PLA; bought sleeve | flat | small | 2.2 |
+
+Every piece fits the 200 x 200 mm bed. The waist scale rests under both lips; in stage B it gets
+two clips so it cannot rattle.
+
+### The optional droid voice
+
+The owner may add a droid voice (the `olivaw-voice` kit, built separately). Every concept shows
+where it goes, and nothing depends on it: the walker is built, balanced and checked without it,
+and the voice parts can be left out without changing any other part. `work/round2/voice.py` adds
+them; all sizes are catalogue values to `[measure]`.
+
+| | Where | Parts |
+| --- | --- | --- |
+| Buzzer (the minimum voice) | in the head's left cheek, behind three 1.2 mm grille slots cut through the cheek | a KY-006 board (18.5 x 15 mm, buzzer about 12 mm round) in a printed frame that becomes part of the head in stage B |
+| Speaker (optional) | at the back of the body, firing down out of its box: D in the power pack, E and F under the rear armour beside the switch well | a 1 W 8 ohm micro speaker (taken as 30 x 20 x 4.5 mm) in a sealed back box of about 15 cm3 net, with a 5.5 mm port tube through its side wall |
+| Amplifier | on the deck behind the buck, on the 5 V rail, clear of the buck's standoffs and the rear deck screw | a Mini PAM8403 board (22 x 18 mm) |
+
+The speaker does not go in the head, although the head is where a voice "belongs". The box and
+speaker weigh about 12 g; at the head that moves the centre of mass forward by about 1.5 mm, more
+than the battery spacer can take back, and it would fill the space the sensor face and a camera
+need. At the back the same mass helps the balance. The buzzer is light enough for the head and is
+what makes the head "talk".
+
+![D, the voice parts with the armour drawn as a ghost](img/r2-d-voice.png)
+
+| E | F |
+| --- | --- |
+| ![](img/r2-e-voice.png) | ![](img/r2-f-voice.png) |
+
+| Concept | Variant | Net mass | Torque margin | Centre of mass x | Stance margin | Pack position that centres it |
+| --- | --- | --- | --- | --- | --- | --- |
+| D | no voice | +101.2 g | 1.351 | 0.0 mm | 0.5 mm | x -4.0 |
+| D | buzzer only | +105.2 g | 1.345 | 0.6 mm | 0.1 mm | x -7.2 |
+| D | full voice | +119.4 g | 1.325 | -1.2 mm | -0.2 mm | x +2.5 |
+| E | no voice | +97.8 g | 1.356 | 0.0 mm | 0.4 mm | x -4.5 |
+| E | buzzer only | +101.8 g | 1.350 | 0.6 mm | 0.1 mm | x -7.7 |
+| E | full voice | +115.5 g | 1.330 | -0.4 mm | 0.3 mm | x -2.4 |
+| F | no voice | +101.4 g | 1.350 | 0.0 mm | 0.5 mm | x -7.5 |
+| F | buzzer only | +105.4 g | 1.345 | 0.5 mm | 0.2 mm | x -10.2 |
+| F | full voice | +119.0 g | 1.325 | -0.5 mm | 0.2 mm | x -4.8 |
+
+(The stance and centre of mass in each row are with the pack where the concept puts it; the last
+column is where it should go for that variant. D with the full voice would want the pack 2.5 mm
+forward of today's place, but it already sits 1 mm from the tray's front wall, so in D the
+speaker box would move about 15 mm forward inside the power pack instead.)
+
+What it costs:
+
+- **Mass.** The buzzer and its pocket add 4.0 g; the whole voice adds about 18 g
+  (pocket 2.0, buzzer 2.0, back box 8.6 to 9.2, speaker 3.5, amplifier 1.5), plus about 3 g of
+  leads that are not modelled. The buzzer alone takes the torque margin to 1.345 to 1.350, just
+  under or on the 1.35 line; the whole voice takes it to 1.325 to 1.330. So the voice either waits
+  for the bench torque test, or stage B finds the grams (the pocket printed into the head instead
+  of a separate frame saves about 1 g; using the armour's own walls as part of the back box saves
+  3 to 4 g), or the walker runs on a lighter pack (see the open questions).
+- **Clearance.** The voice parts sit inside the armour and the head, so they change no clearance
+  to the legs or chains (the sweep above includes them). Inside, the tightest gaps are 0.85 mm from the buzzer pocket to the neck or chin, 0.4 to 0.8 mm from
+  the speaker box to the armour skin above it, and 0.5 mm from the amplifier to the deck (it
+  stands on 3 mm standoffs beside the buck's).
+  The speaker box takes the space at the back that was free; the buzzer takes the lower half of
+  the head's left side, so a camera board would go on the right.
+- **Balance.** The voice moves the centre of mass, and the battery spacer is what puts it back:
+  the table gives, for each case, where the pack must sit. The tray holds the pack from x 0 (today)
+  back to about x -10, so every case fits, F with the buzzer only at the very end of the range.
+
+### Livery and working detail
+
+The owner's note on another robot ("a bunch of squared boxes", wanting sharper, more science
+fiction looks with more soul) applies here too, so every concept carries a livery and the
+details of a working machine (`work/round2/livery.py`):
+
+- **Inlays, not paint.** Orange stripes and chevrons, a stencilled "01" (black, with the stencil
+  bridges) and small yellow-and-black hazard marks are the outer 0.8 mm of the armour, taken out
+  and printed as separate flat pieces in orange, black or yellow, then pressed or glued in. They
+  sit on flat faces only (a stripe that crosses a fold is one piece per face), and they cost no
+  mass: the armour loses what the inlay weighs.
+- **Hex grilles where air is needed.** E over the L298N in its roof, F in the black waist scale
+  over the L298N, D in the power pack's back wall.
+- **Caps over the screwdriver holes.** Black plugs with a hex-socket head close the four holes
+  down to the deck screws, so the armour shows its fixings.
+- **A sleeved lead to the head**, a 4 mm braided loop from the deck's front edge to the head. It
+  is real: the buzzer, the status light and a camera later need it.
+- D's rams and spine, F's exposed black waist and E's mast stay as the visible mechanism.
+
+| Concept | Orange | Stencil and hazard | Hex grille |
+| --- | --- | --- | --- |
+| D | a double stripe on each shoulder skirt | "01" on the hip skirts, hazard marks on both sides of the power pack | the power pack's back wall |
+| E | two chevrons on the nose, a pinstripe between the bands on both slab sides | "01" on the left rear flank, hazard mark on the right rear flank | the roof over the L298N |
+| F | a double stripe on each shoulder skirt | "01" on the hip skirts, hazard mark on the helmet's right cheek | the waist scale over the L298N |
+
+The renders here are the manual's renderer (flat shading with ambient occlusion and outlines).
+Photo-real colour renders in Blender are possible headless, and worth doing for the one concept
+the owner picks, in stage B.
+
+### The checks
+
+All by `work/round2/run.sh` (about 45 minutes), against the real walker assembly and the real
+linkage, with every voice part fitted (the worst case for clearance and mass):
+
+| | D Hauler | E Vanguard | F Bastion |
+| --- | --- | --- | --- |
+| Net mass, no voice (round one's B: +103 g) | +101.2 g | **+97.8 g** | +101.4 g |
+| Torque margin, no voice (1.35 is the floor) | 1.351 | **1.356** | 1.350 |
+| Closest leg, full crank turn (exact, 120 angles) | 4.65 mm | 4.65 mm | 4.65 mm |
+| Closest armour to a leg (1 mm cells, pessimistic) | 6.9 mm | 4.6 mm | 4.6 mm |
+| Closest new material to a chain | 13.9 mm | 28.2 mm | 26.7 mm |
+| Closest new material to a fixed part (posts, boards, switch, battery) | 2.5 mm | 2.5 mm | 2.5 mm |
+| Camera field of view (70 x 55 degrees) blocked by | nothing | nothing | nothing |
+| Every piece on the 200 x 200 mm bed | yes | yes | yes |
+| Keep-zone proof | identical | identical | identical |
+
+- **Legs.** The closest point in all three is the same: a post screw head at the keel's new
+  corner facet, 4.65 mm at crank 0, so the facets set the limit, not the armour. Round one's B
+  was 4.25 mm.
+- **Chains.** They still run inside the keel; the kept chain reliefs are today's (proven
+  identical), and no new material comes within 13.9 mm.
+- **Fixed parts.** 2.5 mm from the keel's new facet to the front pivot post; 3.4 mm from D's spine
+  to the L298N's terminal block; 5.5 mm from the deck's new corner to the rocker switch; 6.4 mm
+  from F's waist to the L298N heat sink.
+- **Torque.** `sim/report.py` with the added mass. The base robot meets 1.35 in all three, E with
+  the most room. The voice does not (see above).
+- **Stance.** `work/round2/stance.py`, every 3 degrees of crank: the centre of mass stays inside
+  the two-foot support line by 0.4 to 0.5 mm, as today's 0.4 mm.
+- **Screw tubes.** Every armour piece sits on two deck screws through vertical tubes with a 6.6 mm
+  screwdriver hole (M3 x 12 through a 4 mm foot, as in round one). D's shoulders and hips lean,
+  but the tubes and the switch well are added after the lean so they stay vertical over the deck
+  screws and the switch.
+- **USB and switch.** The ESP32's USB port is under the front armour piece in all three: two deck
+  screws and it lifts off. The rocker is reached through a 20 x 22 mm well in the rear piece, the
+  same in all three.
+
+![Each concept mid-stride, at the crank angle where a leg comes closest](img/r2-e-stride.png)
+
+### Side by side, and against round one
+
+![Round two's favourite next to round one's B, same camera and scale](img/round2-hero.png)
+
+| | D Hauler | E Vanguard | F Bastion |
+| --- | --- | --- | --- |
+| Language | Arc Raiders: heavy plates, exposed spine and rams, sensor-cluster face | Star Wars: one wedge hull, slab sides, one mast, droid eye | Halo: overlapping bevelled scales, visor slit |
+| Reads as | a hunched work machine with a neck and a tail | a single armoured vehicle-creature | an armoured beetle |
+| Main printed pieces | shoulder, hip, spine, head, neck, tail | front hull, rear hull, head, chin | shoulder, hip, waist, head, chin |
+| Boards in view | yes, between the masses | no | no (grille only) |
+| Mass and margin (no voice) | +101.2 g, 1.351 | +97.8 g, 1.356 | +101.4 g, 1.350 |
+
+### Recommendation: E, the Vanguard
+
+E is the one that is a body rather than parts on a body. From every view it is one hull: a wedge
+that rises towards the rear, with the slab sides, recessed bands, the mast and the forward droid
+eye doing what the Star Wars language does, so the machine has a front, a back and a heading
+without any piece looking bolted on. It is also the lightest of the three (+97.8 g against round
+one's +103 g, margin 1.356), the only one that still meets 1.35 with the buzzer fitted, and it
+needs the fewest big prints: two hull halves, each on two deck screws.
+
+What detailing (stage B) should fix in E:
+
+- The black keel still shows from the side under the hull. Pulling the slab sides lower between
+  the leg pairs, where the legs leave room, would hide more of it; it costs a few grams and needs
+  the exact sweep again.
+- The head is small for the hull. A 10 to 15 % larger head with the eye kept where it is would
+  balance the silhouette; the spacer takes up the 1 mm the centre of mass moves.
+- Weigh the first hull half before printing the second.
+
+D is the second choice if the owner wants more character than cleanness: the neck, the tail and
+the visible spine make it the most "alive", at 3.4 g more. F is the strongest Halo look, but it
+needs the thickest spacer (7.5 mm, and 10.2 mm with the buzzer, the end of the tray).
+
+### How it would be built (stage B)
+
+The hull becomes a CadQuery package that supersedes the Fusion `chassis` and `deck`, following
+`hardware/cad/FUSION_PROMPT_HULL.md`:
+
+- source in `hardware/cad/hull/`, generated from `params.toml`, the leg envelope and the keep
+  zones of this round (`work/round2/hull.py` is the start of it);
+- outputs `hardware/cad/step/1-body/hull_<piece>.step` and `hardware/cad/stl/1-body/hull_<piece>.stl`
+  for the keel, the deck and every armour piece, plus `hull_assembly.step` in the robot frame;
+- `hardware/cad/hull/replaces.txt` reading `chassis` and `deck` (the battery tray stays the Fusion
+  part, recoloured black);
+- `hardware/cad/hull/check.py` with this round's keep-zone proof, sweep, chain, static, torque
+  and stance checks.
+
+Fusion keeps the legs, cranks, couplers, sprockets, chains, bearings, posts and motors. After the
+owner runs the prompt in `FUSION_PROMPT_HULL.md`, Fusion imports the hull for motion studies and
+the video, and stops exporting `chassis` and `deck`. Stage B also adds what concepts leave out:
+insert bosses and screw seats in the armour, 0.2 mm clearance for each inlay, the waist and voice
+clips, and a full CAD report.
+
+### Open questions for the owner
+
+1. Which concept: E (recommended), D or F, or a mix (for example E with D's neck and tail)?
+2. The base robot meets 1.35 by 0.000 to 0.006. Should stage B wait for the bench torque test of
+   the TT motors before committing the mass?
+3. The voice: buzzer only (4 g, margin about 1.35), or the speaker too (18 g, margin 1.33)? The
+   owner has five 2S 1200 mAh packs; one would weigh about 100 g less than the 3S 2200 and give
+   all the mass back, but it runs the TT motors at 7.4 V instead of 11.1 V, so speed and torque
+   need the bench check first. This is an option, not a recommendation.
+4. The battery spacer is how every concept balances. Is a printed spacer at the tray's front
+   wall acceptable, with a different thickness if the voice is fitted?
+5. A camera in the head: the buzzer takes the left cheek, so the camera board would sit on the
+   right. Does the owner want a camera, so stage B sizes the head for it?
+6. The livery: are the "01" stencil, the hazard marks and the chevrons the right amount, or
+   should they be fewer?
+
+### What was not verified
+
+- Nothing was printed or weighed. Masses are the estimate of round one (solid walls, 40 % infill)
+  and catalogue values for the bought voice parts; every size marked `[measure]` is unmeasured.
+- The checks are static and kinematic: no dynamic walking test, no shake test of the armour on two
+  screws per piece, no drop test of the head on its neck or chin.
+- The stance margin (0.4 to 0.5 mm) is as small as today's; the real walker's balance depends on
+  the real pack, leads and screws.
+- The inlay fit (press or glue, 0.2 mm clearance), the stencil bridges at 0.7 mm and the hex
+  grille webs at 1.2 mm were not test-printed.
+- The speaker box was sized for volume only; its sound, and the buzzer through three slots, were
+  not tested. The `olivaw-voice` kit's final parts may differ.
+- Fusion was not run, so the import of the hull into the Fusion design is untested.
+
+### Kit gaps found (not changed here)
+
+- `scene.shot()` draws ghosts in one fixed grey at 25 % opacity; a colour and opacity per ghost
+  pattern would make x-ray figures (like the voice pictures) clearer.
+- The kit has no decal or inlay helper (text or a shape cut as a thin layer from a curved part
+  and printed in another colour); `work/round2/livery.py` does it for this repo.
+- The manual renderer has no material or photo-real mode; a headless Blender path in the kit
+  would give colour renders for every robot.

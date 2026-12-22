@@ -25,14 +25,14 @@ import geo  # noqa: E402
 BED = (200.0, 200.0, 220.0)
 
 
-def bought(battery_z=-47.0):
+def bought(battery_z=-47.0, battery_x=0.0):
     """Boards, switch and battery where the walker carries them (docs/manual/tools/hardware.py)."""
     return [
         ("pcb_l298n_1", op.get("l298n"), op.loc(2.0, 0.0, 25.0)),
         ("pcb_esp32_1", op.get("esp32_devkit_v1"), op.loc(53.5, 0.0, 28.6, rx=180)),
         ("pcb_buck_1", op.get("mp1584en"), op.loc(-45.5, 0.0, 24.0)),
         ("ref_switch_1", op.get("rocker_switch"), op.loc(geo.SWITCH["x"], geo.SWITCH["y"], geo.DECK_TOP, rz=90)),
-        ("bat_pack_1", op.get("lipo_3s_2200"), op.loc(0.0, 0.0, battery_z, rz=180)),
+        ("bat_pack_1", op.get("lipo_3s_2200"), op.loc(battery_x, 0.0, battery_z, rz=180)),
     ]
 
 
@@ -56,12 +56,13 @@ def build(key, out):
                          volume_cm3=round(p.shape.Volume() / 1000, 2),
                          com=[round(v, 1) for v in com.toTuple()], print_box=pb, fits_bed=fits(pb)))
     battery_z = getattr(mod, "BATTERY_Z", -47.0)
-    for name, part, at in bought(battery_z):
+    battery_x = getattr(mod, "BATTERY_X", 0.0)          # a spacer at the tray's front wall moves it back
+    for name, part, at in bought(battery_z, battery_x):
         assy.add(part.assembly(name, at))
     step = os.path.join(out, "concept_%s.step" % key)
     assy.save(step)
     info = dict(key=key, title=mod.TITLE, idea=mod.IDEA, eye=list(getattr(mod, "EYE", ())),
-                replaces=getattr(mod, "REPLACES", {}), battery_z=battery_z, parts=rows,
+                replaces=getattr(mod, "REPLACES", {}), battery_z=battery_z, battery_x=battery_x, parts=rows,
                 added_g=round(sum(r["mass_g"] for r in rows), 1))
     json.dump(info, open(os.path.join(out, "concept_%s.json" % key), "w"), indent=1)
     print("%s  %d parts  %.1f g printed" % (key, len(rows), info["added_g"]))

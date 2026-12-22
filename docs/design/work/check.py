@@ -176,7 +176,8 @@ def mass(info):
     total = BASE_G + added - removed
     com = (BASE_G * BASE_COM + moment) / total
     bz = info.get("battery_z", -47.0) + 10.5                    # library pack is 21 mm tall
-    com = com + np.array([0, 0, 175.0 * (bz - OLD_BATTERY_Z) / total])
+    bx = info.get("battery_x", 0.0)                             # pack moved along the tray
+    com = com + np.array([175.0 * bx / total, 0, 175.0 * (bz - OLD_BATTERY_Z) / total])
     params = pose.load_params()
     p2 = copy.deepcopy(params)
     p2["mass"]["printed_g"] += added - removed
