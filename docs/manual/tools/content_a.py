@@ -78,6 +78,12 @@ BLOCKS = [
         ["M3 heat-set insert", "58", "see Inserts"],
         ["1.75 mm filament", "52 x 10 mm", "chain pins"],
         ["20 mm hook-and-loop strap", "1", "battery"]]),
+    ("table", ["Optional: voice and eye", "Qty", "Where"], [
+        ["Passive buzzer (KY-006 module or a bare 12085)", "1", "tail, under the rear roof; wiring in E1"],
+        ["NPN transistor (2N2222, S8050 or BC337), 1N4148 diode", "1 each", "the buzzer's driver stage"],
+        ["Resistors 1 kOhm, 10 kOhm, 33 Ohm; capacitor 10 uF", "1 each", "the buzzer's driver stage"],
+        ["0.96 inch OLED, SSD1306, I2C", "1", "the eye, behind the head's window (G2)"],
+        ["M2 x 5 self-tapping", "4", "the eye display"]]),
     ("p", "Tools: 2 mm hex key, soldering iron for the inserts and the wiring, multimeter (to set the buck to 5.0 V), "
           "wire stripper, calipers, flush cutters, a small vice or clamp."),
 

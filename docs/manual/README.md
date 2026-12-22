@@ -120,6 +120,14 @@ Bought parts.
 | 1.75 mm filament | 52 x 10 mm | chain pins |
 | 20 mm hook-and-loop strap | 1 | battery |
 
+| Optional: voice and eye | Qty | Where |
+| --- | --- | --- |
+| Passive buzzer (KY-006 module or a bare 12085) | 1 | tail, under the rear roof; wiring in E1 |
+| NPN transistor (2N2222, S8050 or BC337), 1N4148 diode | 1 each | the buzzer's driver stage |
+| Resistors 1 kOhm, 10 kOhm, 33 Ohm; capacitor 10 uF | 1 each | the buzzer's driver stage |
+| 0.96 inch OLED, SSD1306, I2C | 1 | the eye, behind the head's window (G2) |
+| M2 x 5 self-tapping | 4 | the eye display |
+
 Tools: 2 mm hex key, soldering iron for the inserts and the wiring, multimeter (to set the buck to 5.0 V), wire stripper, calipers, flush cutters, a small vice or clamp.
 
 ## Fit tests
@@ -405,6 +413,18 @@ Signals:
 
 > Take the two jumpers off `ENA` and `ENB`. Battery voltage sensing on GPIO 34 (100 k and 22 k divider) is optional and is the same as on the Olivaw car.
 
+Optional voice and eye. Wire them now if you will fit them: the hull covers the deck. The firmware needs its `voice` and `eyes` features (see First run).
+
+| Part | Wire |
+| --- | --- |
+| NPN transistor | base to GPIO 4 through 1 kOhm, 10 kOhm from base to `GND`, emitter to `GND` |
+| Buzzer | plus to buck `OUT+` (5 V) through 33 Ohm, minus to the transistor's collector |
+| 1N4148 diode | across the buzzer: stripe (cathode) to the 5 V side, the other end to the collector |
+| 10 uF capacitor | across 5 V and `GND`, next to the stage |
+| Eye display, four wires | `SDA` to GPIO 32, `SCL` to GPIO 33, `VCC` to ESP32 `3V3`, `GND` to ESP32 `GND` |
+
+> Measure the buzzer before wiring it: 10 to 50 Ohm between its pins is a magnetic element and needs the transistor and the diode; open is a piezo: leave the diode out and put 1 kOhm across it. Never wire a buzzer straight to a GPIO. Its ground goes back to the ESP32's `GND` pin, not through the motor wiring. On the KY-006 use `S` and `-`; check its pinout with the meter `[measure]`.
+
 ### E2  Deck on
 
 **You need:** 4 x M3 x 8 (blue)
@@ -435,7 +455,7 @@ Thread the strap through the two slots in the tray floor. Push the 2 mm spacer i
 
 ## First run
 
-Firmware: [olivaw-fw](https://github.com/Project-Olivaw/olivaw-fw), unchanged. App: [olivaw-pilot](https://github.com/Project-Olivaw/olivaw-pilot).
+Firmware: [olivaw-fw](https://github.com/Project-Olivaw/olivaw-fw) (`./scripts/flash.sh`; with the voice and the eye, `./scripts/flash.sh voice,eyes`). App: [olivaw-pilot](https://github.com/Project-Olivaw/olivaw-pilot).
 
 | Step | Do | Expect |
 | --- | --- | --- |
@@ -450,6 +470,22 @@ Firmware: [olivaw-fw](https://github.com/Project-Olivaw/olivaw-fw), unchanged. A
 | one leg is out of step | that crank is half a turn off: see B6 |
 | a chain clicks or jumps | chain too loose or dots not aligned: see A3 |
 | it stalls on carpet | too heavy for the motors: try a lighter battery |
+
+With the voice and the eye (none of this has been tried on a walker yet):
+
+| Do | Expect |
+| --- | --- |
+| Switch on | a boot arpeggio; the eye opens |
+| Connect with the app, then walk and stop | a greeting; two beeps when the legs start; the eye narrows as they speed up |
+| Leave it alone | chatter now and then, blinks; the eye gets sleepy after 45 s |
+| Serial monitor (`./scripts/monitor.sh` in olivaw-fw), type `stats` | whether the display answers, and the timings |
+| Type `voice off` or `eyes off` | silence, or a dark display (`on` brings them back; every boot starts on) |
+
+| If | Fix |
+| --- | --- |
+| no sound | check the stage against E1; a buzzer is loudest at 1.5 to 2.5 kHz and the motors may drown it |
+| the eye stays dark and `stats` says the display does not answer | SDA and SCL swapped, no 3.3 V, or an address other than 0x3C |
+| the picture is shifted two columns with a stripe at one edge | the module is an SH1106, not an SSD1306: see olivaw-eyes `docs/04-firmware.md` |
 
 > **Warning.** Always move both sticks together. Unequal commands make the two motors pull against each other through the chains. Keep the 55 percent power limit of the firmware on a 3S pack, and keep a cell alarm on the battery.
 
