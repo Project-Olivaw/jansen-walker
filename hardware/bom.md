@@ -19,6 +19,22 @@ from [`params.toml`](params.toml); the fastener counts follow the joints describ
 | M3 washers | about 30 | pivots and posts | from the kit |
 | Filament: PETG black 2 kg, PLA+ orange 1 kg, TPU 95A black 1 kg; ELEGOO PLA+ white, black, ice blue and yellow | | every printed part | see [Printed parts](#printed-parts); about 404 g in total with the Vanguard hull (an estimate: nothing has been printed or weighed) |
 
+## Optional: voice and eye
+
+Run by `olivaw-fw` with `--features voice,eyes`; wiring in the manual, step E1. Compiled, never
+flashed or heard.
+
+| Part | Qty | Used for | Notes |
+| --- | --- | --- | --- |
+| KY-006 passive buzzer module | 1 owned | the voice, GPIO 4 | in the tail's card guides; element type and pinout `[measure]` (use `S` and `-`) |
+| Bare passive buzzer 12085, 16 ohm | 5 owned | spares or instead of the KY-006 | magnetic, about 16 ohm `[measure]`: needs the transistor stage and the diode |
+| NPN transistor (2N2222, S8050 or BC337) | 1 | buzzer driver | to find |
+| 1N4148 diode | 1 | across a magnetic buzzer | to find |
+| Resistors 1 kOhm, 10 kOhm, 33 Ohm; capacitor 10 uF | 1 each | buzzer driver: base, base pull-down, series, decoupling | to find |
+| 0.96 inch OLED, SSD1306, I2C, 128 x 64 | 1 owned | the eye, I2C0 on GPIO 32 / 33, address 0x3C | controller (SSD1306 or SH1106) `[measure]`; four M2 x 5 self-tapping screws |
+| PAM8403 amplifier module | 1 owned | the full voice, later | not driven yet: the car firmware has only the buzzer back end |
+| Speaker | 1 owned | the full voice, later | for the speaker box; size `[measure]` |
+
 ## In transit
 
 | Part | Qty | Used for | Notes |

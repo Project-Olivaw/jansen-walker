@@ -101,6 +101,12 @@ and `olivaw-pilot` drives it over BLE.
 - Keep the firmware's 55 percent duty cap on a 3S pack; the TT motors are 3 to 6 V parts.
 - Power wiring, the buck, the bulk capacitor and the battery divider are the same as the car:
   see `../P-Olivaw-Second-Brain/Hardware/Power and the 3S pack.md`.
+- Optional droid voice and eye: build `olivaw-fw` with `--features voice,eyes`
+  (`./scripts/flash.sh voice,eyes`). A passive buzzer through a transistor stage on GPIO 4 and a
+  0.96 inch SSD1306 on GPIO 32 (SDA) and 33 (SCL); wiring in the manual, step E1, the parts in
+  [`hardware/bom.md`](hardware/bom.md). Events, console mutes and timing:
+  [olivaw-fw `docs/voice-and-eyes.md`](https://github.com/Project-Olivaw/olivaw-fw/blob/master/docs/voice-and-eyes.md).
+  Compiled, never flashed.
 
 ## Not done yet
 
@@ -109,6 +115,7 @@ and `olivaw-pilot` drives it over BLE.
   (1.52 without it); both rest on a quoted stall figure. See `hardware/cad/CAD_REPORT.md` and the
   stage B note.
 - The hull in Fusion: run `hardware/cad/FUSION_PROMPT_HULL.md` so the Fusion model imports it.
-- The optional eye display (olivaw-eyes) and droid voice (olivaw-voice) are provided for in the
-  hull; their firmware is not in `olivaw-fw` yet.
+- The optional eye display and buzzer voice: the firmware is in `olivaw-fw` (features `voice` and
+  `eyes`) but has not been flashed, heard or seen. The PAM8403 amplifier and the speaker are not
+  driven yet: their back end is not ported to the car firmware's esp-hal 1.1.
 - Steering (version 2): see the last section of `docs/reverse-engineering.md`.
