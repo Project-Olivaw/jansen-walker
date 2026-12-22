@@ -112,7 +112,7 @@ def build(spacer_t=2.0):
         "buzzer guides and grille, speaker bosses", "roof down, no supports", ROOF_DOWN)
     add("hull_spine", spine, "black_pla", "the exposed middle: beam, grille hatch over the L298N, ribs, rams, flanks",
         "top down (the top plane on the bed), no supports; the flank edges bridge 19 mm", sp.print_rot())
-    add("hull_head", hd_shape, "white", "droid head, on the chin; the eye, three cheek vents",
+    add("hull_head", hd_shape, "white", "droid head, on the chin; eye window and standoffs for the 0.96 inch display, three cheek vents",
         "face down, no supports", [((0, 1, 0), 90)])
     add("hull_chin", hd.chin(), "black", "chin bracket: keel front face to the head", "plate down (its back on the bed)",
         [((0, 1, 0), -90)])
@@ -153,7 +153,7 @@ def build(spacer_t=2.0):
         "port tube up", ROOF_DOWN, optional=True, option="box", group="voice")
     # ---- bought parts the checks and pictures need ----
     add("buy_oled", hd.oled(), "black", "0.96 inch SSD1306 module, 128 x 64 (olivaw-eyes) [measure]", "bought",
-        bought=True, grams=K.BOUGHT_G["oled"], optional=True, option="eye", group="eye")
+        bought=True, grams=K.BOUGHT_G["oled"], optional=True, option="eye", group="eye", render=hd.oled_render())
     add("buy_buzzer", vc.buzzer(), "black", "KY-006 passive buzzer [measure]", "bought", bought=True,
         grams=K.BOUGHT_G["buzzer"], optional=True, option="buzzer", group="voice")
     add("buy_speaker", vc.speaker(), "black", "1 W 8 ohm micro speaker [measure]", "bought", bought=True,

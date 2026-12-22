@@ -133,6 +133,24 @@ def oled():
     return glass.fuse(board).fuse(pins)
 
 
+def oled_render():
+    """The module for the pictures: black board, a dark panel, and the olivaw-eyes CYCLOPS lens eye
+    lit on it (a rounded ring 64 x 41 px, a pupil 17 px with its highlight; 0.17 mm a pixel)."""
+    xg = XF - K.SKIN
+    px = OLED_AA[0] / 128.0
+    panel = box(xg - 0.2, xg, -OLED_AA[0] / 2, OLED_AA[0] / 2, WIN_Z - OLED_AA[1] / 2, WIN_Z + OLED_AA[1] / 2)
+
+    def rrect(w, h, r, x0, t):
+        return (cq.Workplane("YZ", origin=(x0, 0, WIN_Z)).sketch().rect(w, h).vertices().fillet(r).finalize()
+                .extrude(t).val())
+
+    w, h, lw = 64 * px, 41 * px, 2 * px
+    ring = rrect(w, h, h / 2 - 0.01, xg, 0.05).cut(rrect(w - 2 * lw, h - 2 * lw, h / 2 - lw - 0.02, xg - 0.1, 0.3))
+    pupil = cyl((xg, 0.0, WIN_Z), (1, 0, 0), 0.05, 17 * px).cut(cyl((xg - 0.1, -3 * px, WIN_Z + 3 * px), (1, 0, 0),
+                                                                     0.3, 4 * px))
+    return [(oled().cut(panel), "black"), (panel, "glass"), (ring.fuse(pupil), "screen")]
+
+
 def chin():
     """Black chin bracket: a plate on the keel's front face (wide enough for the two screws), a
     45 degree gusset and a narrower platform under the head. Each part is one profile across y."""

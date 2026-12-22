@@ -5,15 +5,16 @@ E's long top cover is opened between the masses. What is left there is one black
 * a box beam on the centre line that carries on the hull's roof line (its top is a plane 2 mm under
   both roofs) and runs into each mass through a slot in its end wall;
 * a hatch with a hex grille over the L298N and its heat sink;
-* five rib frames from the beam down to the flanks, and two hexagonal rams lying along the ribs;
+* six rib frames from the beam down to the flanks (the end ones carry the flank lips), and two
+  hexagonal rams along the top, from mass to mass;
 * the flanks: the slab sides of the hull carried through the middle, with the same recessed bands
   and orange pinstripe as the masses, so from the side it is still one long Vanguard hull.
 
 The motor driver, its heat sink and the wiring show between the ribs as mechanical detail; the
 grille and the ribs keep fingers and loose wires off the board. One M3 x 8 through each roof into
 an insert in the beam holds it. Printed top down (the top plane on the bed): ribs, walls and
-flanks grow up from it; the flanks' upper edges bridge 19 mm between ribs; the rams are hexagons
-with a vertex at the top of the print.
+flanks grow up from it; the flank lips are 50 degrees and the rams lie on a flat, so nothing needs
+a support.
 """
 import math
 

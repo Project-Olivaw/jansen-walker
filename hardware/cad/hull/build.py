@@ -168,7 +168,7 @@ def render_meshes(pcs, out, options=()):
         for i, (s, spool) in enumerate(p.render):
             fn = "%s_%d.stl" % (p.name, i)
             cq.exporters.export(s, os.path.join(out, fn), tolerance=0.03, angularTolerance=0.15)
-            idx.append(dict(name=p.name, file=fn, color=K.SPOOLS[spool][3]))
+            idx.append(dict(name=p.name, file=fn, color=K.SPOOLS[spool][3] if spool in K.SPOOLS else spool))
     json.dump(idx, open(os.path.join(out, "index.json"), "w"), indent=1)
     return idx
 
