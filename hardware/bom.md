@@ -118,3 +118,8 @@ torque of 0.086 N m (assuming half the motor torque is lost in the chain and piv
 The stall figure is the commonly quoted 0.8 kgf cm at 6 V and has not been measured on these
 motors. If the robot stalls on carpet, the first fix is a lighter pack (a 2S 1000 mAh pack saves
 about 110 g and needs the duty cap raised), not a bigger driver.
+
+With the Vanguard hull (net +78.4 g over the Fusion chassis and deck) the estimate is about 902 g
+and `torque_report()` gives a margin of 1.385; with the buzzer 1.380, with the full voice 1.361,
+with the eye display and its 6 g ballast 1.353. All of them estimates, none weighed: see
+[`../docs/design/2026-12-stage-b-vanguard.md`](../docs/design/2026-12-stage-b-vanguard.md).

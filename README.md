@@ -9,21 +9,25 @@ A 3D printed four-leg walker with Jansen-linkage legs, two TT gearmotors and two
 reverse engineered from the clips in `../inspo/linkage.mp4` and `../inspo/linkage-2.mp4` and
 adapted to parts already on the bench.
 
-![The walker as it will be printed: white body, orange legs, black drive](docs/manual/img/hero.png)
+![The walker with its Vanguard hull, as it will be printed: white armour, black spine and keel, orange legs](docs/design/img/hull-hero.png)
 
 Part of [Project Olivaw](https://github.com/Project-Olivaw) ([brand](https://github.com/Project-Olivaw/.github/blob/main/brand/README.md)).
 **Status: modelled, not printed.** The Fusion model, print-ready STL and STEP files and the CAD
-report are in [`hardware/cad/`](hardware/cad/). Nothing has been printed or run. The linkage
-geometry is checked by the script in `sim/` and again in the CAD; every dimension of a bought part
-is still a typical value marked `[measure]`.
+report are in [`hardware/cad/`](hardware/cad/). The body is the **Vanguard hull** (stage B of the
+redesign: E Vanguard's armour with D Hauler's open spine), modelled in CadQuery in
+[`hardware/cad/hull/`](hardware/cad/hull/) and checked against the legs, the chains and the motor
+torque ([`docs/design/2026-12-stage-b-vanguard.md`](docs/design/2026-12-stage-b-vanguard.md)).
+Nothing has been printed or run. The linkage geometry is checked by the script in `sim/` and again
+in the CAD; every dimension of a bought part is still a typical value marked `[measure]`.
 
 ## Building one
 
 Follow the **assembly manual**: [read it on GitHub](docs/manual/README.md) or download the
-[PDF](docs/manual/jansen-walker-assembly-manual.pdf) (26 pages). It covers the three fit-test
-prints, where the 52 inserts go, six step-by-step builds with pictures, the wiring and the first run.
+[PDF](docs/manual/jansen-walker-assembly-manual.pdf). It covers the three fit-test prints, where
+the 58 inserts go, seven step-by-step builds with pictures (the last one is the hull), the wiring
+and the first run. What to print, by colour and plate: [`hardware/print/`](hardware/print/README.md).
 
-<p align="center"><a href="docs/manual/README.md"><img src="docs/manual/img/map.png" width="520" alt="The six builds of the assembly manual"></a></p>
+<p align="center"><a href="docs/manual/README.md"><img src="docs/manual/img/map.png" width="520" alt="The seven builds of the assembly manual"></a></p>
 
 | File | What it is |
 | --- | --- |
@@ -33,7 +37,10 @@ prints, where the 52 inserts go, six step-by-step builds with pictures, the wiri
 | [`docs/reverse-engineering.md`](docs/reverse-engineering.md) | How the reference robot works and what this version changes |
 | [`hardware/params.toml`](hardware/params.toml) | Single source of truth for dimensions, parts and masses |
 | [`hardware/bom.md`](hardware/bom.md) | Parts, driver choice, fastener counts |
-| [`hardware/cad/FUSION_PROMPT.md`](hardware/cad/FUSION_PROMPT.md) | The prompt for Claude Desktop with the Fusion connector |
+| [`hardware/print/`](hardware/print/README.md) | Every STL to print, by colour and packed on 200 x 200 plates, with grams |
+| [`hardware/cad/hull/`](hardware/cad/hull/) | The Vanguard hull in CadQuery: source, checks, slicer check, print list |
+| [`docs/design/`](docs/design/2026-12-stage-b-vanguard.md) | The body redesign: concepts (stage A) and the hull as built (stage B) |
+| [`hardware/cad/FUSION_PROMPT.md`](hardware/cad/FUSION_PROMPT.md) | The prompt for Claude Desktop with the Fusion connector; [`FUSION_PROMPT_HULL.md`](hardware/cad/FUSION_PROMPT_HULL.md) brings the hull into Fusion |
 | [`hardware/cad/README.md`](hardware/cad/README.md) | The CAD package: model, STL and STEP folders, what to print and how |
 | [`hardware/cad/CAD_REPORT.md`](hardware/cad/CAD_REPORT.md) | Checks, masses, and what the CAD changed from the prompt |
 | [`sim/`](sim/) | Leg kinematics, clearances, torque estimate |
@@ -52,8 +59,8 @@ The wiring under the deck is drawn the same way in the manual, step E1.
 
 Almost everything is already on the bench (see [`hardware/bom.md`](hardware/bom.md)): the TT
 motors and the L298N from the Olivaw car, an ELEGOO ESP32 DevKit, an MP1584EN 5 V buck, the bearing,
-insert and screw kits, and the black PETG, orange PLA+ and black TPU spools. The white PETG for the
-body and the OVONIC 3S packs are in transit. Still to buy: a rocker switch, a 1000 uF capacitor, the
+insert and screw kits, and the black PETG, orange PLA+ and black TPU spools, with white, black,
+ice-blue and yellow PLA+ for the hull. The OVONIC 3S packs are in transit. Still to buy: a rocker switch, a 1000 uF capacitor, the
 100 k and 22 k divider resistors, an XT60 pigtail, a 20 mm hook-and-loop strap and a 3S cell alarm.
 
 ## Order of work
@@ -98,6 +105,10 @@ and `olivaw-pilot` drives it over BLE.
 ## Not done yet
 
 - The prints. The model exists but no part has been printed or test-fitted.
-- Measured motor torque. With the mass from the CAD (about 400 g of printed parts) the margin is
-  1.52, and it rests on a quoted stall figure. See `hardware/cad/CAD_REPORT.md`.
+- Measured motor torque. With the hull the walker is about 902 g and the torque margin 1.385
+  (1.52 without it); both rest on a quoted stall figure. See `hardware/cad/CAD_REPORT.md` and the
+  stage B note.
+- The hull in Fusion: run `hardware/cad/FUSION_PROMPT_HULL.md` so the Fusion model imports it.
+- The optional eye display (olivaw-eyes) and droid voice (olivaw-voice) are provided for in the
+  hull; their firmware is not in `olivaw-fw` yet.
 - Steering (version 2): see the last section of `docs/reverse-engineering.md`.

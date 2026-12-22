@@ -11,6 +11,12 @@ below exist and `hardware/cad/hull/check.py` passes). Before you start, commit o
 edits in `hardware/cad/fusion/` (`walker_assembly.py`, `walker_video.py`): this prompt changes
 `walker_parts_body.py`, `walker_assembly.py` and `walker_export.py`.
 
+**Stage B is done (2026-12-22):** the chosen hull is E Vanguard with D Hauler's open spine
+([`docs/design/2026-12-stage-b-vanguard.md`](../../docs/design/2026-12-stage-b-vanguard.md)).
+`replaces.txt` reads `chassis` and `deck`; the battery tray stays the Fusion part, coloured black.
+The import is `step/1-body/hull_assembly.step` (21 bodies, robot frame). The optional voice parts
+and the eye display are not in it.
+
 ## The contract the hull keeps
 
 - Source: `hardware/cad/hull/` (CadQuery). Outputs: one STEP and one STL per printed hull piece,
@@ -55,8 +61,9 @@ Do this:
 3. In walker_assembly.py: the chassis component stays grounded and keeps every joint (the crank
    revolutes and the fixed-pivot revolutes take their origins from the skeleton, not from the
    body, so they must not move; verify each joint origin is unchanged to 0.01 mm). Set the colour
-   of the hull bodies to white and the legs orange to match the brand (the old map paints the
-   chassis black). Do not edit the turntable code in walker_video.py.
+   of each hull body from the colour it carries in hull_assembly.step (also the "spool" of each
+   piece in hardware/cad/hull/pieces.json: white armour, black keel, deck and spine, orange,
+   yellow and ice-blue details), the battery tray black and the legs orange. Do not edit the turntable code in walker_video.py.
 4. Rebuild with build_walker.py. Run walker_checks.py and walker_tests.py: every check that passed
    before must pass. Then run Fusion's interference check on the whole assembly at crank angles
    0, 45, 90 ... 315 degrees (walker_state can set crank_angle): no hull body may touch a leg, a

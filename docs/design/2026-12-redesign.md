@@ -2,6 +2,9 @@
 
 > **Round two** ([below](#round-two-a-hull-not-a-box-with-things-on-it)) replaces these three
 > concepts: the owner asked for a body designed as one machine, without a cage.
+>
+> **Decided (stage B):** E Vanguard with D Hauler's spine in the middle, detailed for printing in
+> [`2026-12-stage-b-vanguard.md`](2026-12-stage-b-vanguard.md).
 
 **Status: concepts for the owner to choose from. Nothing on the robot changes yet.** The tub, the
 deck, the legs, the drive and every file under `hardware/` are exactly as they were; these are
