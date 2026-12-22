@@ -8,22 +8,23 @@ PDF version: [jansen-walker-assembly-manual.pdf](jansen-walker-assembly-manual.p
 
 <p align="center"><img src="img/hero.png" width="640"></p>
 
-A four-leg walker with Jansen-linkage legs, two TT gearmotors and two printed chains. 109 printed pieces, 12 bearings, 52 screws.
+A four-leg walker with Jansen-linkage legs, two TT gearmotors, two printed chains and the Vanguard hull. 128 printed pieces, 12 bearings, 58 screws.
 
 ## How this manual works
 
-Six small builds, then they go together. Do them in this order.
+Seven small builds, then they go together. Do them in this order.
 
 <p align="center"><img src="img/map.png" width="74%"></p>
 
 |  | Build | What you make |
 | --- | --- | --- |
 | **A** | Drive unit | 2 motors, 4 couplers, 2 chains |
-| **B** | Chassis | bearings, posts, drive unit, cranks |
+| **B** | Keel | bearings, posts, drive unit, cranks |
 | **C** | Leg, 4 times | 2 left-hand legs, 2 right-hand legs |
 | **D** | Legs on the chassis | the robot can walk by hand |
 | **E** | Deck | boards, switch, wiring |
-| **F** | Battery | tray, pack, strap |
+| **F** | Battery | tray, spacer, pack, strap |
+| **G** | Hull | chin, head, two masses, spine, livery (after the first run) |
 
 In every picture the **coloured** parts are the ones you add in that step. **Pale** parts are already there. A blue arrow shows the way a part goes on.
 
@@ -51,31 +52,48 @@ The two motors are tied together. Each one turns an axle, and a printed chain on
 
 ## Parts
 
-Printed parts. The number is how many you need. Files and print settings: [`hardware/cad/PRINT_ORDER.md`](../../hardware/cad/PRINT_ORDER.md).
+Printed parts. The number is how many you need. Every file, by colour and packed on 200 x 200 plates, with its orientation: [`hardware/print/`](../../hardware/print/README.md). No part needs supports. The keel and the deck replace the Fusion chassis and deck: do not print `chassis.stl` or `deck.stl`.
 
 | Spool | Parts |
 | --- | --- |
-| white PETG | chassis, deck, battery tray |
-| black PETG | couplers, cranks, pivot posts, pin spacers, chain links, motor clamps |
-| orange PLA+ | bars k, j, c, f and both triangles |
+| black PETG | keel, deck, battery tray, battery spacer, chin, couplers, cranks, pivot posts, pin spacers, chain links, motor clamps |
+| white PLA+ | front and rear mass, head, name and model plates (letters in orange) |
+| black PLA+ | spine, mast, eye bezel, caps, small inlays |
+| orange PLA+ | bars k, j, c, f, both triangles, chevron and pinstripe inlays |
+| ice blue and yellow PLA | eye lens, status window, hazard inlay |
 | black TPU 95A | foot pads |
 
-| <img src="img/part-chassis.png" width="150"> | <img src="img/part-deck.png" width="150"> | <img src="img/part-battery_tray.png" width="150"> | <img src="img/part-motor_clamp.png" width="150"> |
+| <img src="img/part-hull_keel.png" width="150"> | <img src="img/part-hull_deck.png" width="150"> | <img src="img/part-battery_tray.png" width="150"> | <img src="img/part-hull_battery_spacer.png" width="150"> |
 | :---: | :---: | :---: | :---: |
-| **1 x** chassis | **1 x** deck | **1 x** battery tray | **2 x** motor clamp |
+| **1 x** keel | **1 x** deck | **1 x** battery tray | **1 x** battery spacer |
 
-| <img src="img/part-coupler.png" width="150"> | <img src="img/part-crank.png" width="150"> | <img src="img/part-pivot_post.png" width="150"> | <img src="img/part-pin_spacer.png" width="150"> |
+| <img src="img/part-motor_clamp.png" width="150"> | <img src="img/part-coupler.png" width="150"> | <img src="img/part-crank.png" width="150"> | <img src="img/part-pivot_post.png" width="150"> |
 | :---: | :---: | :---: | :---: |
-| **4 x** coupler | **4 x** crank | **4 x** pivot post | **12 x** pin spacer |
+| **2 x** motor clamp | **4 x** coupler | **4 x** crank | **4 x** pivot post |
 
-| <img src="img/part-chain_link.png" width="150"> | <img src="img/part-bar_k_L.png" width="150"> | <img src="img/part-bar_j.png" width="150"> | <img src="img/part-bar_c.png" width="150"> |
+| <img src="img/part-pin_spacer.png" width="150"> | <img src="img/part-chain_link.png" width="150"> | <img src="img/part-bar_k_L.png" width="150"> | <img src="img/part-bar_j.png" width="150"> |
 | :---: | :---: | :---: | :---: |
-| **52 x** chain link | **4 x** bar k | **4 x** bar j | **4 x** bar c |
+| **12 x** pin spacer | **52 x** chain link | **4 x** bar k | **4 x** bar j |
 
-| <img src="img/part-bar_f.png" width="150"> | <img src="img/part-upper_triangle_L.png" width="150"> | <img src="img/part-lower_triangle_L.png" width="150"> | <img src="img/part-foot_pad.png" width="150"> |
+| <img src="img/part-bar_c.png" width="150"> | <img src="img/part-bar_f.png" width="150"> | <img src="img/part-upper_triangle_L.png" width="150"> | <img src="img/part-lower_triangle_L.png" width="150"> |
 | :---: | :---: | :---: | :---: |
-| **4 x** bar f | **4 x** upper triangle | **4 x** lower triangle | **4 x** foot pad |
+| **4 x** bar c | **4 x** bar f | **4 x** upper triangle | **4 x** lower triangle |
 
+| <img src="img/part-foot_pad.png" width="150"> |
+| :---: |
+| **4 x** foot pad |
+
+
+| <img src="img/part-hull_front.png" width="150"> | <img src="img/part-hull_rear.png" width="150"> | <img src="img/part-hull_spine.png" width="150"> | <img src="img/part-hull_head.png" width="150"> |
+| :---: | :---: | :---: | :---: |
+| **1 x** front mass | **1 x** rear mass | **1 x** spine | **1 x** head |
+
+| <img src="img/part-hull_chin.png" width="150"> | <img src="img/part-hull_mast.png" width="150"> |
+| :---: | :---: |
+| **1 x** chin | **1 x** mast |
+
+
+> The hull also has small pieces: four caps (one print), the eye bezel, the eye lens, the status window, the name and model plates and six thin inlays. They are in the print list; steps G2, G5 and G6 show where they go.
 
 > Bar k and both triangles come in two hands: print 2 of the `_L` file and 2 of the `_R` file. Bars j, c and f are the same for both hands.
 
@@ -94,11 +112,11 @@ Bought parts.
 | --- | --- | --- |
 | M3 x 20 | 8 | 4 crank axles, 4 pivot posts |
 | M3 x 16 | 4 | 4 crank pins |
-| M3 x 12 | 8 | 4 pivots E, 4 motor clamp screws |
-| M3 x 8 | 28 | 12 pivots C, D, F; 8 post flanges; 4 deck; 4 battery tray |
+| M3 x 12 | 12 | 4 pivots E, 4 motor clamp screws, 4 deck screws through the masses |
+| M3 x 8 | 34 | 12 pivots C, D, F; 8 post flanges; 4 deck (until G); 4 battery tray; 2 chin, 2 head, 2 spine |
 | M3 x 6 | 4 | L298N |
 | M3 washer | 24 | 6 per leg |
-| M3 heat-set insert | 52 | see Inserts |
+| M3 heat-set insert | 58 | see Inserts |
 | 1.75 mm filament | 52 x 10 mm | chain pins |
 | 20 mm hook-and-loop strap | 1 | battery |
 
@@ -106,7 +124,7 @@ Tools: 2 mm hex key, soldering iron for the inserts and the wiring, multimeter (
 
 ## Fit tests
 
-Three small prints that tell you if your printer makes holes the right size, before you print 109 pieces that depend on them. Nothing else gets built onto them: test, write down the result, keep them.
+Three small prints that tell you if your printer makes holes the right size, before you print 128 pieces that depend on them. Nothing else gets built onto them: test, write down the result, keep them.
 
 ### T1  Bearing seats  (`fit_bearing`, PETG)
 
@@ -160,7 +178,7 @@ Melt the insert into the piece with the pin, from its flat face, until it is flu
 
 ## Inserts
 
-52 M3 heat-set inserts. Set them all before you build. Soldering iron at about 220 C for PLA and 240 C for PETG, push straight and slowly, stop when the insert is flush.
+58 M3 heat-set inserts. Set them all before you build. Soldering iron at about 220 C for PLA and 240 C for PETG, push straight and slowly, stop when the insert is flush.
 
 | <img src="img/ins-bar-j.png" width="260"> | <img src="img/ins-bar-f.png" width="260"> | <img src="img/ins-bar-k.png" width="260"> |
 | :---: | :---: | :---: |
@@ -172,11 +190,15 @@ Melt the insert into the piece with the pin, from its flat face, until it is flu
 
 | <img src="img/ins-chassis-top.png" width="390"> | <img src="img/ins-chassis-under.png" width="390"> |
 | :---: | :---: |
-| **chassis: 4 deck, 4 motor clamp, 4 post holes on each side wall** | **chassis, underside: 4 battery tray** |
+| **keel: 4 deck, 4 motor clamp, 4 post holes on each side wall** | **keel, underside: 4 battery tray** |
 
-| <img src="img/ins-deck.png" width="780"> |
-| :---: |
-| **deck: 4 for the L298N** |
+| <img src="img/ins-keel-chin.png" width="390"> | <img src="img/ins-deck.png" width="390"> |
+| :---: | :---: |
+| **keel, front face: 2 for the chin** | **deck: 4 for the L298N** |
+
+| <img src="img/ins-head.png" width="390"> | <img src="img/ins-spine.png" width="390"> |
+| :---: | :---: |
+| **head: 2 in the rail, from below** | **spine: 2 in the beam top** |
 
 | Part | Each | Parts | Inserts |
 | --- | --- | --- | --- |
@@ -186,9 +208,11 @@ Melt the insert into the piece with the pin, from its flat face, until it is flu
 | crank | 1 | 4 | 4 |
 | coupler | 1 | 4 | 4 |
 | pivot post | 1 | 4 | 4 |
-| chassis | 20 | 1 | 20 |
+| keel | 22 | 1 | 22 |
 | deck | 4 | 1 | 4 |
-| **Total** |  |  | **52** |
+| head | 2 | 1 | 2 |
+| spine | 2 | 1 | 2 |
+| **Total** |  |  | **58** |
 
 ## A  Drive unit
 
@@ -214,7 +238,9 @@ Join 26 links with filament pins. Leave each chain open for now.
 
 Lay the motors 64 mm apart, shaft to shaft, cans pointing out. Turn every sprocket so its dot is up. Wrap each chain round two sprockets and push in the last pin.
 
-## B  Chassis
+## B  Keel
+
+The keel is the chassis of the Vanguard hull: the same tub, bearing seats, post pockets and inserts, with faceted corners and two bosses in the front face for the chin.
 
 ### B1  Bearings
 
@@ -397,13 +423,15 @@ Motor wires up to the L298N, then four screws in the corners.
 
 Robot on its back. Four screws.
 
-### F2  Battery
+### F2  Spacer and battery
 
-**You need:** 1 x 3S battery
+**You need:** 1 x battery spacer, 1 x 3S battery
 
 <p align="center"><img src="img/f2.png" width="640"></p>
 
-Thread the strap through the two slots in the tray floor. Slide the pack in from the rear and close the strap.
+Thread the strap through the two slots in the tray floor. Push the 2 mm spacer in from the rear against the tray's front wall, then slide the pack in behind it and close the strap.
+
+> The spacer moves the pack 1 mm back, which balances the hull over the feet. With the speaker box of the optional voice fitted and no eye display, leave the spacer out: the box's grams do the same job from the tail.
 
 ## First run
 
@@ -425,6 +453,60 @@ Firmware: [olivaw-fw](https://github.com/Project-Olivaw/olivaw-fw), unchanged. A
 
 > **Warning.** Always move both sticks together. Unequal commands make the two motors pull against each other through the chains. Keep the 55 percent power limit of the firmware on a 3S pack, and keep a cell alarm on the battery.
 
+## G  Hull
+
+Do the first run before this: the hull covers the wiring. It comes off again with ten screws.
+
+### G1  Chin
+
+**You need:** 1 x chin, 2 x M3 x 8 (blue)
+
+<p align="center"><img src="img/g1.png" width="640"></p>
+
+Chin plate against the keel's front face, platform forward. Two screws into the chin inserts.
+
+### G2  Head
+
+**You need:** 1 x head, 2 x M3 x 8 (blue)
+
+<p align="center"><img src="img/g2.png" width="640"></p>
+
+Glue the bezel round the eye window, the ice-blue lens into the window from inside and the yellow status window into its hole. Head on the platform, two screws up from below into the rail.
+
+> Optional eye display: a 0.96 inch SSD1306 module goes on the four standoffs behind the window instead of the lens (four M2 x 5 self-tapping screws). Its four wires run along the ceiling, out of the open back and down to the deck: SDA to GPIO 32, SCL to GPIO 33, VCC to 3.3 V, GND. With the display fitted the walker is nose heavy: put 6 g of steel (washers) in the speaker box at the tail, or fit the speaker.
+
+### G3  Front mass
+
+**You need:** 1 x front mass, 2 x M3 x 12 (green)
+
+<p align="center"><img src="img/g3.png" width="640"></p>
+
+Take out the two front deck screws. Lower the front mass on; two M3 x 12 down through the holes in its roof and its tubes, through the deck into the same inserts.
+
+### G4  Spine and rear mass
+
+**You need:** 1 x spine, 1 x rear mass, 2 x M3 x 12 (green)
+
+<p align="center"><img src="img/g4.png" width="640"></p>
+
+Push the spine's front end into the slot in the front mass. Take out the two rear deck screws. Set the rear mass down just behind its place and slide it forward over the spine's rear end, then two M3 x 12 as in G3.
+
+### G5  Spine screws, caps, mast
+
+**You need:** 2 x M3 x 8 (blue), 1 x mast
+
+<p align="center"><img src="img/g5.png" width="640"></p>
+
+One screw through each roof into the spine. Press the four caps into the screwdriver holes and the mast into its socket on the rear mass.
+
+### G6  Livery
+
+<p align="center"><img src="img/g6.png" width="640"></p>
+
+Glue the inlays into their pockets (0.1 mm clearance: a drop of CA glue each): chevrons on the nose, a pinstripe along each side, the 01 and the hazard mark on the rear. The JANSEN plate goes on the tail, the model plate on the rear roof.
+
+> **Check:** turn one crank slowly through a full turn. No leg touches the hull: the design leaves at least 4 mm. Then the first run again, on the floor.
+
 ## About this manual
 
-The pictures are drawn from `hardware/cad/model/walker-assembly.step` by the scripts in [`tools/`](tools/); the text lives in `tools/content_a.py` and `tools/content_b.py`. To rebuild everything after a CAD change, run `./build.sh` in this folder.
+The pictures are drawn from `hardware/cad/model/walker-assembly-hull.step` by the scripts in [`tools/`](tools/); the text lives in `tools/content_a.py` and `tools/content_b.py`. To rebuild everything after a CAD change, run `./build.sh` in this folder.

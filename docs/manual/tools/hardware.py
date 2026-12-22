@@ -121,3 +121,30 @@ def body_hardware():
     out["swt_rocker"] = box(-82.5, -69.5, 9, 29, 12, 24.5)
     out["bat_pack"] = box(-53, 53, -17, 17, -47.0, -23.0)
     return out
+
+
+def hull_hardware():
+    """Screws and inserts the Vanguard hull adds (hardware/cad/hull/): the deck screws again as
+    M3 x 12 through the masses' feet, the chin to the keel, the head to the chin, the spine through
+    the roofs. Positions from hardware/cad/hull (keel.CHIN_BOSS, head.SCREWS, spine.SCREW_X)."""
+    out, X, Z = {}, np.array([1.0, 0, 0]), np.array([0, 0, 1.0])
+    k = 0
+    for sx in (1, -1):
+        for sy in (1, -1):
+            k += 1
+            d = np.array([sx * 88.0, sy * 26.0, 0])
+            for kk, m in screw(d + Z * 25.0, Z, 12, False).items():
+                out["%s12_mass_%d" % (kk, k)] = m
+    for i, y in enumerate((15.0, -15.0), 1):
+        for kk, m in screw((100.0, y, 6.0), X, 8, False).items():
+            out["%s8_chin_%d" % (kk, i)] = m
+        out["ins_chin_%d" % i] = insert((97.0, y, 6.0), -X)
+    for i, x in enumerate((110.0, 122.0), 1):
+        for kk, m in screw((x, 0.0, 0.0), -Z, 8, False).items():
+            out["%s8_head_%d" % (kk, i)] = m
+        out["ins_head_%d" % i] = insert((x, 0.0, 3.0), Z)
+    for i, (x, roof, top) in enumerate(((58.0, 60.06, 58.46), (-50.0, 70.0, 68.4)), 1):
+        for kk, m in screw((x, 0.0, roof), Z, 8, False).items():
+            out["%s8_spine_%d" % (kk, i)] = m
+        out["ins_spine_%d" % i] = insert((x, 0.0, top), -Z)
+    return out

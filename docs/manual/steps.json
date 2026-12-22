@@ -256,12 +256,77 @@
  },
  {
   "id": "F2",
-  "title": "Battery",
+  "title": "Spacer and battery",
   "tag": "",
   "need": [
+   "1 x battery spacer",
    "1 x 3S battery"
   ],
   "img": "f2",
-  "text": "Thread the strap through the two slots in the tray floor. Slide the pack in from the rear and close the strap."
+  "text": "Thread the strap through the two slots in the tray floor. Push the 2 mm spacer in from the rear against the tray's front wall, then slide the pack in behind it and close the strap."
+ },
+ {
+  "id": "G1",
+  "title": "Chin",
+  "tag": "",
+  "need": [
+   "1 x chin",
+   "2 x M3 x 8"
+  ],
+  "img": "g1",
+  "text": "Chin plate against the keel's front face, platform forward. Two screws into the chin inserts."
+ },
+ {
+  "id": "G2",
+  "title": "Head",
+  "tag": "",
+  "need": [
+   "1 x head",
+   "2 x M3 x 8"
+  ],
+  "img": "g2",
+  "text": "Glue the bezel round the eye window, the ice-blue lens into the window from inside and the yellow status window into its hole. Head on the platform, two screws up from below into the rail."
+ },
+ {
+  "id": "G3",
+  "title": "Front mass",
+  "tag": "",
+  "need": [
+   "1 x front mass",
+   "2 x M3 x 12"
+  ],
+  "img": "g3",
+  "text": "Take out the two front deck screws. Lower the front mass on; two M3 x 12 down through the holes in its roof and its tubes, through the deck into the same inserts."
+ },
+ {
+  "id": "G4",
+  "title": "Spine and rear mass",
+  "tag": "",
+  "need": [
+   "1 x spine",
+   "1 x rear mass",
+   "2 x M3 x 12"
+  ],
+  "img": "g4",
+  "text": "Push the spine's front end into the slot in the front mass. Take out the two rear deck screws. Set the rear mass down just behind its place and slide it forward over the spine's rear end, then two M3 x 12 as in G3."
+ },
+ {
+  "id": "G5",
+  "title": "Spine screws, caps, mast",
+  "tag": "",
+  "need": [
+   "2 x M3 x 8",
+   "1 x mast"
+  ],
+  "img": "g5",
+  "text": "One screw through each roof into the spine. Press the four caps into the screwdriver holes and the mast into its socket on the rear mass."
+ },
+ {
+  "id": "G6",
+  "title": "Livery",
+  "tag": "",
+  "need": [],
+  "img": "g6",
+  "text": "Glue the inlays into their pockets (0.1 mm clearance: a drop of CA glue each): chevrons on the nose, a pinstripe along each side, the 01 and the hazard mark on the rear. The JANSEN plate goes on the tail, the model plate on the rear roof."
  }
 ]

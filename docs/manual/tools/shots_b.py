@@ -24,16 +24,16 @@ def render(P, out, root):
          labels=[("64 mm", (0, -40, 30), (0, -34)), ("dot up", (32, -21, 12), (150, 60)), ("dot up", (-32, -21, 12), (-170, 30)),
                  ("26 links", (0, 21, 14), (60, -90))])
     # ---- B: chassis
-    shot(P, o("b1"), old="chassis_1", view=(1, 1.5, 1.3), size=(1500, 950),
+    shot(P, o("b1"), old="hull_keel", view=(1, 1.5, 1.3), size=(1500, 950),
          new=[("brg_627_1 brg_627_3", (0, -24, 0), E0, "each"), ("brg_627_2 brg_627_4", (0, 24, 0), E0, "each")],
          labels=[("4 x 627ZZ, from the inside", (-32, 6, 0), (-60, -210))])
-    shot(P, o("b2"), old="chassis_1 brg_627_*", view=left, size=(1500, 900),
+    shot(P, o("b2"), old="hull_keel brg_627_*", view=left, size=(1500, 900),
          new=[("pivot_post_1 pivot_post_3 ins_B_1 ins_B_3", (0, 22, 0), E0, "each"), ("scr8_P?_1 scr8_P?_3", (0, 52, 0), E0, "none")])
-    shot(P, o("b3"), old="chassis_1 brg_627_* pivot_post_* scr8_P*", view=top, size=(1500, 1200),
+    shot(P, o("b3"), old="hull_keel brg_627_* pivot_post_* scr8_P*", view=top, size=(1500, 1200),
          new=[("tt_* coupler_* chain_*", (0, 0, 70))])
-    shot(P, o("b4"), old="chassis_1 brg_627_* pivot_post_* scr8_P* tt_* coupler_* chain_*", view=top, size=(1500, 1000),
+    shot(P, o("b4"), old="hull_keel brg_627_* pivot_post_* scr8_P* tt_* coupler_* chain_*", view=top, size=(1500, 1000),
          new=[("motor_clamp_*", (0, 0, 26), E0, "each"), ("scr12_clamp_*", (0, 0, 50), E0, "none")])
-    base = "chassis_1 brg_627_* pivot_post_* scr8_P* tt_* coupler_* chain_* motor_clamp_* scr12_clamp_*"
+    base = "hull_keel brg_627_* pivot_post_* scr8_P* tt_* coupler_* chain_* motor_clamp_* scr12_clamp_*"
     shot(P, o("b5"), old=base, view=left, size=(1500, 900),
          new=[("crank_1 crank_3 ins_A_1 ins_A_3", (0, 26, 0), E0, "each"), ("scr20_O_1 scr20_O_3", (0, 60, 0), E0, "none")])
     shot(P, o("b6"), old=base, new=[("crank_* scr20_O_*", E0)], view=(0, 0, 1), up=(1, 0, 0), size=(1100, 1300),
@@ -80,17 +80,44 @@ def render(P, out, root):
          labels=[("FRONT", (150, 0, 20), (0, 0)), ("L", (70, 75, 40), (0, 0)), ("R", (70, -75, 40), (0, 0)),
                  ("R", (-70, 75, 40), (0, 0)), ("L", (-70, -75, 40), (0, 0))], lsize=44)
     # ---- E: deck
-    shot(P, o("e1"), old="deck_1 ins_l298n_*", view=(1, -1.3, 1.2), size=(1500, 1000), new=[
+    shot(P, o("e1"), old="hull_deck ins_l298n_*", view=(1, -1.3, 1.2), size=(1500, 1000), new=[
         ("pcb_l298n blk_l298n_sink trm_l298n_*", (0, 0, 26)), ("scr6_l298n_*", (0, 0, 52), E0, "none"),
         ("pcb_esp32 blk_esp32_can hdr_esp32_*", (0, 0, 24)), ("pcb_buck blk_buck_coil trm_buck_cap", (0, 0, 24)),
         ("swt_rocker", (0, 0, 26))],
         labels=[("ESP32, pins up", (80, 0, 62), (120, -40)), ("L298N", (-10, 0, 78), (-60, -70)),
                 ("5 V buck", (-60, -10, 52), (-120, 10)), ("switch", (-76, 19, 52), (-30, -70))])
     rob = body + " " + legs_all
-    dk = "deck_1 pcb_* blk_* trm_* hdr_* swt_* scr6_*"
+    dk = "hull_deck pcb_* blk_* trm_* hdr_* swt_* scr6_*"
     shot(P, o("e2"), old=rob, new=[(dk, (0, 0, 45)), ("scr8_deck_*", (0, 0, 75), E0, "none")], view=(1, -1.3, 0.9), size=(1600, 1300))
     # ---- F: tray and battery, robot on its back
     shot(P, o("f1"), old=rob + " " + dk + " scr8_deck_*", turn=FLIP, view=(1, 1.3, 1.0), size=(1600, 1300),
          new=[("battery_tray_1", (0, 0, 40)), ("scr8_tray_*", (0, 0, 66), E0, "none")])
     shot(P, o("f2"), old=rob + " " + dk + " scr8_deck_* battery_tray_1 scr8_tray_*", view=(-1, -1.4, 0.35), size=(1600, 1100),
-         new=[("bat_pack", (-95, 0, 0))], labels=[("from the rear", (-150, 0, -35), (-40, 110))])
+         new=[("hull_battery_spacer", (-150, 0, 0)), ("bat_pack", (-95, 0, 0))],
+         labels=[("spacer first, to the front wall", (-100, 0, -35), (-60, 130)), ("then the pack", (-150, 0, -25), (-40, -120))])
+    # ---- G: hull, robot right way up
+    done = rob + " " + dk + " battery_tray_1 scr8_tray_* bat_pack hull_battery_spacer"
+    g = (1, -1.3, 0.8)
+    shot(P, o("g1"), old=done + " scr8_deck_*", view=g, size=(1600, 1100),
+         new=[("hull_chin", (30, 0, 0)), ("scr8_chin_*", (55, 0, 0), E0, "none")])
+    head = "hull_head hull_bezel hull_eye_blank hull_status ins_head_*"
+    shot(P, o("g2"), old=done + " scr8_deck_* hull_chin scr8_chin_*", view=g, size=(1600, 1100),
+         new=[(head, (0, 0, 40)), ("scr8_head_*", (0, 0, -25), E0, "none")])
+    front = done + " hull_chin scr8_chin_* " + head + " scr8_head_*"
+    shot(P, o("g3"), old=front + " scr8_deck_3 scr8_deck_4", view=g, size=(1600, 1200),
+         new=[("hull_front", (0, 0, 60)), ("scr12_mass_1 scr12_mass_2", (0, 0, 95), E0, "none")],
+         labels=[("the two front deck screws come out", (88, -26, 22), (150, 90))])
+    front += " hull_front scr12_mass_1 scr12_mass_2"
+    shot(P, o("g4"), old=front, view=(-1, -1.3, 0.8), size=(1600, 1200),
+         new=[("hull_spine ins_spine_*", (0, 0, 45), E0, "none"), ("hull_rear", (-60, 0, 0)),
+              ("scr12_mass_3 scr12_mass_4", (0, 0, 95), E0, "none")],
+         arrows=[((-130, 0, 95), (-100, 0, 95))],
+         labels=[("front end into the front mass's slot", (52, 0, 104), (120, -90)),
+                 ("slide the rear mass forward over the spine", (-130, -40, 80), (-60, -140))])
+    whole = front + " hull_spine ins_spine_* hull_rear scr12_mass_3 scr12_mass_4"
+    shot(P, o("g5"), old=whole, view=g, size=(1600, 1100),
+         new=[("scr8_spine_*", (0, 0, 30), E0, "none"), ("hull_caps", (0, 0, 30), E0, "none"), ("hull_mast", (0, 0, 45))],
+         labels=[("spine screw", (58, 0, 62), (100, -90)), ("spine screw", (-50, 0, 72), (-90, -100))])
+    livery = "hull_name_plate hull_model_plate hull_inlay_*"
+    shot(P, o("g6"), old=whole + " scr8_spine_* hull_caps hull_mast", new=[(livery, E0)], view=(-1, -1.2, 0.8),
+         size=(1600, 1100))

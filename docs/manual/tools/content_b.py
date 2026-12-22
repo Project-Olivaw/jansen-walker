@@ -1,4 +1,4 @@
-"""Manual content, second half: the six builds, wiring and first run."""
+"""Manual content, second half: the seven builds, wiring and first run."""
 BLOCKS = [
     ("h", "A  Drive unit"),
     ("step", "A1", "Couplers on a motor", "x 2", [(1, "motor"), (2, "coupler")], "a1",
@@ -9,7 +9,9 @@ BLOCKS = [
      "Lay the motors 64 mm apart, shaft to shaft, cans pointing out. Turn every sprocket so its dot is up. "
      "Wrap each chain round two sprockets and push in the last pin.", 6.6),
 
-    ("h", "B  Chassis"),
+    ("h", "B  Keel"),
+    ("p", "The keel is the chassis of the Vanguard hull: the same tub, bearing seats, post pockets and inserts, with "
+          "faceted corners and two bosses in the front face for the chin."),
     ("step", "B1", "Bearings", "", [(4, "627")], "b1", "Press them in from the inside until they stop.", 6.4),
     ("step", "B2", "Pivot posts", "both sides", [(4, "post"), (8, "M3x8")], "b2",
      "Flange into the pocket in the wall. Two screws each, no washers.", 6.0),
@@ -77,8 +79,12 @@ BLOCKS = [
 
     ("h", "F  Battery"),
     ("step", "F1", "Battery tray", "", [(1, "tray"), (4, "M3x8")], "f1", "Robot on its back. Four screws.", 7.6),
-    ("step", "F2", "Battery", "", [(1, "battery")], "f2",
-     "Thread the strap through the two slots in the tray floor. Slide the pack in from the rear and close the strap.", 7.0),
+    ("step", "F2", "Spacer and battery", "", [(1, "bspacer"), (1, "battery")], "f2",
+     "Thread the strap through the two slots in the tray floor. Push the 2 mm spacer in from the rear against the "
+     "tray's front wall, then slide the pack in behind it and close the strap.", 7.0),
+    ("note", "The spacer moves the pack 1 mm back, which balances the hull over the feet. With the speaker box of the "
+             "optional voice fitted and no eye display, leave the spacer out: the box's grams do the same job from the "
+             "tail."),
 
     ("h", "First run"),
     ("p", "Firmware: [olivaw-fw](https://github.com/Project-Olivaw/olivaw-fw), unchanged. "
@@ -95,4 +101,31 @@ BLOCKS = [
         ["it stalls on carpet", "too heavy for the motors: try a lighter battery"]]),
     ("warn", "Always move both sticks together. Unequal commands make the two motors pull against each other through the "
              "chains. Keep the 55 percent power limit of the firmware on a 3S pack, and keep a cell alarm on the battery."),
+
+    ("h", "G  Hull"),
+    ("p", "Do the first run before this: the hull covers the wiring. It comes off again with ten screws."),
+    ("step", "G1", "Chin", "", [(1, "chin"), (2, "M3x8")], "g1",
+     "Chin plate against the keel's front face, platform forward. Two screws into the chin inserts.", 6.6),
+    ("step", "G2", "Head", "", [(1, "head"), (2, "M3x8")], "g2",
+     "Glue the bezel round the eye window, the ice-blue lens into the window from inside and the yellow status "
+     "window into its hole. Head on the platform, two screws up from below into the rail.", 6.6),
+    ("note", "Optional eye display: a 0.96 inch SSD1306 module goes on the four standoffs behind the window instead "
+             "of the lens (four M2 x 5 self-tapping screws). Its four wires run along the ceiling, out of the open back "
+             "and down to the deck: SDA to GPIO 32, SCL to GPIO 33, VCC to 3.3 V, GND. With the display fitted the "
+             "walker is nose heavy: put 6 g of steel (washers) in the speaker box at the tail, or fit the speaker."),
+    ("step", "G3", "Front mass", "", [(1, "front"), (2, "M3x12")], "g3",
+     "Take out the two front deck screws. Lower the front mass on; two M3 x 12 down through the holes in its roof "
+     "and its tubes, through the deck into the same inserts.", 7.4),
+    ("step", "G4", "Spine and rear mass", "", [(1, "spine"), (1, "rear"), (2, "M3x12")], "g4",
+     "Push the spine's front end into the slot in the front mass. Take out the two rear deck screws. Set the rear mass "
+     "down just behind its place and slide it forward over the spine's rear end, then two M3 x 12 as in G3.", 7.4),
+    ("step", "G5", "Spine screws, caps, mast", "", [(2, "M3x8"), (1, "mast")], "g5",
+     "One screw through each roof into the spine. Press the four caps into the screwdriver holes and the mast into "
+     "its socket on the rear mass.", 6.8),
+    ("step", "G6", "Livery", "", [], "g6",
+     "Glue the inlays into their pockets (0.1 mm clearance: a drop of CA glue each): chevrons on the nose, a "
+     "pinstripe along each side, the 01 and the hazard mark on the rear. The JANSEN plate goes on the tail, the "
+     "model plate on the rear roof.", 7.0),
+    ("good", "**Check:** turn one crank slowly through a full turn. No leg touches the hull: the design leaves at least "
+             "4 mm. Then the first run again, on the floor."),
 ]

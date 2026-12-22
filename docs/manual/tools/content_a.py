@@ -7,7 +7,10 @@ CATALOG = {
     "M3x20": ("M3 x 20", 20), "washer": ("M3 washer", "washer"), "insert": ("M3 insert", "insert"),
     "pin": ("filament pin", "pin"),
     "627": ("627ZZ", "part-brg_627"), "623": ("623ZZ", "part-brg_623"), "motor": ("TT motor", "part-tt_motor"),
-    "chassis": ("chassis", "part-chassis"), "deck": ("deck", "part-deck"), "tray": ("battery tray", "part-battery_tray"),
+    "chassis": ("keel", "part-hull_keel"), "deck": ("deck", "part-hull_deck"), "tray": ("battery tray", "part-battery_tray"),
+    "front": ("front mass", "part-hull_front"), "rear": ("rear mass", "part-hull_rear"), "spine": ("spine", "part-hull_spine"),
+    "head": ("head", "part-hull_head"), "chin": ("chin", "part-hull_chin"), "mast": ("mast", "part-hull_mast"),
+    "bspacer": ("battery spacer", "part-hull_battery_spacer"),
     "clamp": ("motor clamp", "part-motor_clamp"), "coupler": ("coupler", "part-coupler"), "crank": ("crank", "part-crank"),
     "post": ("pivot post", "part-pivot_post"), "spacer": ("pin spacer", "part-pin_spacer"),
     "link": ("chain link", "part-chain_link"), "bar_k": ("bar k", "part-bar_k_L"), "bar_j": ("bar j", "part-bar_j"),
@@ -19,15 +22,16 @@ CATALOG = {
 
 BLOCKS = [
     ("h", "How this manual works"),
-    ("p", "Six small builds, then they go together. Do them in this order."),
+    ("p", "Seven small builds, then they go together. Do them in this order."),
     ("img", "map", 0.74),
     ("table", ["", "Build", "What you make"], [
         ["**A**", "Drive unit", "2 motors, 4 couplers, 2 chains"],
-        ["**B**", "Chassis", "bearings, posts, drive unit, cranks"],
+        ["**B**", "Keel", "bearings, posts, drive unit, cranks"],
         ["**C**", "Leg, 4 times", "2 left-hand legs, 2 right-hand legs"],
         ["**D**", "Legs on the chassis", "the robot can walk by hand"],
         ["**E**", "Deck", "boards, switch, wiring"],
-        ["**F**", "Battery", "tray, pack, strap"]]),
+        ["**F**", "Battery", "tray, spacer, pack, strap"],
+        ["**G**", "Hull", "chin, head, two masses, spine, livery (after the first run)"]]),
     ("p", "In every picture the **coloured** parts are the ones you add in that step. **Pale** parts are already "
           "there. A blue arrow shows the way a part goes on."),
     ("screws",),
@@ -42,16 +46,24 @@ BLOCKS = [
           "the robot trots."),
     ("img", "fig-drivetrain", 0.7),
     ("h", "Parts"),
-    ("p", "Printed parts. The number is how many you need. Files and print settings: "
-          "[`hardware/cad/PRINT_ORDER.md`](../../hardware/cad/PRINT_ORDER.md)."),
+    ("p", "Printed parts. The number is how many you need. Every file, by colour and packed on 200 x 200 plates, "
+          "with its orientation: [`hardware/print/`](../../hardware/print/README.md). No part needs supports. The "
+          "keel and the deck replace the Fusion chassis and deck: do not print `chassis.stl` or `deck.stl`."),
     ("table", ["Spool", "Parts"], [
-        ["white PETG", "chassis, deck, battery tray"],
-        ["black PETG", "couplers, cranks, pivot posts, pin spacers, chain links, motor clamps"],
-        ["orange PLA+", "bars k, j, c, f and both triangles"],
+        ["black PETG", "keel, deck, battery tray, battery spacer, chin, couplers, cranks, pivot posts, pin spacers, "
+                       "chain links, motor clamps"],
+        ["white PLA+", "front and rear mass, head, name and model plates (letters in orange)"],
+        ["black PLA+", "spine, mast, eye bezel, caps, small inlays"],
+        ["orange PLA+", "bars k, j, c, f, both triangles, chevron and pinstripe inlays"],
+        ["ice blue and yellow PLA", "eye lens, status window, hazard inlay"],
         ["black TPU 95A", "foot pads"]]),
-    ("parts", [(1, "chassis"), (1, "deck"), (1, "tray"), (2, "clamp"), (4, "coupler"), (4, "crank"), (4, "post"),
-               (12, "spacer"), (52, "link"), (4, "bar_k"), (4, "bar_j"), (4, "bar_c"), (4, "bar_f"), (4, "upper"),
-               (4, "lower"), (4, "pad")]),
+    ("parts", [(1, "chassis"), (1, "deck"), (1, "tray"), (1, "bspacer"), (2, "clamp"), (4, "coupler"), (4, "crank"),
+               (4, "post"), (12, "spacer"), (52, "link"), (4, "bar_k"), (4, "bar_j"), (4, "bar_c"), (4, "bar_f"),
+               (4, "upper"), (4, "lower"), (4, "pad")]),
+    ("parts", [(1, "front"), (1, "rear"), (1, "spine"), (1, "head"), (1, "chin"), (1, "mast")]),
+    ("note", "The hull also has small pieces: four caps (one print), the eye bezel, the eye lens, the status window, "
+             "the name and model plates and six thin inlays. They are in the print list; steps G2, G5 and G6 show "
+             "where they go."),
     ("note", "Bar k and both triangles come in two hands: print 2 of the `_L` file and 2 of the `_R` file. "
              "Bars j, c and f are the same for both hands."),
     ("p", "Bought parts."),
@@ -59,11 +71,11 @@ BLOCKS = [
     ("table", ["Hardware", "Qty", "Where"], [
         ["M3 x 20", "8", "4 crank axles, 4 pivot posts"],
         ["M3 x 16", "4", "4 crank pins"],
-        ["M3 x 12", "8", "4 pivots E, 4 motor clamp screws"],
-        ["M3 x 8", "28", "12 pivots C, D, F; 8 post flanges; 4 deck; 4 battery tray"],
+        ["M3 x 12", "12", "4 pivots E, 4 motor clamp screws, 4 deck screws through the masses"],
+        ["M3 x 8", "34", "12 pivots C, D, F; 8 post flanges; 4 deck (until G); 4 battery tray; 2 chin, 2 head, 2 spine"],
         ["M3 x 6", "4", "L298N"],
         ["M3 washer", "24", "6 per leg"],
-        ["M3 heat-set insert", "52", "see Inserts"],
+        ["M3 heat-set insert", "58", "see Inserts"],
         ["1.75 mm filament", "52 x 10 mm", "chain pins"],
         ["20 mm hook-and-loop strap", "1", "battery"]]),
     ("p", "Tools: 2 mm hex key, soldering iron for the inserts and the wiring, multimeter (to set the buck to 5.0 V), "
@@ -71,7 +83,7 @@ BLOCKS = [
 
     ("h", "Fit tests"),
     ("p", "Three small prints that tell you if your printer makes holes the right size, before you print "
-          "109 pieces that depend on them. Nothing else gets built onto them: test, write down the result, keep them."),
+          "128 pieces that depend on them. Nothing else gets built onto them: test, write down the result, keep them."),
     ("step", "T1", "Bearing seats", "`fit_bearing`, PETG", [(1, "627"), (1, "623")], "fit-bearing",
      "Push the 627ZZ into the upright square and the 623ZZ into the flat ring. Use your thumb, square to the hole. "
      "If it needs more, squeeze it in a vice with something flat on the **outer** ring. Never hammer.", 6.2),
@@ -103,17 +115,18 @@ BLOCKS = [
              "then reprint only the test piece that failed."),
 
     ("h", "Inserts"),
-    ("p", "52 M3 heat-set inserts. Set them all before you build. Soldering iron at about 220 C for PLA and 240 C for "
+    ("p", "58 M3 heat-set inserts. Set them all before you build. Soldering iron at about 220 C for PLA and 240 C for "
           "PETG, push straight and slowly, stop when the insert is flush."),
     ("imgs", [("ins-bar-j", "bar j: 1, flat face, x 4"), ("ins-bar-f", "bar f: 2, flat face, x 4"),
               ("ins-bar-k", "bar k: 1, flat face, x 4")], 3),
     ("imgs", [("ins-crank", "crank: 1, arrow face, x 4"), ("ins-coupler", "coupler: 1, inside the key socket, x 4"),
               ("ins-post", "post: 1, flange end, 1.5 mm below flush, x 4")], 3),
-    ("imgs", [("ins-chassis-top", "chassis: 4 deck, 4 motor clamp, 4 post holes on each side wall"),
-              ("ins-chassis-under", "chassis, underside: 4 battery tray")], 2),
-    ("imgs", [("ins-deck", "deck: 4 for the L298N")], 1),
+    ("imgs", [("ins-chassis-top", "keel: 4 deck, 4 motor clamp, 4 post holes on each side wall"),
+              ("ins-chassis-under", "keel, underside: 4 battery tray")], 2),
+    ("imgs", [("ins-keel-chin", "keel, front face: 2 for the chin"), ("ins-deck", "deck: 4 for the L298N")], 2),
+    ("imgs", [("ins-head", "head: 2 in the rail, from below"), ("ins-spine", "spine: 2 in the beam top")], 2),
     ("table", ["Part", "Each", "Parts", "Inserts"], [
         ["bar j", "1", "4", "4"], ["bar f", "2", "4", "8"], ["bar k", "1", "4", "4"], ["crank", "1", "4", "4"],
-        ["coupler", "1", "4", "4"], ["pivot post", "1", "4", "4"], ["chassis", "20", "1", "20"], ["deck", "4", "1", "4"],
-        ["**Total**", "", "", "**52**"]]),
+        ["coupler", "1", "4", "4"], ["pivot post", "1", "4", "4"], ["keel", "22", "1", "22"], ["deck", "4", "1", "4"],
+        ["head", "2", "1", "2"], ["spine", "2", "1", "2"], ["**Total**", "", "", "**58**"]]),
 ]
