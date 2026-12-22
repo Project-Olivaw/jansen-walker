@@ -32,10 +32,17 @@ WATCH = ("floating regions", "empty layers", "needs support", "can't be printed"
 def slice_one(stl, work):
     stl = os.path.abspath(stl)
     log = os.path.join(work, os.path.basename(stl) + ".log")
-    r = subprocess.run([ORCA, "--debug", "3", "--logfile", log, "--datadir", os.path.join(work, "data"),
-                        "--load-settings", "machine.json;process.json", "--load-filaments", "filament.json",
-                        "--slice", "0", "--outputdir", os.path.join(work, "out"), stl],
-                       cwd=work, capture_output=True, text=True, timeout=600)
+    cmd = [ORCA, "--debug", "3", "--logfile", log, "--datadir", os.path.join(work, "data"),
+           "--load-settings", "machine.json;process.json", "--load-filaments", "filament.json",
+           "--slice", "0", "--outputdir", os.path.join(work, "out"), stl]
+    for _ in range(2):                  # the Orca command line hangs now and then under load: one retry
+        try:
+            r = subprocess.run(cmd, cwd=work, capture_output=True, text=True, timeout=300)
+            break
+        except subprocess.TimeoutExpired:
+            r = None
+    if r is None:
+        return dict(sliced=False, warnings=["the slicer timed out twice"])
     text = open(log, errors="ignore").read() if os.path.exists(log) else r.stdout + r.stderr
     warn = sorted({line.split("warnings:")[-1].strip() if "warnings:" in line else line.strip()
                    for line in text.splitlines() if any(w in line for w in WATCH)})
