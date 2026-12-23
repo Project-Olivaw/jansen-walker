@@ -1,14 +1,14 @@
-# Jansen Walker: assembly manual
+# P.O.T.R.O.: assembly manual
 
 **Juan Manuel Young Hoyos** · [@Youngermaster](https://github.com/Youngermaster) · Project Olivaw
 
-[This robot](https://github.com/Project-Olivaw/jansen-walker) · [Firmware](https://github.com/Project-Olivaw/olivaw-fw) · [App](https://github.com/Project-Olivaw/olivaw-pilot) · [Project Olivaw](https://github.com/Project-Olivaw)
+[This robot](https://github.com/Project-Olivaw/potro) · [Firmware](https://github.com/Project-Olivaw/olivaw-fw) · [App](https://github.com/Project-Olivaw/olivaw-pilot) · [Project Olivaw](https://github.com/Project-Olivaw)
 
-PDF version: [jansen-walker-assembly-manual.pdf](jansen-walker-assembly-manual.pdf)
+PDF version: [potro-assembly-manual.pdf](potro-assembly-manual.pdf)
 
 <p align="center"><img src="img/hero.png" width="640"></p>
 
-A four-leg walker with Jansen-linkage legs, two TT gearmotors, two printed chains and the Vanguard hull. 128 printed pieces, 12 bearings, 58 screws.
+POTRO is a four-leg walker with Jansen-linkage legs, two TT gearmotors, two printed chains and the Vanguard hull. 128 printed pieces, 12 bearings, 58 screws.
 
 ## How this manual works
 
@@ -539,7 +539,7 @@ One screw through each roof into the spine. Press the four caps into the screwdr
 
 <p align="center"><img src="img/g6.png" width="640"></p>
 
-Glue the inlays into their pockets (0.1 mm clearance: a drop of CA glue each): chevrons on the nose, a pinstripe along each side, the 01 and the hazard mark on the rear. The JANSEN plate goes on the tail, the model plate on the rear roof.
+Glue the inlays into their pockets (0.1 mm clearance: a drop of CA glue each): chevrons on the nose, a pinstripe along each side, the 01 and the hazard mark on the rear. The P.O.T.R.O. plate goes on the tail, the model plate on the rear roof.
 
 > **Check:** turn one crank slowly through a full turn. No leg touches the hull: the design leaves at least 4 mm. Then the first run again, on the floor.
 

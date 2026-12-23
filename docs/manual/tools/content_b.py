@@ -148,7 +148,7 @@ BLOCKS = [
      "its socket on the rear mass.", 6.8),
     ("step", "G6", "Livery", "", [], "g6",
      "Glue the inlays into their pockets (0.1 mm clearance: a drop of CA glue each): chevrons on the nose, a "
-     "pinstripe along each side, the 01 and the hazard mark on the rear. The JANSEN plate goes on the tail, the "
+     "pinstripe along each side, the 01 and the hazard mark on the rear. The P.O.T.R.O. plate goes on the tail, the "
      "model plate on the rear roof.", 7.0),
     ("good", "**Check:** turn one crank slowly through a full turn. No leg touches the hull: the design leaves at least "
              "4 mm. Then the first run again, on the floor."),

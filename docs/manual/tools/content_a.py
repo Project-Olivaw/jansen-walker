@@ -1,5 +1,5 @@
 """Manual content, first half: overview, parts, fit tests, inserts. See build_docs.py for the block types."""
-REPO = "https://github.com/Project-Olivaw/jansen-walker"
+REPO = "https://github.com/Project-Olivaw/potro"
 
 # key -> (label, picture or screw length)
 CATALOG = {

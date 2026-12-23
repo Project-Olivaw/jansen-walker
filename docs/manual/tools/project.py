@@ -1,15 +1,15 @@
 """What this manual is about. Everything project-specific that the shared tools need lives here."""
-NAME = "Jansen Walker"
+NAME = "P.O.T.R.O."
 SUBTITLE = "A four-leg walker with Jansen-linkage legs, two TT motors and two printed chains"
-SUMMARY = ("A four-leg walker with Jansen-linkage legs, two TT gearmotors, two printed chains and the Vanguard "
-           "hull. 128 printed pieces, 12 bearings, 58 screws.")
+SUMMARY = ("POTRO is a four-leg walker with Jansen-linkage legs, two TT gearmotors, two printed chains and the "
+           "Vanguard hull. 128 printed pieces, 12 bearings, 58 screws.")
 AUTHOR = "Juan Manuel Young Hoyos"
 HANDLE = "@Youngermaster"
 VERSION = "1.1"
 PLACE_DATE = "Medellín, December 2026"
-REPO = "https://github.com/Project-Olivaw/jansen-walker"
+REPO = "https://github.com/Project-Olivaw/potro"
 KEYWORDS = "3D printing, Jansen linkage, walking robot, ESP32, heat-set inserts"
-PDF = "jansen-walker-assembly-manual.pdf"
+PDF = "potro-assembly-manual.pdf"
 # from the repository root: the Fusion assembly with the chassis and the deck replaced by the
 # Vanguard hull (hardware/cad/hull/build.py --manual)
 STEP = "hardware/cad/model/walker-assembly-hull.step"
