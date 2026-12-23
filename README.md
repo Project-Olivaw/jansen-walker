@@ -3,13 +3,16 @@
   <img src="docs/brand/olivaw-lockup-project-light.png" alt="Project Olivaw" width="300">
 </picture></a>
 
-# Jansen walker
+# P.O.T.R.O.
 
-A 3D printed four-leg walker with Jansen-linkage legs, two TT gearmotors and two printed chains,
-reverse engineered from the clips in `../inspo/linkage.mp4` and `../inspo/linkage-2.mp4` and
-adapted to parts already on the bench.
+> **Phase-locked Open-linkage Tetrapod Robot by Olivaw**, model PTR-4. *Potro* is Spanish for a
+> young horse, which is how it steps: the diagonal legs move in pairs.
 
-![The walker with its Vanguard hull, as it will be printed: white armour, black spine and keel, orange legs](docs/design/img/hull-hero.png)
+POTRO (formerly `jansen-walker`) is a 3D printed four-leg walker with Jansen-linkage legs, two TT
+gearmotors and two printed chains, reverse engineered from the clips in `../inspo/linkage.mp4` and
+`../inspo/linkage-2.mp4` and adapted to parts already on the bench.
+
+![POTRO with its Vanguard hull, as it will be printed: white armour, black spine and keel, orange legs](docs/design/img/hull-hero.png)
 
 Part of [Project Olivaw](https://github.com/Project-Olivaw) ([brand](https://github.com/Project-Olivaw/.github/blob/main/brand/README.md)).
 **Status: modelled, not printed.** The Fusion model, print-ready STL and STEP files and the CAD
@@ -23,7 +26,7 @@ in the CAD; every dimension of a bought part is still a typical value marked `[m
 ## Building one
 
 Follow the **assembly manual**: [read it on GitHub](docs/manual/README.md) or download the
-[PDF](docs/manual/jansen-walker-assembly-manual.pdf). It covers the three fit-test prints, where
+[PDF](docs/manual/potro-assembly-manual.pdf). It covers the three fit-test prints, where
 the 58 inserts go, seven step-by-step builds with pictures (the last one is the hull), the wiring
 and the first run. What to print, by colour and plate: [`hardware/print/`](hardware/print/README.md).
 
@@ -31,8 +34,8 @@ and the first run. What to print, by colour and plate: [`hardware/print/`](hardw
 
 | File | What it is |
 | --- | --- |
-| [`docs/manual/`](docs/manual/README.md) | Assembly manual with step pictures, fit tests and wiring ([PDF](docs/manual/jansen-walker-assembly-manual.pdf)) |
-| [`video/`](video/README.md) | The YouTube build tutorial as a Remotion project: storyboard, shot list, overlays, thumbnail. Current render: [`video/dist/jansen-walker-tutorial.mp4`](video/dist/jansen-walker-tutorial.mp4) (placeholders until the footage is in) |
+| [`docs/manual/`](docs/manual/README.md) | Assembly manual with step pictures, fit tests and wiring ([PDF](docs/manual/potro-assembly-manual.pdf)) |
+| [`video/`](video/README.md) | The YouTube build tutorial as a Remotion project: storyboard, shot list, overlays, thumbnail. Current render: [`video/dist/potro-tutorial.mp4`](video/dist/potro-tutorial.mp4) (placeholders until the footage is in) |
 | [`docs/figures/`](docs/figures/) | The explanatory figures (one leg and its foot path, the drive unit, the wiring): sources, live pages and the stills in the manual |
 | [`docs/reverse-engineering.md`](docs/reverse-engineering.md) | How the reference robot works and what this version changes |
 | [`hardware/params.toml`](hardware/params.toml) | Single source of truth for dimensions, parts and masses |

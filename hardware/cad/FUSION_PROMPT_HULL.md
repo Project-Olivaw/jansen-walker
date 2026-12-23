@@ -36,7 +36,7 @@ and the eye display are not in it.
 
 ```text
 You are updating an existing Autodesk Fusion design that is built entirely by Python scripts.
-Repository: jansen-walker. Scripts: hardware/cad/fusion/ (entry point build_walker.py; parts in
+Repository: potro (formerly jansen-walker). Scripts: hardware/cad/fusion/ (entry point build_walker.py; parts in
 walker_parts_body.py, walker_parts_leg.py, walker_parts_drive.py; assembly and joints in
 walker_assembly.py; checks in walker_checks.py; exports in walker_export.py). Read
 hardware/cad/FUSION_PROMPT.md (the original design brief) and hardware/cad/FUSION_PROMPT_HULL.md

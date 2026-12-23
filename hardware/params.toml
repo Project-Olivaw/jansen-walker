@@ -1,4 +1,4 @@
-# Jansen walker: the single source of truth for geometry, parts and masses.
+# POTRO (P.O.T.R.O., PTR-4): the single source of truth for geometry, parts and masses.
 #
 # Read by:
 #   * sim/linkage.py  -> kinematics, clearances, torque (python3 sim/report.py)
@@ -13,7 +13,7 @@
 # +x forward, +y left, +z up.
 
 [robot]
-name = "Jansen walker"
+name = "POTRO"
 version = 1
 
 [linkage]

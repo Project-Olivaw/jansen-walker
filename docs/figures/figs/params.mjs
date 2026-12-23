@@ -3,7 +3,7 @@
 export default {
  "params": {
   "robot": {
-   "name": "Jansen walker",
+   "name": "POTRO",
    "version": 1
   },
   "linkage": {

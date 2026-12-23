@@ -1,5 +1,8 @@
 # Jansen walker: three body concepts (stage A)
 
+> **Name.** The robot is now P.O.T.R.O. (POTRO, model PTR-4; see the [README](../../README.md)). This
+> page was written when it was the Jansen walker and is kept as written: its plates read JANSEN and JW-1.
+>
 > **Round two** ([below](#round-two-a-hull-not-a-box-with-things-on-it)) replaces these three
 > concepts: the owner asked for a body designed as one machine, without a cage.
 >

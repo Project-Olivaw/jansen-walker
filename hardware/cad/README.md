@@ -1,4 +1,4 @@
-# CAD package: Jansen walker
+# CAD package: POTRO
 
 Everything here was generated in Autodesk Fusion by the scripts in [`fusion/`](fusion/) from
 [`FUSION_PROMPT.md`](FUSION_PROMPT.md). Checks, masses and the list of changes from the prompt are
@@ -16,7 +16,7 @@ colour is [`../print/`](../print/README.md). The Fusion `chassis.stl` and `deck.
 
 | Folder | What is in it |
 | --- | --- |
-| [`model/`](model/) | `jansen-walker.f3d` (full Fusion design: parameters, skeleton, 25 components, joints), `walker-assembly.step`, `fit-tests.f3d`; `walker-assembly-hull.step` (the Fusion assembly with the hull in place of the chassis and deck, from `hull/build.py --manual`) |
+| [`model/`](model/) | `jansen-walker.f3d` (the file keeps the robot's old name; full Fusion design: parameters, skeleton, 25 components, joints), `walker-assembly.step`, `fit-tests.f3d`; `walker-assembly-hull.step` (the Fusion assembly with the hull in place of the chassis and deck, from `hull/build.py --manual`) |
 | [`hull/`](hull/) | The Vanguard hull: CadQuery source, `check.py`, `slicecheck.py`, `printlist.py` |
 | [`stl/`](stl/) | Print-ready STL files, one folder per group, each part already in its print orientation. `print-list.csv` lists quantity, material and orientation |
 | [`step/`](step/) | The same parts as STEP, same folders |
