@@ -23,7 +23,7 @@ export const PROJECT: Project = {
       ["part-hull_keel", "1", "keel"], ["part-coupler", "4", "couplers"], ["part-crank", "4", "cranks"], ["part-chain_link", "52", "chain links"],
       ["part-upper_triangle_L", "8", "triangles"], ["part-bar_k_L", "16", "bars"], ["part-hull_front", "2", "armour masses"], ["part-hull_head", "1", "head"],
     ],
-    footer: "plus 12 bearings, 2 TT motors, an ESP32, an L298N, an MP1584EN 5 V buck, 58 M3 screws and inserts · full list in the manual",
+    footer: "plus bearings, 2 TT motors, ESP32, L298N, M3 screws · full list in the manual",
   },
   youtube: {
     titles: [
