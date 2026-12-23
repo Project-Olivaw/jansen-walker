@@ -5,7 +5,7 @@ centre line midway between the two axles at axle height. Every functional number
 hardware/params.toml or from the Fusion parts (hardware/cad/step/1-body); the rest are the hull's
 own and live here.
 
-The robot may be renamed: the raised name and the model plate read from NAME and MODEL_ROWS only.
+The raised name and the model plate read from NAME and MODEL_ROWS only: a new name is one line here.
 """
 import os
 import tomllib
@@ -19,9 +19,9 @@ STEP_OUT = os.path.join(ROOT, "hardware", "cad", "step", "1-body")
 STL_OUT = os.path.join(ROOT, "hardware", "cad", "stl", "1-body")
 
 # ---- names (the only place the lettering comes from) ----
-NAME = "JANSEN"                                  # raised on the nose plate
-MODEL_ROWS = ("PROJECT", "OLIVAW", "JW-1")       # "PROJECT OLIVAW · JW-1", raised on the rear plate, one row each
-NAME_CAP, MODEL_CAP = 8.0, 5.0                   # cap heights, mm
+NAME = "P.O.T.R.O."                              # raised on the tail plate
+MODEL_ROWS = ("PROJECT", "OLIVAW", "PTR-4")      # "PROJECT OLIVAW · PTR-4", raised on the rear plate, one row each
+NAME_CAP, MODEL_CAP = 7.0, 5.0                   # cap heights, mm (the name at 8 would run into the mast)
 
 # ---- the structure (tub) ----
 C = P["chassis"]

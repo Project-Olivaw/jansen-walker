@@ -1,9 +1,9 @@
 {
- "name": "JANSEN",
+ "name": "P.O.T.R.O.",
  "model": [
   "PROJECT",
   "OLIVAW",
-  "JW-1"
+  "PTR-4"
  ],
  "replaces": [
   "chassis",
@@ -246,7 +246,7 @@
    "spool": "white",
    "material": "White ELEGOO PLA+",
    "colour": "white",
-   "role": "JANSEN plate, letters raised 0.6 mm in orange (glued on)",
+   "role": "P.O.T.R.O. plate, letters raised 0.6 mm in orange (glued on)",
    "orientation": "flat, back down; at 1.6 mm pause and swap to orange for the letters",
    "qty": 1,
    "optional": false,
@@ -258,8 +258,8 @@
    ],
    "grams": 2.0,
    "print_size_mm": [
-    58.5,
-    16.0,
+    64.7,
+    15.0,
     2.2
    ],
    "step": "hardware/cad/step/1-body/hull_name_plate.step",
@@ -270,7 +270,7 @@
    "spool": "white",
    "material": "White ELEGOO PLA+",
    "colour": "white",
-   "role": "PROJECT / OLIVAW / JW-1 plate, letters raised 0.6 mm in orange (glued on)",
+   "role": "PROJECT / OLIVAW / PTR-4 plate, letters raised 0.6 mm in orange (glued on)",
    "orientation": "flat, back down; at 1.6 mm pause and swap to orange for the letters",
    "qty": 1,
    "optional": false,

@@ -109,8 +109,8 @@
    {
     "piece": "hull_name_plate",
     "size": [
-     58.5,
-     16.0,
+     64.7,
+     15.0,
      2.2
     ],
     "fits": true
@@ -342,9 +342,9 @@
   "min_stroke_mm": 1.07,
   "rows": [
    {
-    "text": "JANSEN",
-    "cap_mm": 8.0,
-    "stroke_mm": 1.56
+    "text": "P.O.T.R.O.",
+    "cap_mm": 7.0,
+    "stroke_mm": 1.49
    },
    {
     "text": "PROJECT",
@@ -357,9 +357,9 @@
     "stroke_mm": 1.11
    },
    {
-    "text": "JW-1",
+    "text": "PTR-4",
     "cap_mm": 5.0,
-    "stroke_mm": 1.09
+    "stroke_mm": 1.07
    },
    {
     "text": "01 (stencil inlay)",
@@ -368,6 +368,18 @@
    }
   ]
  },
+ "plates": [
+  {
+   "plate": "hull_name_plate",
+   "backed": 1.0,
+   "mast_gap_mm": 2.17
+  },
+  {
+   "plate": "hull_model_plate",
+   "backed": 0.983,
+   "mast_gap_mm": 35.34
+  }
+ ],
  "spacer": {
   "thickness_mm": 2.0,
   "pack_x_mm": -1.0,
@@ -382,8 +394,8 @@
  },
  "mass": {
   "no_voice": {
-   "net_g": 78.4,
-   "total_g": 902.4,
+   "net_g": 78.5,
+   "total_g": 902.5,
    "com": [
     0.52,
     0.03,
@@ -398,10 +410,10 @@
    "ballast_g": 0.0
   },
   "buzzer": {
-   "net_g": 81.4,
-   "total_g": 905.4,
+   "net_g": 81.5,
+   "total_g": 905.5,
    "com": [
-    0.23,
+    0.22,
     0.03,
     -6.21
    ],
@@ -416,10 +428,10 @@
    "ballast_g": 0.0
   },
   "full_voice": {
-   "net_g": 94.1,
-   "total_g": 918.1,
+   "net_g": 94.2,
+   "total_g": 918.2,
    "com": [
-    -0.58,
+    -0.59,
     -0.08,
     -5.27
    ],
@@ -436,14 +448,14 @@
    "ballast_g": 0.0
   },
   "speaker_only": {
-   "net_g": 91.1,
-   "total_g": 915.1,
+   "net_g": 91.2,
+   "total_g": 915.2,
    "com": [
-    -0.29,
+    -0.3,
     -0.08,
     -5.43
    ],
-   "margin": 1.366,
+   "margin": 1.365,
    "margin_today": 1.517,
    "stance_mm": 0.3,
    "spacer_mm": 0.0,
@@ -460,7 +472,7 @@
    "com": [
     1.6,
     0.03,
-    -6.13
+    -6.12
    ],
    "margin": 1.372,
    "margin_today": 1.517,
@@ -717,10 +729,10 @@
   {
    "name": "hull_name_plate",
    "spool": "white",
-   "g": 2.01,
+   "g": 2.02,
    "com": [
     -103.6,
-    -0.1,
+    0.1,
     63.6
    ],
    "option": null
@@ -728,7 +740,7 @@
   {
    "name": "hull_model_plate",
    "spool": "white",
-   "g": 2.56,
+   "g": 2.58,
    "com": [
     -68.9,
     -18.0,

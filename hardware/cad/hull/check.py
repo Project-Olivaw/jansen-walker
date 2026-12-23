@@ -23,6 +23,9 @@ Writes hardware/cad/hull/check.json and prints a summary; exits 1 if a limit is 
   Fusion chassis and deck have too, printed the same way, are inherited and not listed (the four
   bearing bores).
 * Lettering: the thinnest stroke of every raised or inlaid text, at least 0.8 mm.
+* Plates: the name and the model plate lie on the rear mass's flat faces over at least 95 % of their
+  back (the hull's 0.2 to 0.5 mm deep panel lines run under the model plate's edge: 98 %), and stay at
+  least 1 mm from the mast (the name plate is beside its socket).
 * Battery spacer: the pack has 1 mm of play at each end of the tray; the spacer's thickness t puts
   it 1 - t mm forward of today's place, within -1 to +1.
 * Mass, centre of mass, torque margin (sim/report.py torque_report) and the stance (round two's
@@ -35,6 +38,7 @@ import subprocess
 import sys
 import tempfile
 
+import cadquery as cq
 import numpy as np
 import pyvista as pv
 from scipy.spatial import cKDTree
@@ -58,8 +62,8 @@ _spec.loader.exec_module(rc)
 import pose  # noqa: E402
 from balance import VARIANTS, mass_table, masses  # noqa: E402
 
-CACHE = os.path.join(tempfile.gettempdir(), "jansen-hull-check")
-LIMITS = dict(legs=4.0, chains=6.0, stroke=0.8, margin=1.38, stance=0.0)
+CACHE = os.path.join(tempfile.gettempdir(), "potro-hull-check")
+LIMITS = dict(legs=4.0, chains=6.0, stroke=0.8, margin=1.38, stance=0.0, backed=0.95, mast=1.0)
 OVERHANG = 45.0
 BRIDGE, CONE_R = 20.0, 8.0
 
@@ -259,6 +263,20 @@ def lettering():
     return dict(min_stroke_mm=min(r["stroke_mm"] for r in rows), rows=rows)
 
 
+def plates(pcs):
+    """How much of each plate's back lies on the rear mass (the 0.5 mm under the plate that is
+    inside the hull) and the gap from the plate to the mast."""
+    by = {p.name: p.shape for p in pcs}
+    r = math.sqrt(0.5)
+    rows = []
+    for name, n in (("hull_name_plate", (-r, 0.0, r)), ("hull_model_plate", (0.0, 0.0, 1.0))):
+        s = by[name]
+        under = s.translate(cq.Vector(*[-0.5 * v for v in n])).cut(s)
+        rows.append(dict(plate=name, backed=round(under.intersect(by["hull_rear"]).Volume() / under.Volume(), 3),
+                         mast_gap_mm=round(s.distance(by["hull_mast"]), 2)))
+    return rows
+
+
 def spacer(pcs):
     p = next(q for q in pcs if q.name == "hull_battery_spacer")
     b = p.shape.BoundingBox()
@@ -273,7 +291,7 @@ def spacer(pcs):
 def main(quick):
     pcs = P.build()
     res = dict(keep=keep(pcs), bed=bed(pcs), supports=supports(pcs), clashes=clashes(pcs), lettering=lettering(),
-               spacer=spacer(pcs))
+               plates=plates(pcs), spacer=spacer(pcs))
     walker = walker_meshes()
     rows = masses(pcs)
     res["mass"] = mass_table(rows, walker)
@@ -310,6 +328,8 @@ def main(quick):
         fails.append("bed")
     if res["lettering"]["min_stroke_mm"] < LIMITS["stroke"]:
         fails.append("lettering")
+    if any(q["backed"] < LIMITS["backed"] or q["mast_gap_mm"] < LIMITS["mast"] for q in res["plates"]):
+        fails.append("plates")
     if not res["spacer"]["in_range"]:
         fails.append("spacer")
     if res["mass"]["no_voice"]["margin"] < LIMITS["margin"]:
@@ -346,6 +366,8 @@ def summary(r):
     print("pieces overlapping: %s" % (r["clashes"] or "none"))
     print("supports: " + r["supports_note"])
     print("lettering: thinnest stroke %.2f mm" % r["lettering"]["min_stroke_mm"])
+    print("plates: " + "; ".join("%s %.0f %% on its face, %.1f mm from the mast" % (
+        q["plate"], 100 * q["backed"], q["mast_gap_mm"]) for q in r["plates"]))
     print("battery spacer: printed %.1f mm, pack x %+.1f mm (per build below)" % (r["spacer"]["thickness_mm"],
                                                                                  r["spacer"]["pack_x_mm"]))
     for k in VARIANTS:
