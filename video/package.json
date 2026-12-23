@@ -1,7 +1,7 @@
 {
-  "name": "jansen-walker-video",
+  "name": "potro-video",
   "version": "1.0.0",
-  "description": "The 16:9 YouTube build tutorial for the Jansen walker (see README.md)",
+  "description": "The 16:9 YouTube build tutorial for POTRO, the Jansen-linkage walker (see README.md)",
   "private": true,
   "license": "UNLICENSED",
   "dependencies": {

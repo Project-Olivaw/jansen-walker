@@ -83,7 +83,7 @@ const builds = stepSegments(stepsJson as Step[], {
 
 export const TIMELINE: Seg[] = [
   slot({ id: "hook", chapter: "Intro", badge: "", title: "", secs: 12, film: "The finished robot walking across the floor. Low angle, side on, your best 12 seconds", say: "This robot walks with two cheap motors and no servos. Here is how to build it." }),
-  card("title", "Intro", "title", "Jansen Walker", "Full build guide", 5),
+  card("title", "Intro", "title", "P.O.T.R.O.", "Full build guide", 5),
   card("how-leg", "How it works", "figure", "One turn, one step", "", 10, "Each leg is a Jansen linkage. One turn of the crank is one step: the foot pushes along the ground, then lifts and comes back.", { figure: "linkage" }),
   card("how-drive", "How it works", "figure", "Two motors, one mechanism", "", 9, "Two chains tie the front axle to the rear one, so all four cranks turn together and diagonal legs move as a pair.", { figure: "drivetrain" }),
   card("parts", "Parts", "parts", "What you need", "128 printed pieces", 12, "A hundred and twenty-eight printed pieces, twelve bearings, two TT motors, an ESP32 and an L298N. Files and the manual are free, link below."),

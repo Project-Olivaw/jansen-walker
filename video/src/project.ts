@@ -2,16 +2,16 @@
 import { Project } from "./kit/types";
 
 export const PROJECT: Project = {
-  slug: "jansen-walker",
-  name: "Jansen Walker",
-  titleLines: ["Jansen", "Walker"],
+  slug: "potro",
+  name: "P.O.T.R.O.",
+  titleLines: ["P.O.T.R.O."],
   kicker: "Full build guide",
   author: "Juan Manuel Young Hoyos",
   handle: "@Youngermaster",
   org: "Project Olivaw",
-  repo: "github.com/Project-Olivaw/jansen-walker",
+  repo: "github.com/Project-Olivaw/potro",
   links: [
-    { what: "Models, manual, parts list", url: "github.com/Project-Olivaw/jansen-walker" },
+    { what: "Models, manual, parts list", url: "github.com/Project-Olivaw/potro" },
     { what: "Firmware", url: "github.com/Project-Olivaw/olivaw-fw" },
     { what: "Phone app", url: "github.com/Project-Olivaw/olivaw-pilot" },
   ],
@@ -29,12 +29,12 @@ export const PROJECT: Project = {
     titles: [
       "I built a walking robot with 2 cheap motors (no servos)",
       "This 3D printed robot walks with only 2 motors",
-      "Jansen linkage walker: full build guide (3D printed, ESP32)",
+      "POTRO, a Jansen linkage walker: full build guide (3D printed, ESP32)",
     ],
     about:
-      "A four-leg walking robot with Jansen-linkage legs, two TT gearmotors and two printed chains. No servos.\nEverything is free and open: models, assembly manual (PDF), firmware and the phone app.",
+      "POTRO is a four-leg walking robot with Jansen-linkage legs, two TT gearmotors and two printed chains. No servos.\nEverything is free and open: models, assembly manual (PDF), firmware and the phone app.",
     partsLine:
       "Parts: 2 TT gearmotors (dual shaft), ESP32 DevKit V1, L298N, MP1584EN 5 V buck, 3S LiPo, 4 x 627ZZ and 8 x 623ZZ bearings, M3 screws and heat-set inserts. White PLA+ armour, black PETG keel and drive, black PLA+ spine, orange PLA+ legs, black TPU feet.",
-    tags: "jansen linkage, walking robot, strandbeest, 3d printed robot, esp32, l298n, tt motor, quadruped, robot build, heat set inserts",
+    tags: "potro, jansen linkage, walking robot, strandbeest, 3d printed robot, esp32, l298n, tt motor, quadruped, robot build, heat set inserts",
   },
 };

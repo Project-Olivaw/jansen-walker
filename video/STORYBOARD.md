@@ -1,4 +1,4 @@
-# Storyboard: Jansen Walker, full build
+# Storyboard: P.O.T.R.O., full build
 
 One 16:9 YouTube video, 1920 x 1080 at 30 fps, about 6 to 8 minutes once the footage is in.
 The data is `src/timeline.ts`; this page is the idea behind it.
