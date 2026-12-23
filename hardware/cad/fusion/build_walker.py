@@ -74,7 +74,7 @@ def parts(W, only=None):
     W.build_parts(only)
     log = ["instances: %d, components: %d, %.0f s" % (len(W.inst), len(W.parts), time.time() - t)]
     log.append("pivots against the solved linkage: worst error %.5f mm" % W.check_fit())
-    multi = [(n, p.c.bRepBodies.count) for n, p in W.parts.items() if p.c.bRepBodies.count != 1]
+    multi = [(n, p.c.bRepBodies.count) for n, p in W.parts.items() if p.c.bRepBodies.count != 1 and n != "hull"]
     log.append("components that are not exactly one body: %s" % multi)
     bad = []
     for n, p in W.parts.items():
@@ -144,9 +144,16 @@ def checks(W, step=10, save=True):
         for label, g in gaps.items():
             if label not in worst or g < worst[label][0]:
                 worst[label] = (g, th)
+    fixed = sorted({(a[1], b[1], v) for th, a, b, v in hits if a[0] == b[0] == "hull"})     # same at every angle
+    hits = [h for h in hits if not h[1][0] == h[2][0] == "hull"]
     log.append("interference over %d crank angles: %s" % (len(set(angles)), hits if hits else "none"))
+    if fixed:
+        log.append("  hull pieces that overlap each other (mm3): %s" % fixed)
     for label, (g, th) in worst.items():
         log.append("  smallest gap, %s: %.2f mm at %d deg" % (label, g, th))
+    if ("hull",) in W.inst:
+        for (part, group), (g, th, what) in sorted(ck.hull_gaps(W, range(0, 360, 45)).items()):
+            log.append("  smallest gap, hull %s to %s: %.2f mm at %d deg (%s)" % (part, group, g, th, what))
     rows, totals = ck.mass_report(W, W.v["theta"])
     for name, mat, qty, vol, solid, printed in rows:
         log.append("  %-18s %-4s x%-2d %8.0f mm3  solid %6.2f g  printed %6.2f g" % (name, mat, qty, vol, solid, printed))

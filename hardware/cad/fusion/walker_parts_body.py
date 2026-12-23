@@ -3,6 +3,12 @@
 Robot frame: origin on the centre line midway between the axles at axle height, +x forward,
 +y left, +z up.
 """
+import os
+
+import adsk.core
+import adsk.fusion
+
+import walker_params
 from walker_lib import bbox_mm, is_circ, is_line, line_along, near
 
 
@@ -11,7 +17,84 @@ def S(sign, expr):
     return "(%s)" % expr if sign > 0 else "-(%s)" % expr
 
 
+# -- the CadQuery hull ------------------------------------------------------------------------------
+_hull = {}      # piece name -> [(temporary body, (r, g, b))], read once per build
+hull_colour = {}        # body name -> (r, g, b), for walker_assembly.colour
+
+
+def read_hull():
+    """Every piece of HULL_STEP as temporary bodies in the robot frame, with their colours. Fusion
+    nests an imported STEP one component per piece; the scripts need the bodies directly in their
+    component, so the file is opened in a document of its own, copied and closed. Nothing is moved:
+    a piece that does not sit at the identity stops the build."""
+    want = {l.strip() for l in open(os.path.join(walker_params.HULL_DIR, "replaces.txt")) if l.strip()}
+    if want != set(walker_params.HULL_REPLACES):
+        raise RuntimeError("hull/replaces.txt lists %s, HULL_REPLACES lists %s" % (sorted(want), sorted(walker_params.HULL_REPLACES)))
+    app = adsk.core.Application.get()
+    tm = adsk.fusion.TemporaryBRepManager.get()
+    home = app.activeDocument
+    im = app.importManager
+    doc = im.importToNewDocument(im.createSTEPImportOptions(walker_params.HULL_STEP))
+    _hull.clear()
+
+    def rgb(a):
+        for p in a.appearanceProperties:
+            if isinstance(p, adsk.core.ColorProperty) and p.id == "opaque_albedo":
+                return p.value.red, p.value.green, p.value.blue
+        return 200, 200, 200
+
+    def walk(occs):
+        for occ in occs:
+            if not occ.transform2.isEqualTo(adsk.core.Matrix3D.create()):
+                raise RuntimeError("%s is not in the robot frame: transform %s" % (occ.name, [round(v, 5) for v in occ.transform2.asArray()]))
+            bodies = occ.component.bRepBodies
+            if bodies.count:
+                _hull[occ.component.name] = [(tm.copy(b), rgb(b.appearance)) for b in bodies]
+            walk(occ.component.occurrences)
+    try:
+        walk(adsk.fusion.Design.cast(doc.products.itemByProductType("DesignProductType")).rootComponent.occurrences)
+    finally:
+        doc.close(False)
+        home.activate()
+
+
+def _place_hull(P, pieces):
+    """Put hull pieces into P's component as they are, named after the piece (_1, _2 ... if the
+    piece has several bodies). walker_assembly.colour gives them the colours of the STEP file."""
+    todo = [(n if len(_hull[n]) == 1 else "%s_%d" % (n, i + 1), b, c) for n in pieces for i, (b, c) in enumerate(_hull[n])]
+    bf = P.c.features.baseFeatures.add()
+    bf.startEdit()
+    for n, b, c in todo:
+        P.c.bRepBodies.add(b, bf)
+    bf.finishEdit()
+    bf.name = "Hull import"
+    for (n, src, rgb), body in zip(todo, list(P.c.bRepBodies)):
+        if abs(body.volume - src.volume) > 1e-6:
+            raise RuntimeError("%s: body order changed on import" % n)
+        body.name = n
+        hull_colour[n] = rgb
+    P.body = P.c.bRepBodies.item(0)
+
+
+def _hull_part(P, component):
+    if component == "chassis":
+        read_hull()             # the chassis is the first component of every build
+    _place_hull(P, [walker_params.HULL_REPLACES[component]])
+    box, lx, wy = bbox_mm(P.body), P.mm("len_half + wall"), P.mm("wall_y")
+    z0, z1 = (P.mm("z_bot"), P.mm("z_rim")) if component == "chassis" else (P.mm("z_rim"), None)
+    off = [box[0] + lx, box[1] + wy, box[2] - z0, box[3] - lx, box[4] - wy, 0 if z1 is None else box[5] - z1]
+    if max(abs(v) for v in off) > 0.01:
+        raise RuntimeError("%s is offset from the %s it replaces by %s mm" % (P.body.name, component, [round(v, 3) for v in off]))
+
+
+def hull(P):
+    """The hull pieces that replace nothing: armour, spine, head, plates, inlays, battery spacer."""
+    _place_hull(P, [n for n in _hull if n not in walker_params.HULL_REPLACES.values()])
+
+
 def chassis(P):
+    if walker_params.USE_HULL:
+        return _hull_part(P, "chassis")
     P.box("XY", "-len_half - wall", "len_half + wall", "-wall_y", "wall_y", "floor_thk + inner_depth", 1, "new",
           start="z_bot", name="Tub")
     P.body.name = "chassis"
@@ -155,6 +238,8 @@ def _board_mount(P, name, cx, length, width, lift):
 
 
 def deck(P):
+    if walker_params.USE_HULL:
+        return _hull_part(P, "deck")
     P.box("XY", "-len_half - wall", "len_half + wall", "-wall_y", "wall_y", "deck_thk", 1, "new", start="z_rim", name="Deck plate")
     P.body.name = "deck"
     lx, wy = P.mm("len_half + wall"), P.mm("wall_y")

@@ -6,6 +6,8 @@ import os
 import adsk.core
 import adsk.fusion
 
+import walker_params
+
 # folder -> [(component, quantity, material, print orientation)]
 GROUPS = [
     ("1-body", [
@@ -38,6 +40,13 @@ GROUPS = [
         ("foot_pad", 4, "TPU", "standing on its closed end"),
     ]),
 ]
+
+
+def replaced():
+    """Components the CadQuery hull replaces: their print files are hull/'s, not Fusion's."""
+    return walker_params.HULL_REPLACES if walker_params.USE_HULL else {}
+
+
 FLIP = ("chain_link", "bar_c", "upper_triangle_L", "upper_triangle_R", "lower_triangle_L", "lower_triangle_R")
 DENSITY = {"PETG": 1.27, "PLA": 1.24, "TPU": 1.21}
 
@@ -75,6 +84,8 @@ def export_step(W, cad_dir, only=None):
         out = os.path.join(cad_dir, "step", folder)
         os.makedirs(out, exist_ok=True)
         for name, qty, mat, orient in items:
+            if name in replaced():
+                continue
             em.execute(em.createSTEPExportOptions(os.path.join(out, name + ".step"), W.parts[name].c))
             done.append(name)
     return done
@@ -87,6 +98,8 @@ def export_stl(W, cad_dir):
     bodies = []
     for folder, items in GROUPS:
         for name, qty, mat, orient in items:
+            if name in replaced():
+                continue
             bodies.append((folder, name, _oriented(W.parts[name].c.bRepBodies.item(0), name in FLIP)))
     link = _oriented(W.parts["chain_link"].c.bRepBodies.item(0), True)
     doc = app.documents.add(adsk.core.DocumentTypes.FusionDesignDocumentType)
@@ -138,6 +151,8 @@ def print_list(cad_dir):
     lines.append("0-test-fits,fit_pivot.stl,1,PLA,as exported (two coupons)")
     for folder, items in GROUPS:
         for name, qty, mat, orient in items:
+            if name in replaced():
+                qty, orient = 0, "not printed: replaced by %s (hardware/print/)" % replaced()[name]
             lines.append("%s,%s.stl,%d,%s,%s" % (folder, name, qty, mat, orient.replace(",", ";")))
     lines.append("3-chain,chain_link_plate_x26.stl,2,PETG,spine down (26 links per plate; use instead of chain_link.stl)")
     path = os.path.join(cad_dir, "stl", "print-list.csv")

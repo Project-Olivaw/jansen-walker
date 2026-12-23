@@ -91,7 +91,7 @@ class Walker:
     # -- positions -------------------------------------------------------------------------
     def transforms(self, theta):
         v, L = self.v, self.L
-        T = {("chassis",): _ident(), ("deck",): _ident(), ("tray",): _ident(),
+        T = {("chassis",): _ident(), ("deck",): _ident(), ("hull",): _ident(), ("tray",): _ident(),
              ("clamp", "F"): _ident(), ("clamp", "R"): _rz180(), ("motor", "F"): _ident(), ("motor", "R"): _rz180()}
         t = math.radians(theta)
         c, s = math.cos(t), math.sin(t)
@@ -144,12 +144,12 @@ class Walker:
         if key[0] in kin.LEGS:
             base, fn, handed = LEG_PARTS[key[1]]
             return base + ("_" + kin.LEGS[key[0]][3] if handed else "")
-        return {"chassis": "chassis", "deck": "deck", "tray": "battery_tray", "clamp": "motor_clamp", "motor": "tt_motor",
+        return {"chassis": "chassis", "deck": "deck", "hull": "hull", "tray": "battery_tray", "clamp": "motor_clamp", "motor": "tt_motor",
                 "shaft": "tt_shaft", "link": "chain_link", "pin": "chain_pin"}[key[0]]
 
 
 BUILDERS = {
-    "chassis": (body.chassis, ()), "deck": (body.deck, ()), "battery_tray": (body.battery_tray, ()),
+    "chassis": (body.chassis, ()), "deck": (body.deck, ()), "hull": (body.hull, ()), "battery_tray": (body.battery_tray, ()),
     "motor_clamp": (body.motor_clamp, ()), "tt_motor": (refs.tt_motor, ()), "tt_shaft": (refs.tt_shaft, ()),
     "chain_link": (drv.chain_link, ()), "chain_pin": (drv.chain_pin, ()),
 }
@@ -186,6 +186,8 @@ def _add(self, key, matrix):
 def _keys(self):
     keys = [("chassis",), ("deck",), ("tray",), ("clamp", "F"), ("clamp", "R"), ("motor", "F"), ("motor", "R"),
             ("shaft", "F"), ("shaft", "R")]
+    if walker_params.USE_HULL:
+        keys.append(("hull",))
     for name in kin.LEGS:
         keys += [(name, part) for part in LEG_ORDER]
     for tag in ("L", "R"):
@@ -244,7 +246,8 @@ def _point(self, key, pivot):
 def _revolute(self, name, k1, k2, pivot_key, pivot):
     geo = adsk.fusion.JointGeometry.createByPoint(_point(self, pivot_key, pivot))
     ji = self.root.asBuiltJoints.createInput(self.inst[k1], self.inst[k2], geo)
-    ji.setAsRevoluteJointMotion(adsk.fusion.JointDirections.CustomJointDirection, self.root.yConstructionAxis)
+    axis = self.root.zConstructionAxis if getattr(self, "y_up", False) else self.root.yConstructionAxis
+    ji.setAsRevoluteJointMotion(adsk.fusion.JointDirections.CustomJointDirection, axis)
     j = self.root.asBuiltJoints.add(ji)
     j.name = name
     self.joints[name] = j
@@ -266,13 +269,14 @@ def joints_static(self):
     static = [("chassis",), ("deck",), ("tray",), ("clamp", "F"), ("clamp", "R"), ("motor", "F"), ("motor", "R")]
     for name in kin.LEGS:
         static += [(name, "post"), (name, "brg627")]
-    static += [k for k in self.inst if k[0] in ("link", "pin")]
+    static += [k for k in self.inst if k[0] in ("link", "pin", "hull")]
     _rigid(self, "Static parts", static)
     for axle, tag, legs in (("front", "F", ("FL", "FR")), ("rear", "R", ("RL", "RR"))):
         keys = [("shaft", tag)]
         for name in legs:
             keys += [(name, "crank"), (name, "coupler"), (name, "sp1"), (name, "sp2"), (name, "sp3")]
         _rigid(self, "Axle " + axle, keys)
+        # chassis first, so that a positive joint value is a positive crank_angle (walking forward)
         _revolute(self, "Crank " + axle, ("chassis",), (legs[0], "crank"), (legs[0], "crank"), "O")
 
 
@@ -385,19 +389,27 @@ def colour(self):
             break
     if not base:
         return
-    made = {}
-    for cname, rgb in COLOURS.items():
-        nm = "Walker " + cname
+
+    def paint(nm, rgb):
         a = self.d.appearances.itemByName(nm) or self.d.appearances.addByCopy(base, nm)
         for i in range(a.appearanceProperties.count):
             pr = a.appearanceProperties.item(i)
             if isinstance(pr, adsk.core.ColorProperty) and pr.id in ("opaque_albedo", "generic_diffuse"):
                 pr.value = adsk.core.Color.create(rgb[0], rgb[1], rgb[2], 255)
-        made[cname] = a
+        return a
+    made = {cname: paint("Walker " + cname, rgb) for cname, rgb in COLOURS.items()}
     for name, part in self.parts.items():
         if name in PART_COLOUR:
             for b in part.c.bRepBodies:
                 b.appearance = made[PART_COLOUR[name]]
+    if walker_params.USE_HULL:          # the hull in the colours of its STEP file, all of the legs orange
+        for name in ("chassis", "deck", "hull"):
+            for b in (self.parts[name].c.bRepBodies if name in self.parts else ()):
+                b.appearance = paint("Hull %02X%02X%02X" % body.hull_colour[b.name], body.hull_colour[b.name])
+        for name, part in self.parts.items():
+            if name.startswith("bar_"):
+                for b in part.c.bRepBodies:
+                    b.appearance = made["orange"]
 
 
 def show_joints(self, on):
@@ -414,13 +426,38 @@ def clear_joints(self):
     self.joints = {}
 
 
+def _world(self):
+    """Robot frame to document frame: identity, or robot +z turned onto the document's +y."""
+    if getattr(self, "y_up", False):
+        return lib.matrix((0, 0, 0), (1, 0, 0), (0, 0, -1), (0, 1, 0))
+    return _ident()
+
+
 def place(self, theta):
     """Put every instance at its position for crank angle theta (only valid without joints)."""
     T = self.transforms(theta)
+    world = _world(self)
     for key, occ in self.inst.items():
-        occ.transform2 = T[key]
+        m = T[key].copy()
+        m.transformBy(world)
+        occ.transform2 = m
+    for occ in self.root.occurrences:
+        if occ.component.name == "skeleton":
+            occ.transform2 = world
     if self.d.snapshots.hasPendingSnapshot:
         self.d.snapshots.add()
+
+
+def set_up(self, y_up):
+    """Stand the assembly up for a document whose view cube has Y up (Fusion's default), or put
+    it back in the robot frame (Z up). Rebuilds the joints. Parts, checks and exports are unaffected:
+    they always use the robot frame."""
+    clear_joints(self)
+    self.inst[("chassis",)].isGrounded = False
+    self.y_up = bool(y_up)
+    place(self, self.v["theta"])
+    build_joints(self)
+    show_joints(self, False)
 
 
 def crank_value(self):
@@ -441,6 +478,7 @@ Walker.build_joints = build_joints
 Walker.clear_joints = clear_joints
 Walker.show_joints = show_joints
 Walker.place = place
+Walker.set_up = set_up
 Walker.crank_value = crank_value
 Walker.drive = drive
 Walker.joints_static = joints_static

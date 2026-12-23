@@ -1,4 +1,5 @@
 interference over 80 crank angles: none
+  hull pieces that overlap each other (mm3): [('hull_head', 'hull_status', 0.06)]
   smallest gap, bar k to post neck: 1.44 mm at 192 deg
   smallest gap, upper to lower triangle: 2.23 mm at 12 deg
   smallest gap, bar c to bar f: 2.13 mm at 192 deg
@@ -6,8 +7,26 @@ interference over 80 crank angles: none
   smallest gap, front leg to rear leg, left: 33.00 mm at 0 deg
   smallest gap, front leg to rear leg, right: 33.00 mm at 0 deg
   smallest gap, leg member to chassis, deck or tray: 7.00 mm at 0 deg
-  chassis            PETG x1    134439 mm3  solid 170.74 g  printed 151.22 g
-  deck               PETG x1     39615 mm3  solid  50.31 g  printed  50.31 g
+  smallest gap, hull armour to axle bearing: 24.20 mm at 0 deg (hull_battery_spacer to FL brg627)
+  smallest gap, hull armour to chain: 15.44 mm at 0 deg (hull_battery_spacer to link L 12)
+  smallest gap, hull armour to coupler: 18.11 mm at 90 deg (hull_battery_spacer to FR coupler)
+  smallest gap, hull armour to crank: 22.46 mm at 225 deg (hull_battery_spacer to FL crank)
+  smallest gap, hull armour to leg: 5.75 mm at 0 deg (hull_front to hw FL pivot C M3x8)
+  smallest gap, hull armour to post: 17.44 mm at 0 deg (hull_chin to hw FL flange M3x8 +1)
+  smallest gap, hull deck to axle bearing: 7.00 mm at 0 deg (deck to FR brg627)
+  smallest gap, hull deck to chain: 1.59 mm at 0 deg (deck to link L 25)
+  smallest gap, hull deck to coupler: 4.59 mm at 90 deg (deck to FL coupler)
+  smallest gap, hull deck to crank: 0.50 mm at 45 deg (deck to FL crank)
+  smallest gap, hull deck to leg: 1.58 mm at 90 deg (deck to hw FL pin A M3x16)
+  smallest gap, hull deck to post: 20.80 mm at 0 deg (deck to FL post)
+  smallest gap, hull keel to axle bearing: 0.00 mm at 135 deg (chassis to FR brg627)
+  smallest gap, hull keel to chain: 1.00 mm at 0 deg (chassis to pin L 0)
+  smallest gap, hull keel to coupler: 1.50 mm at 135 deg (chassis to FR coupler)
+  smallest gap, hull keel to crank: 0.50 mm at 0 deg (chassis to FL crank)
+  smallest gap, hull keel to leg: 0.50 mm at 0 deg (chassis to hw FL pin A M3x16)
+  smallest gap, hull keel to post: 0.00 mm at 0 deg (chassis to FL post)
+  chassis            PETG x1    132222 mm3  solid 167.92 g  printed 148.87 g
+  deck               PETG x1     34726 mm3  solid  44.10 g  printed  44.10 g
   battery_tray       PETG x1     20430 mm3  solid  25.95 g  printed  25.95 g
   motor_clamp        PETG x2      1974 mm3  solid   2.51 g  printed   2.51 g
   coupler            PETG x4      3998 mm3  solid   5.08 g  printed   4.43 g
@@ -25,7 +44,26 @@ interference over 80 crank angles: none
   lower_triangle_L   PLA  x2      7629 mm3  solid   9.46 g  printed   9.06 g
   lower_triangle_R   PLA  x2      7629 mm3  solid   9.46 g  printed   9.06 g
   foot_pad           TPU  x4      1163 mm3  solid   1.41 g  printed   1.41 g
-  printed: 399 g, centre of mass (0.7, -0.0, -11.0)
-  prompt basis (printed + motors + battery + electronics): 689 g, centre of mass (0.2, -0.0, -12.8)
-  with bearings: 750 g, centre of mass (0.1, -0.0, -11.7)
-checks took 51 s
+  hull_front         PLA  x1     10280 mm3  solid  12.75 g  printed  12.75 g
+  hull_rear          PLA  x1     19759 mm3  solid  24.50 g  printed  24.50 g
+  hull_spine         PLA  x1     14804 mm3  solid  18.36 g  printed  18.36 g
+  hull_head          PLA  x1      6034 mm3  solid   7.48 g  printed   7.48 g
+  hull_chin          PETG x1      3719 mm3  solid   4.72 g  printed   4.72 g
+  hull_bezel         PLA  x1       482 mm3  solid   0.60 g  printed   0.60 g
+  hull_eye_blank     PLA  x1       675 mm3  solid   0.84 g  printed   0.84 g
+  hull_status        PLA  x1        16 mm3  solid   0.02 g  printed   0.02 g
+  hull_mast          PLA  x1      1262 mm3  solid   1.56 g  printed   1.56 g
+  hull_name_plate    PLA  x1      1621 mm3  solid   2.01 g  printed   2.01 g
+  hull_model_plate   PLA  x1      2068 mm3  solid   2.56 g  printed   2.56 g
+  hull_inlay_chevrons PLA  x1       163 mm3  solid   0.20 g  printed   0.20 g
+  hull_inlay_pin_L   PLA  x1       176 mm3  solid   0.22 g  printed   0.22 g
+  hull_inlay_pin_R   PLA  x1       176 mm3  solid   0.22 g  printed   0.22 g
+  hull_inlay_number  PLA  x1        38 mm3  solid   0.05 g  printed   0.05 g
+  hull_inlay_hazard  PLA  x1        20 mm3  solid   0.03 g  printed   0.03 g
+  hull_inlay_hazard_bars PLA  x1        20 mm3  solid   0.03 g  printed   0.03 g
+  hull_caps          PLA  x1       728 mm3  solid   0.90 g  printed   0.90 g
+  hull_battery_spacer PETG x1      1296 mm3  solid   1.65 g  printed   1.65 g
+  printed: 469 g, centre of mass (1.1, 0.1, -1.2)
+  prompt basis (printed + motors + battery + electronics): 759 g, centre of mass (0.2, 0.1, -6.6)
+  with bearings: 820 g, centre of mass (0.2, 0.0, -6.1)
+checks took 97 s

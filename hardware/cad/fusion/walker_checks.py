@@ -3,12 +3,15 @@
 Everything here works on temporary copies of the part bodies placed with Walker.transforms(theta),
 so the checks do not depend on the joint solver and do not touch the design.
 """
+import json
 import math
+import os
 
 import adsk.core
 import adsk.fusion
 
 import walker_kin as kin
+import walker_params
 
 TM = adsk.fusion.TemporaryBRepManager.get
 
@@ -18,14 +21,16 @@ def body_of(W, key):
 
 
 def placed(W, theta, keys=None):
-    """key -> temporary body at its position for crank angle theta."""
+    """key -> temporary body at its position for crank angle theta. The component "hull" has many
+    bodies: each gets a key of its own, ("hull", body name)."""
     tm = TM()
     T = W.transforms(theta)
     out = {}
     for key in (keys or W.inst.keys()):
-        b = tm.copy(body_of(W, key))
-        tm.transform(b, T[key])
-        out[key] = b
+        for src in W.parts[W.comp_of[key]].c.bRepBodies:
+            b = tm.copy(src)
+            tm.transform(b, T[key])
+            out[key + (src.name,) if key == ("hull",) else key] = b
     return out
 
 
@@ -111,6 +116,41 @@ def leg_gaps(W, theta, bodies=None):
                     best = min(best, gap(W, bodies, (n, p), fixed))
     out["leg member to chassis, deck or tray"] = best
     return out
+
+
+LEG_MOVING = ("k", "j", "c", "f", "up", "lo", "pad", "crank", "brg623k", "brg623j", "sp1", "sp2", "sp3")
+
+
+def hull_gaps(W, angles):
+    """Smallest distance from the hull to the mechanism over the crank angles:
+    {(hull part, mechanism part): (mm, crank angle, bodies)}. Hull parts: "armour" (every piece that
+    replaces nothing), "keel" and "deck", whose inherited interfaces are close by design. Screws and
+    washers count with the part they hold. The chain is only modelled at crank angle 0."""
+    best = {}
+    for theta in angles:
+        keys = [("chassis",), ("deck",), ("hull",)] + [k for k in W.inst if k[0] in kin.LEGS]
+        if theta == 0:
+            keys += [k for k in W.inst if k[0] in ("link", "pin")]
+        bodies = placed(W, theta, keys)
+        bodies.update(hardware(W, theta))
+        boxes = {k: _bb(b) for k, b in bodies.items()}
+        fixed = {k: {"hull": "armour", "chassis": "keel", "deck": "deck"}[k[0]] for k in bodies if k[0] in ("hull", "chassis", "deck")}
+        for m in bodies:
+            if m in fixed:
+                continue
+            if m[0] == "hw":
+                group = "leg" if m[2].startswith(("pivot", "pin")) else "crank" if m[2].startswith("axle") else "post"
+            elif m[0] in ("link", "pin"):
+                group = "chain"
+            else:
+                group = {"post": "post", "crank": "crank", "coupler": "coupler", "brg627": "axle bearing"}.get(m[1], "leg")
+            for f, part in fixed.items():
+                old = best.get((part, group), (1e9,))[0]
+                if _overlap(boxes[f], boxes[m], pad=min(old, 60.0) / 10.0):
+                    g = gap(W, bodies, f, m)
+                    if g < old:
+                        best[(part, group)] = (g, theta, "%s to %s" % (f[-1], " ".join(str(v) for v in m)))
+    return best
 
 
 # -- virtual fasteners: M3 button-head screws with a washer, placed as they would be fitted ----------
@@ -213,6 +253,18 @@ def mass_report(W, theta=0.0):
         b = W.parts[name].c.bRepBodies.item(0)
         vol, solid, printed = printed_mass(b, material)
         rows.append((name, material, count[name], vol, solid, printed))
+    if walker_params.USE_HULL:
+        pieces = {p["name"]: p for p in json.load(open(os.path.join(walker_params.HULL_DIR, "pieces.json")))["pieces"] if "spool" in p}
+        sums = {}
+        for b in W.parts["hull"].c.bRepBodies:
+            piece = max((n for n in pieces if b.name.startswith(n)), key=len)
+            material = "PETG" if "PETG" in pieces[piece]["material"] else "PLA"
+            m = printed_mass(b, material)
+            old = sums.get(piece, (material, 0, 0.0, 0.0, 0.0))
+            sums[piece] = (material, old[1] + 1) + tuple(old[i + 2] + m[i] for i in range(3))
+            c = b.physicalProperties.centerOfMass
+            lumps.append((m[2], (c.x * 10, c.y * 10, c.z * 10), "printed"))
+        rows += [(n, q[0], 1) + q[2:] for n, q in sums.items()]
     for key, name in W.comp_of.items():
         b = W.parts[name].c.bRepBodies.item(0)
         c = b.physicalProperties.centerOfMass.copy()
@@ -226,7 +278,7 @@ def mass_report(W, theta=0.0):
 
     def mm(e):
         return um.evaluateExpression(e, "mm") * 10.0
-    lumps.append((175.0, (0.0, 0.0, mm("z_bot - tray_depth + batt_hgt / 2")), "battery"))
+    lumps.append((175.0, (walker_params.HULL_PACK_X if walker_params.USE_HULL else 0.0, 0.0, mm("z_bot - tray_depth + batt_hgt / 2")), "battery"))
     lumps.append((55.0, (mm("(30 * l298n_x + 10 * esp32_x + 12 * buck_x + 3 * switch_x) / 55"), 0.0, mm("z_rim + deck_thk + 10 mm")),
                   "electronics"))
 

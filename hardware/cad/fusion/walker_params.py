@@ -5,6 +5,17 @@ ADDED holds the parameters the build added; [measure] marks typical values to ch
 calipers. Lengths are mm.
 """
 
+import os
+
+# -- the hull (hardware/cad/hull, CadQuery). False rebuilds the Fusion tub and deck as before. ----------
+USE_HULL = True
+HULL_STEP = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "step", "1-body", "hull_assembly.step"))
+HULL_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "hull"))
+# Fusion component -> the hull piece that replaces it; must list what hull/replaces.txt lists. Every
+# other piece goes into the component "hull".
+HULL_REPLACES = {"chassis": "hull_keel", "deck": "hull_deck"}
+HULL_PACK_X = -1.0      # mm, the 2 mm battery spacer sets the pack back (hull/check.json, spacer.pack_x_mm)
+
 PROMPT = """
 ja | 38 mm | mm | axle to fixed pivot B, horizontal
 jl | 7.8 mm | mm | fixed pivot B below the axle

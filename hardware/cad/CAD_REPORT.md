@@ -235,3 +235,86 @@ and visible in Fusion's Change Parameters dialog. The ones worth knowing:
   measured either.
 - Strength was not analysed beyond hand estimates for the foot blade and the crank key.
 - The joint solver in Fusion follows the linkage only in small steps (see the README).
+
+## Hull in Fusion (2026-12-22)
+
+The scripts now build the walker with the Vanguard hull: `chassis` and `deck` are no longer
+modelled but imported from `step/1-body/hull_assembly.step`. `USE_HULL = False` in
+`fusion/walker_params.py` still builds the Fusion tub.
+
+### What changed
+
+| File | Change |
+| --- | --- |
+| `walker_params.py` | `USE_HULL`, `HULL_STEP`, which piece replaces which component (`HULL_REPLACES`), pack 1 mm back (`HULL_PACK_X`, from `hull/check.json`) |
+| `walker_parts_body.py` | `chassis` holds `hull_keel`, `deck` holds `hull_deck`, the other 19 pieces go in the new component `hull`. Bodies are named after their piece, with `_1`, `_2` ... where a piece has several solids |
+| `walker_assembly.py` | Component `hull`, rigid with the chassis; hull colours read from the STEP file; bars orange. Also the Y-up option (`set_up`) written earlier for the video |
+| `walker_checks.py`, `build_walker.py` | The checks and the mass table assumed one body per component: they now take every body of `hull`, and list the hull's clearances |
+| `walker_export.py` | No STEP or STL for `chassis` and `deck` while the hull is on |
+
+Fusion nests an imported STEP one component per piece, which would leave `chassis` without a body
+of its own. The script opens the file in a temporary document and copies the bodies across as they
+are. It stops if a piece is not in the robot frame, or if the keel or deck is more than 0.01 mm
+from the outline of the part it replaces.
+
+### Results
+
+| Check | Result |
+| --- | --- |
+| Import | 21 pieces, 42 solids, no offset, no rotation, colours as in the STEP file |
+| Joint origins against the previous design | 38 of 38 unchanged (largest difference below 0.000001 mm) |
+| Interference, 80 crank angles, leg screws included | none between the hull and the walker |
+| Interference at crank 0 with the chains | none |
+| Leg gaps from the earlier checks | all unchanged (1.44, 2.23, 2.13, 8.63, 33.0 and 7.00 mm) |
+| Joints driven from 0 to 45 degrees and back | legs and hull stay on the solved positions |
+| `USE_HULL = False` | same bodies, instances and check results as before |
+| Fit-test pieces | same shapes as before |
+
+Smallest clearances of the **new** material (every 5 degrees; chains and motors at crank 0):
+
+| From | To | Gap |
+| --- | --- | --- |
+| `hull_front` | moving leg (screw at pivot C, crank 0) | 5.75 mm |
+| material added to the keel | moving leg (bar k, crank 20) | 7.0 mm |
+| `hull_battery_spacer` | chain | 15.4 mm |
+| `hull_chin` | motor | 6.5 mm |
+| material added to the keel | motor | 1.6 mm (both fixed) |
+| material added to the keel | pivot post | 2.5 mm (both fixed) |
+
+The keel and deck also keep the tub's close interfaces, which are not new: posts and axle bearings
+seated (0 mm), crank 0.5 mm, chain 1.0 mm (keel) and 1.59 mm (deck), coupler 1.5 mm. The limits of
+4 mm to the legs and 6 mm to the chains therefore hold for the new material, not for these.
+
+One overlap inside the hull: `hull_status` cuts 0.06 mm3 into `hull_head`. It is a glued window and
+harmless; `hull/check.py` ignores overlaps under 0.5 mm3.
+
+### Mass
+
+Same method as "Mass" above (Fusion volumes and areas, 4 walls, 40 % infill).
+
+| | Before | With the hull |
+| --- | --- | --- |
+| Printed parts | 399 g | 469 g |
+| Prompt basis | 689 g, (0.2, 0.0, -12.8) | 759 g, (0.2, 0.1, -6.6) |
+| With bearings | 750 g, (0.1, 0.0, -11.7) | 820 g, (0.2, 0.0, -6.1) |
+
+The hull adds 70 g here and 78 g in `hull/check.json`, which estimates the print differently. The
+centre of mass rises 5.6 mm and stays centred. The torque margin with the hull is 1.385
+(`hull/check.json`), down from 1.52 and below the 1.5 of `sim/report.py`; the hull's own limit is
+lower.
+
+### Exports
+
+`model/jansen-walker.f3d` and `model/walker-assembly.step` now contain the hull. The other STL and
+STEP files were exported again to a temporary folder and compared: same solids, only the time stamps
+and the mesh density differ, so the files in `stl/` and `step/` were left as they are.
+
+**To fix in `hull/` before running it again.** `hull/build.py` (`--manual`, `--render`) and
+`hull/check.py` read `model/walker-assembly.step` and drop only the parts whose names start with
+`chassis` or `deck`. The file now also has `hull_1`, so the hull would be counted twice. The two
+filters need `hull` as well (not `REPLACES` itself, which writes `replaces.txt`).
+
+The manual's pictures come from `model/walker-assembly-hull.step`. Its 175 common parts sit where
+they do in the new Fusion file, to 0.01 mm, and the hull has the same outline, so they do not need
+rendering again. Keep that file as the manual's source: in Fusion's STEP all 19 hull pieces are one
+part, `hull_1`, and the manual could not colour them one by one.
