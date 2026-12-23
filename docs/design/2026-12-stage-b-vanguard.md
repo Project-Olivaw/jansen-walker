@@ -1,6 +1,6 @@
-# Jansen walker: stage B, the Vanguard hull
+# POTRO: stage B, the Vanguard hull
 
-The production hull of the walker, detailed so it can be printed and built. Stage A (round one and
+The production hull of POTRO (formerly the Jansen walker), detailed so it can be printed and built. Stage A (round one and
 round two) is in [`2026-12-redesign.md`](2026-12-redesign.md). Nothing here has been printed, built
 or weighed: every gram below is an estimate from the CAD, every bought-part size is a catalogue
 value marked `[measure]`.
@@ -16,7 +16,7 @@ robot with those motors". He also asked whether the full Vanguard top could be c
 It could, but only just: round two's full Vanguard added 97.8 g and left a torque margin of 1.356,
 under the 1.38 this stage was asked to keep. The hybrid opens E's long top cover between the two
 masses into D's black spine (a beam, a grille hatch over the L298N, six ribs, two rams, the flanks),
-and the hull detailed here adds 78.4 g with a margin of 1.385. The spine saves about 19 g against
+and the hull detailed here adds 78.5 g with a margin of 1.385. The spine saves about 19 g against
 the full top, and it shows the driver and the wiring as mechanical detail, which is what the Hauler
 language wanted.
 
@@ -27,10 +27,10 @@ language wanted.
 | Full Vanguard + buzzer | +101.8 g | 1.350 | | |
 | Full Vanguard + full voice | +118.8 g | 1.326 | | |
 | Full Vanguard + eye display | +106.8 g | 1.343 | | |
-| **Spine hybrid, no voice** | **+78.4 g** | **1.385** | 0.2 mm | 2 mm |
-| Spine hybrid + buzzer | +81.4 g | 1.380 | 0.3 mm | 2 mm |
-| Spine hybrid + full voice (buzzer, speaker box, speaker, amplifier) | +94.1 g | 1.361 | 0.1 mm | 0 |
-| Spine hybrid + speaker only | +91.1 g | 1.366 | 0.3 mm | 0 |
+| **Spine hybrid, no voice** | **+78.5 g** | **1.385** | 0.2 mm | 2 mm |
+| Spine hybrid + buzzer | +81.5 g | 1.380 | 0.3 mm | 2 mm |
+| Spine hybrid + full voice (buzzer, speaker box, speaker, amplifier) | +94.2 g | 1.361 | 0.1 mm | 0 |
+| Spine hybrid + speaker only | +91.2 g | 1.365 | 0.3 mm | 0 |
 | Spine hybrid + eye display | +86.6 g | 1.372 | -0.3 mm | 2 mm |
 | Spine hybrid + eye display + 6 g ballast in the speaker box | +99.9 g | 1.353 | 0.2 mm | 2 mm |
 | Spine hybrid + eye display + buzzer + 2 g ballast | +98.9 g | 1.354 | 0.2 mm | 2 mm |
@@ -54,7 +54,7 @@ CadQuery source in [`hardware/cad/hull/`](../../hardware/cad/hull/), to the cont
 | `masses.py` | E's two armoured masses on the deck screws, roof down without supports |
 | `spine.py` | D's spine between them |
 | `head.py` | the droid head, its chin, the eye window and bezel, the mast |
-| `livery.py`, `glyphs.py` | inlays, raised lettering (`NAME = "JANSEN"` and `PROJECT / OLIVAW / JW-1` in `config.py`) |
+| `livery.py`, `glyphs.py` | inlays, raised lettering (`NAME = "P.O.T.R.O."` and `PROJECT / OLIVAW / PTR-4` in `config.py`) |
 | `voice.py` | the voice provision (below) |
 | `pieces.py` | every piece: spool, print orientation, colour swaps |
 | `build.py` | `step/1-body/hull_<piece>.step`, `stl/1-body/hull_<piece>.stl` (print orientation), `hull_assembly.step` (robot frame), `replaces.txt`, `pieces.json`; `--manual`, `--render` |
@@ -79,7 +79,7 @@ olivaw-eyes kit's (`../olivaw-eyes`) `Layout::CYCLOPS` lens eye. Round two's vis
 is now the active area plus 1 mm all round (23.7 x 12.9 mm), under a black bezel hood that widens
 at 45 degrees. Four standoffs on a 24 mm square behind the front take the module with M2 x 5
 self-tapping screws; its four wires run along the ceiling and out of the open back to the deck
-(I2C0: SDA GPIO 32, SCL GPIO 33, per the eyes kit's `docs/integration/jansen-walker.md`).
+(I2C0: SDA GPIO 32, SCL GPIO 33, per the eyes kit's `docs/integration/potro.md`).
 
 The display is optional. Without it an ice-blue blank lens, with a ring and a pupil on its face,
 fills the window and the head looks finished; that is how the hero picture shows it.
@@ -132,7 +132,8 @@ spine top down with 50 degree lips and 45 degree ribs, the head face down. Two c
 The print list, by colour and packed on plates, is [`hardware/print/`](../../hardware/print/README.md):
 about 404 g in all (49 g white, 85 g orange, 263 g black, under 1 g ice blue and yellow, 5.6 g
 TPU). The name and model plates are one print each: pause at 1.6 mm and swap to orange for the
-letters.
+letters. P.O.T.R.O. is longer than the first name, JANSEN, so its letters are 7 mm high instead of 8:
+at 8 mm the plate would run into the mast.
 
 ## The checks
 
@@ -148,6 +149,7 @@ letters.
 | Supports | none needed |
 | Pieces overlapping | none |
 | Thinnest lettering stroke | 1.07 mm (at least 0.8) |
+| Name and model plates | 100 % and 98 % of the back on the rear mass's flat faces (at least 95 %: panel lines run under the model plate's edge); name plate 2.2 mm from the mast (at least 1) |
 | Battery spacer | 2.0 mm, pack 1 mm back, within the tray's play |
 | Margin without voice | 1.385 (at least 1.38) |
 | Stance without voice | 0.2 mm |
