@@ -1,0 +1,412 @@
+# What to print, in which plastic, with which care. `./print.sh` turns this into ready OrcaSlicer files and PRINT.md.
+# use: fast (chassis, hull) | strong (carries load) | fine (small visible detail) | fit (bearings, shafts, pivots, chain) | flex (TPU).
+# STLs lie as they print. Part list: cad/stl/print-list.csv and cad/hull/pieces.json; the checks between steps: cad/PRINT_ORDER.md.
+# The CAD assumes 4 walls and 40 % infill. The keel prints with the fast preset: that comes out at the CAD's 117 g, and with 4 walls it is 14 g more.
+# chassis.stl and deck.stl are replaced by hull_keel and hull_deck. chain_link.stl is a single spare link.
+
+max_hours = 7
+status = "**Sliced, not printed yet.**"
+
+[steps]
+"1 fit tests" = "Try these on the real parts before you print anything else."
+"2 first corner and leg" = "Build this leg on the bench and fold it by hand: every pivot must turn freely. The crank's sleeve must slide through a 627ZZ and its key into the coupler."
+"3 keel" = "Press in the bearings, mount the first corner and leg at the front left, and turn the crank a full turn by hand. Do not print the other three legs until it turns without rubbing."
+"4 rest of the drive and legs" = "The other three corners and legs, the motor clamps and the first chain."
+"5 deck and second chain" = "Measure the boards and the battery first: the deck and the tray are drawn from typical sizes."
+"6 hull" = "White armour, black spine and details, orange, yellow and ice blue inlays."
+"7 optional voice" = "Skip this step if you do not fit the speaker."
+
+[[part]]
+stl = "cad/stl/0-test-fits/fit_bearing.stl"
+spool = "black PETG"
+use = "fast"
+step = "1 fit tests"
+note = "the 627ZZ must press by hand, firmly, into the upright wall slice, and a 623ZZ into the flat eye. It prints with the keel's settings on purpose. Too tight or too loose: change `press` in the CAD, for the keel too."
+
+[[part]]
+stl = "cad/stl/2-drive/pin_spacer.stl"
+qty = 12
+spool = "black PETG"
+use = "fast"
+step = "1 fit tests"
+note = "all twelve rings for the crank pins, not a test. They print here because this layer height comes closest to their 0.5 mm. Keep them: the first leg needs three."
+
+[[part]]
+stl = "cad/stl/0-test-fits/fit_shaft.stl"
+spool = "black PETG"
+use = "fit"
+step = "1 fit tests"
+infill = "40%"
+note = "the TT motor's shaft must push into the top socket without play; otherwise change `fit` in the CAD."
+
+[[part]]
+stl = "cad/stl/0-test-fits/fit_pivot.stl"
+spool = "orange PLA+"
+use = "fit"
+step = "1 fit tests"
+infill = "40%"
+note = "two coupons, in the plastic of the legs. With an insert, an M3 x 8 and a washer the eye must turn freely, without wobble; otherwise change `pivot_bore` or `pivot_play` in the CAD."
+
+[[part]]
+stl = "cad/stl/2-drive/crank.stl"
+spool = "black PETG"
+use = "fit"
+step = "2 first corner and leg"
+infill = "40%"
+
+[[part]]
+stl = "cad/stl/2-drive/coupler.stl"
+spool = "black PETG"
+use = "fit"
+step = "2 first corner and leg"
+infill = "40%"
+supports = true
+note = "the only part with supports. Take all of it off under the sprocket ring, or the chain rubs, and pick it out of the key socket in the end that lay on the bed before you press the insert."
+
+[[part]]
+stl = "cad/stl/2-drive/pivot_post.stl"
+spool = "black PETG"
+use = "fit"
+step = "2 first corner and leg"
+infill = "40%"
+
+[[part]]
+stl = "cad/stl/4-legs/bar_k_L.stl"
+spool = "orange PLA+"
+use = "fit"
+step = "2 first corner and leg"
+infill = "40%"
+note = "`_L` parts build the front left and rear right legs, `_R` parts the front right and rear left."
+
+[[part]]
+stl = "cad/stl/4-legs/bar_j.stl"
+spool = "orange PLA+"
+use = "fit"
+step = "2 first corner and leg"
+infill = "40%"
+
+[[part]]
+stl = "cad/stl/4-legs/bar_c.stl"
+spool = "orange PLA+"
+use = "fit"
+step = "2 first corner and leg"
+infill = "40%"
+
+[[part]]
+stl = "cad/stl/4-legs/bar_f.stl"
+spool = "orange PLA+"
+use = "fit"
+step = "2 first corner and leg"
+infill = "40%"
+
+[[part]]
+stl = "cad/stl/4-legs/upper_triangle_L.stl"
+spool = "orange PLA+"
+use = "fit"
+step = "2 first corner and leg"
+infill = "40%"
+
+[[part]]
+stl = "cad/stl/4-legs/lower_triangle_L.stl"
+spool = "orange PLA+"
+use = "fit"
+step = "2 first corner and leg"
+infill = "40%"
+
+[[part]]
+stl = "cad/stl/5-feet/foot_pad.stl"
+spool = "black TPU 95A"
+use = "flex"
+step = "2 first corner and leg"
+brim = "outer_only"
+note = "tall and narrow, so it has a brim: trim it off."
+
+[[part]]
+stl = "cad/stl/1-body/hull_keel.stl"
+spool = "black PETG"
+use = "fast"
+step = "3 keel"
+note = "replaces the older `chassis.stl`: do not print that one."
+
+[[part]]
+stl = "cad/stl/2-drive/crank.stl"
+qty = 3
+spool = "black PETG"
+use = "fit"
+step = "4 rest of the drive and legs"
+infill = "40%"
+
+[[part]]
+stl = "cad/stl/2-drive/coupler.stl"
+qty = 3
+spool = "black PETG"
+use = "fit"
+step = "4 rest of the drive and legs"
+infill = "40%"
+supports = true
+
+[[part]]
+stl = "cad/stl/2-drive/pivot_post.stl"
+qty = 3
+spool = "black PETG"
+use = "fit"
+step = "4 rest of the drive and legs"
+infill = "40%"
+
+[[part]]
+stl = "cad/stl/1-body/motor_clamp.stl"
+qty = 2
+spool = "black PETG"
+use = "fit"
+step = "4 rest of the drive and legs"
+infill = "40%"
+
+[[part]]
+stl = "cad/stl/3-chain/chain_link_plate_x26.stl"
+spool = "black PETG"
+use = "fit"
+step = "4 rest of the drive and legs"
+infill = "40%"
+note = "26 links, one chain. Join them with 10 mm lengths of 1.75 mm filament and try this chain on two couplers before you print the second."
+
+[[part]]
+stl = "cad/stl/4-legs/bar_k_L.stl"
+spool = "orange PLA+"
+use = "fit"
+step = "4 rest of the drive and legs"
+infill = "40%"
+
+[[part]]
+stl = "cad/stl/4-legs/bar_k_R.stl"
+qty = 2
+spool = "orange PLA+"
+use = "fit"
+step = "4 rest of the drive and legs"
+infill = "40%"
+
+[[part]]
+stl = "cad/stl/4-legs/bar_j.stl"
+qty = 3
+spool = "orange PLA+"
+use = "fit"
+step = "4 rest of the drive and legs"
+infill = "40%"
+
+[[part]]
+stl = "cad/stl/4-legs/bar_c.stl"
+qty = 3
+spool = "orange PLA+"
+use = "fit"
+step = "4 rest of the drive and legs"
+infill = "40%"
+
+[[part]]
+stl = "cad/stl/4-legs/bar_f.stl"
+qty = 3
+spool = "orange PLA+"
+use = "fit"
+step = "4 rest of the drive and legs"
+infill = "40%"
+
+[[part]]
+stl = "cad/stl/4-legs/upper_triangle_L.stl"
+spool = "orange PLA+"
+use = "fit"
+step = "4 rest of the drive and legs"
+infill = "40%"
+
+[[part]]
+stl = "cad/stl/4-legs/upper_triangle_R.stl"
+qty = 2
+spool = "orange PLA+"
+use = "fit"
+step = "4 rest of the drive and legs"
+infill = "40%"
+
+[[part]]
+stl = "cad/stl/4-legs/lower_triangle_L.stl"
+spool = "orange PLA+"
+use = "fit"
+step = "4 rest of the drive and legs"
+infill = "40%"
+
+[[part]]
+stl = "cad/stl/4-legs/lower_triangle_R.stl"
+qty = 2
+spool = "orange PLA+"
+use = "fit"
+step = "4 rest of the drive and legs"
+infill = "40%"
+
+[[part]]
+stl = "cad/stl/5-feet/foot_pad.stl"
+qty = 3
+spool = "black TPU 95A"
+use = "flex"
+step = "4 rest of the drive and legs"
+brim = "outer_only"
+
+[[part]]
+stl = "cad/stl/3-chain/chain_link_plate_x26.stl"
+spool = "black PETG"
+use = "fit"
+step = "5 deck and second chain"
+infill = "40%"
+
+[[part]]
+stl = "cad/stl/1-body/hull_chin.stl"
+spool = "black PETG"
+use = "fit"
+step = "5 deck and second chain"
+walls = "5"
+infill = "40%"
+
+[[part]]
+stl = "cad/stl/1-body/hull_deck.stl"
+spool = "black PETG"
+use = "fast"
+step = "5 deck and second chain"
+note = "replaces the older `deck.stl`: do not print that one."
+
+[[part]]
+stl = "cad/stl/1-body/battery_tray.stl"
+spool = "black PETG"
+use = "fast"
+step = "5 deck and second chain"
+
+[[part]]
+stl = "cad/stl/1-body/hull_battery_spacer.stl"
+spool = "black PETG"
+use = "fast"
+step = "5 deck and second chain"
+
+[[part]]
+stl = "cad/stl/1-body/hull_front.stl"
+spool = "white PLA+"
+use = "fast"
+step = "6 hull"
+
+[[part]]
+stl = "cad/stl/1-body/hull_rear.stl"
+spool = "white PLA+"
+use = "fast"
+step = "6 hull"
+
+[[part]]
+stl = "cad/stl/1-body/hull_head.stl"
+spool = "white PLA+"
+use = "fine"
+step = "6 hull"
+
+[[part]]
+stl = "cad/stl/1-body/hull_name_plate.stl"
+spool = "white PLA+"
+use = "fit"
+step = "6 hull"
+swap_mm = 1.6
+swap_to = "orange PLA+"
+note = "the raised letters are the orange layers above 1.6 mm."
+
+[[part]]
+stl = "cad/stl/1-body/hull_model_plate.stl"
+spool = "white PLA+"
+use = "fit"
+step = "6 hull"
+swap_mm = 1.6
+swap_to = "orange PLA+"
+
+[[part]]
+stl = "cad/stl/1-body/hull_spine.stl"
+spool = "black PLA+"
+use = "fast"
+step = "6 hull"
+
+[[part]]
+stl = "cad/stl/1-body/hull_mast.stl"
+spool = "black PLA+"
+use = "fine"
+step = "6 hull"
+
+[[part]]
+stl = "cad/stl/1-body/hull_bezel.stl"
+spool = "black PLA+"
+use = "fine"
+step = "6 hull"
+
+[[part]]
+stl = "cad/stl/1-body/hull_caps.stl"
+spool = "black PLA+"
+use = "fine"
+step = "6 hull"
+note = "one file with all four caps."
+
+[[part]]
+stl = "cad/stl/1-body/hull_inlay_number.stl"
+spool = "black PLA+"
+use = "fine"
+step = "6 hull"
+brim = "no_brim"
+note = "the inlays are 0.6 mm thin pieces, glued into pockets in the hull with the side that lay on the bed facing out. They are several loose pieces per file: collect them all."
+
+[[part]]
+stl = "cad/stl/1-body/hull_inlay_hazard_bars.stl"
+spool = "black PLA+"
+use = "fine"
+step = "6 hull"
+brim = "no_brim"
+
+[[part]]
+stl = "cad/stl/1-body/hull_inlay_chevrons.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "6 hull"
+brim = "no_brim"
+
+[[part]]
+stl = "cad/stl/1-body/hull_inlay_pin_L.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "6 hull"
+brim = "no_brim"
+
+[[part]]
+stl = "cad/stl/1-body/hull_inlay_pin_R.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "6 hull"
+brim = "no_brim"
+
+[[part]]
+stl = "cad/stl/1-body/hull_eye_blank.stl"
+spool = "ice blue Matte PLA"
+use = "fine"
+step = "6 hull"
+note = "leave it out if you fit the eye display."
+
+[[part]]
+stl = "cad/stl/1-body/hull_status.stl"
+spool = "yellow Matte PLA"
+use = "fine"
+step = "6 hull"
+
+[[part]]
+stl = "cad/stl/1-body/hull_inlay_hazard.stl"
+spool = "yellow Matte PLA"
+use = "fine"
+step = "6 hull"
+brim = "no_brim"
+
+[[part]]
+stl = "cad/stl/1-body/hull_voice_box.stl"
+spool = "black PLA+"
+use = "strong"
+step = "7 optional voice"
+optional = true
+note = "only for the speaker. The box has to be airtight, so it has thick walls."
+
+[[part]]
+stl = "cad/stl/1-body/hull_voice_lid.stl"
+spool = "black PLA+"
+use = "strong"
+step = "7 optional voice"
+optional = true

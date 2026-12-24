@@ -60,7 +60,6 @@ CadQuery source in [`hardware/cad/hull/`](../../hardware/cad/hull/), to the cont
 | `build.py` | `step/1-body/hull_<piece>.step`, `stl/1-body/hull_<piece>.stl` (print orientation), `hull_assembly.step` (robot frame), `replaces.txt`, `pieces.json`; `--manual`, `--render` |
 | `check.py`, `balance.py` | the proof (below) |
 | `slicecheck.py` | every STL through the OrcaSlicer command line |
-| `printlist.py` | the print list per colour, [`hardware/print/`](../../hardware/print/README.md) |
 
 21 printed pieces are always fitted: keel, deck, front mass, rear mass, spine, head, chin, bezel,
 eye lens, status window, mast, name plate, model plate, six inlays, four caps (one print), battery
@@ -129,8 +128,8 @@ spine top down with 50 degree lips and 45 degree ribs, the head face down. Two c
   one. It too was tried on a bad orientation (the front mass roof up), which Orca flags as
   "floating regions".
 
-The print list, by colour and packed on plates, is [`hardware/print/`](../../hardware/print/README.md):
-about 404 g in all (49 g white, 85 g orange, 263 g black, under 1 g ice blue and yellow, 5.6 g
+The ready beds are in [`hardware/print/PRINT.md`](../../hardware/print/PRINT.md). The estimate at the
+time of this design was about 404 g in all (49 g white, 85 g orange, 263 g black, under 1 g ice blue and yellow, 5.6 g
 TPU). The name and model plates are one print each: pause at 1.6 mm and swap to orange for the
 letters. P.O.T.R.O. is longer than the first name, JANSEN, so its letters are 7 mm high instead of 8:
 at 8 mm the plate would run into the mast.

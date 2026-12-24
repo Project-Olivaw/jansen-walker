@@ -1,0 +1,417 @@
+[
+ {
+  "file": "black-petg/01-fit-tests.3mf",
+  "step": "1 fit tests",
+  "spool": "black PETG",
+  "use": "fast",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "fit_bearing",
+   "pin_spacer 1",
+   "pin_spacer 10",
+   "pin_spacer 11",
+   "pin_spacer 12",
+   "pin_spacer 2",
+   "pin_spacer 3",
+   "pin_spacer 4",
+   "pin_spacer 5",
+   "pin_spacer 6",
+   "pin_spacer 7",
+   "pin_spacer 8",
+   "pin_spacer 9"
+  ],
+  "ok": true,
+  "grams": 6.0,
+  "hours": 0.5,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-petg/02-fit-tests.3mf",
+  "step": "1 fit tests",
+  "spool": "black PETG",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "fit_shaft"
+  ],
+  "ok": true,
+  "grams": 2.6,
+  "hours": 0.31,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "orange-pla/03-fit-tests.3mf",
+  "step": "1 fit tests",
+  "spool": "orange PLA+",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "fit_pivot"
+  ],
+  "ok": true,
+  "grams": 1.9,
+  "hours": 0.15,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-petg/04-first-corner-and-leg.3mf",
+  "step": "2 first corner and leg",
+  "spool": "black PETG",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "coupler",
+   "crank",
+   "pivot_post"
+  ],
+  "ok": true,
+  "grams": 9.5,
+  "hours": 0.8,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-tpu-95a/05-first-corner-and-leg.3mf",
+  "step": "2 first corner and leg",
+  "spool": "black TPU 95A",
+  "use": "flex",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "foot_pad"
+  ],
+  "ok": true,
+  "grams": 1.3,
+  "hours": 0.45,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "orange-pla/06-first-corner-and-leg.3mf",
+  "step": "2 first corner and leg",
+  "spool": "orange PLA+",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "lower_triangle_L",
+   "upper_triangle_L",
+   "bar_k_L",
+   "bar_j",
+   "bar_f",
+   "bar_c"
+  ],
+  "ok": true,
+  "grams": 23.1,
+  "hours": 1.49,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-petg/07-keel.3mf",
+  "step": "3 keel",
+  "spool": "black PETG",
+  "use": "fast",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "hull_keel"
+  ],
+  "ok": true,
+  "grams": 119.7,
+  "hours": 4.65,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-petg/08-rest-of-the-drive-and-legs.3mf",
+  "step": "4 rest of the drive and legs",
+  "spool": "black PETG",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "chain_link_plate_x26",
+   "coupler 1",
+   "coupler 2",
+   "coupler 3",
+   "motor_clamp 1",
+   "motor_clamp 2",
+   "crank 1",
+   "crank 2",
+   "crank 3",
+   "pivot_post 1",
+   "pivot_post 2",
+   "pivot_post 3"
+  ],
+  "ok": true,
+  "grams": 40.1,
+  "hours": 3.41,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-tpu-95a/09-rest-of-the-drive-and-legs.3mf",
+  "step": "4 rest of the drive and legs",
+  "spool": "black TPU 95A",
+  "use": "flex",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "foot_pad 1",
+   "foot_pad 2",
+   "foot_pad 3"
+  ],
+  "ok": true,
+  "grams": 3.9,
+  "hours": 0.79,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "orange-pla/10-rest-of-the-drive-and-legs-1.3mf",
+  "step": "4 rest of the drive and legs",
+  "spool": "orange PLA+",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "lower_triangle_L",
+   "lower_triangle_R 1",
+   "lower_triangle_R 2",
+   "upper_triangle_L",
+   "upper_triangle_R 1",
+   "upper_triangle_R 2",
+   "bar_k_L",
+   "bar_k_R 1",
+   "bar_k_R 2",
+   "bar_j 1",
+   "bar_j 2",
+   "bar_j 3",
+   "bar_f 1"
+  ],
+  "ok": true,
+  "grams": 58.7,
+  "hours": 3.53,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "orange-pla/11-rest-of-the-drive-and-legs-2.3mf",
+  "step": "4 rest of the drive and legs",
+  "spool": "orange PLA+",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "bar_f 2",
+   "bar_f 3",
+   "bar_c 1",
+   "bar_c 2",
+   "bar_c 3"
+  ],
+  "ok": true,
+  "grams": 10.6,
+  "hours": 0.66,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-petg/12-deck-and-second-chain.3mf",
+  "step": "5 deck and second chain",
+  "spool": "black PETG",
+  "use": "fast",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "hull_deck",
+   "battery_tray",
+   "hull_battery_spacer"
+  ],
+  "ok": true,
+  "grams": 59.2,
+  "hours": 2.34,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-petg/13-deck-and-second-chain.3mf",
+  "step": "5 deck and second chain",
+  "spool": "black PETG",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "chain_link_plate_x26",
+   "hull_chin"
+  ],
+  "ok": true,
+  "grams": 11.7,
+  "hours": 1.38,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/14-hull.3mf",
+  "step": "6 hull",
+  "spool": "black PLA+",
+  "use": "fast",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "hull_spine"
+  ],
+  "ok": true,
+  "grams": 17.4,
+  "hours": 0.94,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/15-hull.3mf",
+  "step": "6 hull",
+  "spool": "black PLA+",
+  "use": "fine",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "hull_bezel",
+   "hull_mast",
+   "hull_caps",
+   "hull_inlay_number",
+   "hull_inlay_hazard_bars"
+  ],
+  "ok": true,
+  "grams": 2.7,
+  "hours": 0.26,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "ice-blue-matte-pla/16-hull.3mf",
+  "step": "6 hull",
+  "spool": "ice blue Matte PLA",
+  "use": "fine",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "hull_eye_blank"
+  ],
+  "ok": true,
+  "grams": 0.8,
+  "hours": 0.06,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "orange-pla/17-hull.3mf",
+  "step": "6 hull",
+  "spool": "orange PLA+",
+  "use": "fine",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "hull_inlay_chevrons",
+   "hull_inlay_pin_L",
+   "hull_inlay_pin_R"
+  ],
+  "ok": true,
+  "grams": 0.6,
+  "hours": 0.05,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-pla/18-hull.3mf",
+  "step": "6 hull",
+  "spool": "white PLA+",
+  "use": "fast",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "hull_rear",
+   "hull_front"
+  ],
+  "ok": true,
+  "grams": 35.2,
+  "hours": 1.7,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-pla/19-hull.3mf",
+  "step": "6 hull",
+  "spool": "white PLA+",
+  "use": "fine",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "hull_head"
+  ],
+  "ok": true,
+  "grams": 6.9,
+  "hours": 0.81,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-pla/20-hull-pause-for-orange-pla.3mf",
+  "step": "6 hull",
+  "spool": "white PLA+",
+  "use": "fit",
+  "swap_mm": 1.6,
+  "swap_to": "orange PLA+",
+  "parts": [
+   "hull_model_plate",
+   "hull_name_plate"
+  ],
+  "ok": true,
+  "grams": 4.6,
+  "hours": 0.21,
+  "warnings": [],
+  "pause": [
+   1.8
+  ]
+ },
+ {
+  "file": "yellow-matte-pla/21-hull.3mf",
+  "step": "6 hull",
+  "spool": "yellow Matte PLA",
+  "use": "fine",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "hull_inlay_hazard",
+   "hull_status"
+  ],
+  "ok": true,
+  "grams": 0.1,
+  "hours": 0.02,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/22-optional-voice.3mf",
+  "step": "7 optional voice",
+  "spool": "black PLA+",
+  "use": "strong",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "hull_voice_lid (optional)",
+   "hull_voice_box (optional)"
+  ],
+  "ok": true,
+  "grams": 6.8,
+  "hours": 0.37,
+  "warnings": [],
+  "pause": []
+ }
+]

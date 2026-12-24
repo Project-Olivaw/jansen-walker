@@ -28,7 +28,12 @@ in the CAD; every dimension of a bought part is still a typical value marked `[m
 Follow the **assembly manual**: [read it on GitHub](docs/manual/README.md) or download the
 [PDF](docs/manual/potro-assembly-manual.pdf). It covers the three fit-test prints, where
 the 58 inserts go, seven step-by-step builds with pictures (the last one is the hull), the wiring
-and the first run. What to print, by colour and plate: [`hardware/print/`](hardware/print/README.md).
+and the first run.
+## Print it
+
+The beds are ready: open a file from [`hardware/print/PRINT.md`](hardware/print/PRINT.md) in OrcaSlicer, slice,
+upload, print. The settings are inside and the numbers are the order. What to check between the
+steps is in [`PRINT_ORDER.md`](hardware/cad/PRINT_ORDER.md). Sliced only: nothing has been printed yet.
 
 <p align="center"><a href="docs/manual/README.md"><img src="docs/manual/img/map.png" width="520" alt="The seven builds of the assembly manual"></a></p>
 
@@ -40,8 +45,8 @@ and the first run. What to print, by colour and plate: [`hardware/print/`](hardw
 | [`docs/reverse-engineering.md`](docs/reverse-engineering.md) | How the reference robot works and what this version changes |
 | [`hardware/params.toml`](hardware/params.toml) | Single source of truth for dimensions, parts and masses |
 | [`hardware/bom.md`](hardware/bom.md) | Parts, driver choice, fastener counts |
-| [`hardware/print/`](hardware/print/README.md) | Every STL to print, by colour and packed on 200 x 200 plates, with grams |
-| [`hardware/cad/hull/`](hardware/cad/hull/) | The Vanguard hull in CadQuery: source, checks, slicer check, print list |
+| [`hardware/print/`](hardware/print/PRINT.md) | Ready OrcaSlicer beds in printing order, with grams and times, made from `print.toml` |
+| [`hardware/cad/hull/`](hardware/cad/hull/) | The Vanguard hull in CadQuery: source, checks, slicer check |
 | [`docs/design/`](docs/design/2026-12-stage-b-vanguard.md) | The body redesign: concepts (stage A) and the hull as built (stage B) |
 | [`hardware/cad/FUSION_PROMPT.md`](hardware/cad/FUSION_PROMPT.md) | The prompt for Claude Desktop with the Fusion connector; [`FUSION_PROMPT_HULL.md`](hardware/cad/FUSION_PROMPT_HULL.md) brings the hull into Fusion |
 | [`hardware/cad/README.md`](hardware/cad/README.md) | The CAD package: model, STL and STEP folders, what to print and how |

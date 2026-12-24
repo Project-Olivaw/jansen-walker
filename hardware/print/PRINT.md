@@ -1,0 +1,107 @@
+# Print it
+
+**Sliced, not printed yet.**
+
+Open a file in [OrcaSlicer](https://github.com/SoftFever/OrcaSlicer), slice, upload, print. The settings are inside, for a Creality Ender-3 V3 KE with a 0.4 mm nozzle; with another printer, pick yours after opening. Print in the order of the numbers, and never scale a part. Grams and times are the slicer's, supports included.
+
+| Spool | Grams | Beds |
+| --- | --- | --- |
+| black PETG | 249 | 7 |
+| black PLA+ | 27 | 3 |
+| black TPU 95A | 5 | 2 |
+| ice blue Matte PLA | 1 | 1 |
+| orange PLA+ | 95 | 5 |
+| white PLA+ | 47 | 3 |
+| yellow Matte PLA | 0 | 1 |
+| **All** | **423** | **22, 24h 53m** |
+
+## 1 fit tests
+
+Try these on the real parts before you print anything else.
+
+| File | Parts | Preset | Plastic | Time |
+| --- | --- | --- | --- | --- |
+| [black-petg/01-fit-tests.3mf](black-petg/01-fit-tests.3mf) | fit_bearing, 12 x pin_spacer | Olivaw Fast 0.28mm | black PETG, 6 g | 0h 30m |
+| [black-petg/02-fit-tests.3mf](black-petg/02-fit-tests.3mf) | fit_shaft | Olivaw Fit 0.20mm | black PETG, 3 g | 0h 19m |
+| [orange-pla/03-fit-tests.3mf](orange-pla/03-fit-tests.3mf) | fit_pivot | Olivaw Fit 0.20mm | orange PLA+, 2 g | 0h 09m |
+
+## 2 first corner and leg
+
+Build this leg on the bench and fold it by hand: every pivot must turn freely. The crank's sleeve must slide through a 627ZZ and its key into the coupler.
+
+| File | Parts | Preset | Plastic | Time |
+| --- | --- | --- | --- | --- |
+| [black-petg/04-first-corner-and-leg.3mf](black-petg/04-first-corner-and-leg.3mf) | coupler, crank, pivot_post | Olivaw Fit 0.20mm | black PETG, 10 g | 0h 48m |
+| [black-tpu-95a/05-first-corner-and-leg.3mf](black-tpu-95a/05-first-corner-and-leg.3mf) | foot_pad | Olivaw Flex 0.20mm TPU | black TPU 95A, 1 g | 0h 27m |
+| [orange-pla/06-first-corner-and-leg.3mf](orange-pla/06-first-corner-and-leg.3mf) | lower_triangle_L, upper_triangle_L, bar_k_L, bar_j, bar_f, bar_c | Olivaw Fit 0.20mm | orange PLA+, 23 g | 1h 29m |
+
+## 3 keel
+
+Press in the bearings, mount the first corner and leg at the front left, and turn the crank a full turn by hand. Do not print the other three legs until it turns without rubbing.
+
+| File | Parts | Preset | Plastic | Time |
+| --- | --- | --- | --- | --- |
+| [black-petg/07-keel.3mf](black-petg/07-keel.3mf) | hull_keel | Olivaw Fast 0.28mm | black PETG, 120 g | 4h 39m |
+
+## 4 rest of the drive and legs
+
+The other three corners and legs, the motor clamps and the first chain.
+
+| File | Parts | Preset | Plastic | Time |
+| --- | --- | --- | --- | --- |
+| [black-petg/08-rest-of-the-drive-and-legs.3mf](black-petg/08-rest-of-the-drive-and-legs.3mf) | chain_link_plate_x26, 3 x coupler, 2 x motor_clamp, 3 x crank, 3 x pivot_post | Olivaw Fit 0.20mm | black PETG, 40 g | 3h 25m |
+| [black-tpu-95a/09-rest-of-the-drive-and-legs.3mf](black-tpu-95a/09-rest-of-the-drive-and-legs.3mf) | 3 x foot_pad | Olivaw Flex 0.20mm TPU | black TPU 95A, 4 g | 0h 47m |
+| [orange-pla/10-rest-of-the-drive-and-legs-1.3mf](orange-pla/10-rest-of-the-drive-and-legs-1.3mf) | lower_triangle_L, 2 x lower_triangle_R, upper_triangle_L, 2 x upper_triangle_R, bar_k_L, 2 x bar_k_R, 3 x bar_j, bar_f | Olivaw Fit 0.20mm | orange PLA+, 59 g | 3h 32m |
+| [orange-pla/11-rest-of-the-drive-and-legs-2.3mf](orange-pla/11-rest-of-the-drive-and-legs-2.3mf) | 2 x bar_f, 3 x bar_c | Olivaw Fit 0.20mm | orange PLA+, 11 g | 0h 40m |
+
+## 5 deck and second chain
+
+Measure the boards and the battery first: the deck and the tray are drawn from typical sizes.
+
+| File | Parts | Preset | Plastic | Time |
+| --- | --- | --- | --- | --- |
+| [black-petg/12-deck-and-second-chain.3mf](black-petg/12-deck-and-second-chain.3mf) | hull_deck, battery_tray, hull_battery_spacer | Olivaw Fast 0.28mm | black PETG, 59 g | 2h 20m |
+| [black-petg/13-deck-and-second-chain.3mf](black-petg/13-deck-and-second-chain.3mf) | chain_link_plate_x26, hull_chin | Olivaw Fit 0.20mm | black PETG, 12 g | 1h 23m |
+
+## 6 hull
+
+White armour, black spine and details, orange, yellow and ice blue inlays.
+
+| File | Parts | Preset | Plastic | Time |
+| --- | --- | --- | --- | --- |
+| [black-pla/14-hull.3mf](black-pla/14-hull.3mf) | hull_spine | Olivaw Fast 0.28mm | black PLA+, 17 g | 0h 56m |
+| [black-pla/15-hull.3mf](black-pla/15-hull.3mf) | hull_bezel, hull_mast, hull_caps, hull_inlay_number, hull_inlay_hazard_bars | Olivaw Fine 0.12mm | black PLA+, 3 g | 0h 16m |
+| [ice-blue-matte-pla/16-hull.3mf](ice-blue-matte-pla/16-hull.3mf) | hull_eye_blank | Olivaw Fine 0.12mm | ice blue Matte PLA, 1 g | 0h 04m |
+| [orange-pla/17-hull.3mf](orange-pla/17-hull.3mf) | hull_inlay_chevrons, hull_inlay_pin_L, hull_inlay_pin_R | Olivaw Fine 0.12mm | orange PLA+, 1 g | 0h 03m |
+| [white-pla/18-hull.3mf](white-pla/18-hull.3mf) | hull_rear, hull_front | Olivaw Fast 0.28mm | white PLA+, 35 g | 1h 42m |
+| [white-pla/19-hull.3mf](white-pla/19-hull.3mf) | hull_head | Olivaw Fine 0.12mm | white PLA+, 7 g | 0h 49m |
+| [white-pla/20-hull-pause-for-orange-pla.3mf](white-pla/20-hull-pause-for-orange-pla.3mf) | hull_model_plate, hull_name_plate **The printer pauses at 1.6 mm: change to orange PLA+, then resume.** | Olivaw Fit 0.20mm | white PLA+, 5 g | 0h 13m |
+| [yellow-matte-pla/21-hull.3mf](yellow-matte-pla/21-hull.3mf) | hull_inlay_hazard, hull_status | Olivaw Fine 0.12mm | yellow Matte PLA, 0 g | 0h 01m |
+
+## 7 optional voice
+
+Skip this step if you do not fit the speaker.
+
+| File | Parts | Preset | Plastic | Time |
+| --- | --- | --- | --- | --- |
+| [black-pla/22-optional-voice.3mf](black-pla/22-optional-voice.3mf) | hull_voice_lid (optional), hull_voice_box (optional) | Olivaw Strong 0.20mm | black PLA+, 7 g | 0h 22m |
+
+## Notes
+
+- `fit_bearing`: the 627ZZ must press by hand, firmly, into the upright wall slice, and a 623ZZ into the flat eye. It prints with the keel's settings on purpose. Too tight or too loose: change `press` in the CAD, for the keel too.
+- `pin_spacer`: all twelve rings for the crank pins, not a test. They print here because this layer height comes closest to their 0.5 mm. Keep them: the first leg needs three.
+- `fit_shaft`: the TT motor's shaft must push into the top socket without play; otherwise change `fit` in the CAD.
+- `fit_pivot`: two coupons, in the plastic of the legs. With an insert, an M3 x 8 and a washer the eye must turn freely, without wobble; otherwise change `pivot_bore` or `pivot_play` in the CAD.
+- `coupler`: the only part with supports. Take all of it off under the sprocket ring, or the chain rubs, and pick it out of the key socket in the end that lay on the bed before you press the insert.
+- `bar_k_L`: `_L` parts build the front left and rear right legs, `_R` parts the front right and rear left.
+- `foot_pad`: tall and narrow, so it has a brim: trim it off.
+- `hull_keel`: replaces the older `chassis.stl`: do not print that one.
+- `chain_link_plate_x26`: 26 links, one chain. Join them with 10 mm lengths of 1.75 mm filament and try this chain on two couplers before you print the second.
+- `hull_deck`: replaces the older `deck.stl`: do not print that one.
+- `hull_name_plate`: the raised letters are the orange layers above 1.6 mm.
+- `hull_caps`: one file with all four caps.
+- `hull_inlay_number`: the inlays are 0.6 mm thin pieces, glued into pockets in the hull with the side that lay on the bed facing out. They are several loose pieces per file: collect them all.
+- `hull_eye_blank`: leave it out if you fit the eye display.
+- `hull_voice_box`: only for the speaker. The box has to be airtight, so it has thick walls.
+
+Made by `olivaw_print/make.py` from [print.toml](print.toml): edit that, then run `./print.sh`. To have the presets in your own OrcaSlicer: close it, then `python3 olivaw_print/orca.py install` (Python 3.11 or newer).

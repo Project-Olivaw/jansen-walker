@@ -8,8 +8,8 @@ run. Nothing has been printed yet.
 **The body is now the Vanguard hull** (CadQuery, [`hull/`](hull/)): `hull_keel` and `hull_deck`
 replace the Fusion `chassis` and `deck` (listed in [`hull/replaces.txt`](hull/replaces.txt)), and
 the armour, spine and head go on top. Its print files are `stl/1-body/hull_*.stl` and
-`step/1-body/hull_*.step`, its assembly `step/1-body/hull_assembly.step`; the whole print list by
-colour is [`../print/`](../print/README.md). The Fusion `chassis.stl` and `deck.stl` stay in
+`step/1-body/hull_*.step`, its assembly `step/1-body/hull_assembly.step`; the ready
+beds are in [`../print/`](../print/PRINT.md). The Fusion `chassis.stl` and `deck.stl` stay in
 `stl/1-body/` as Fusion exports them: do not print them.
 
 ![Walker, left side](renders/walker-side-left.png)
@@ -17,7 +17,7 @@ colour is [`../print/`](../print/README.md). The Fusion `chassis.stl` and `deck.
 | Folder | What is in it |
 | --- | --- |
 | [`model/`](model/) | `jansen-walker.f3d` (the file keeps the robot's old name; full Fusion design: parameters, skeleton, 25 components, joints), `walker-assembly.step`, `fit-tests.f3d`; `walker-assembly-hull.step` (the Fusion assembly with the hull in place of the chassis and deck, from `hull/build.py --manual`) |
-| [`hull/`](hull/) | The Vanguard hull: CadQuery source, `check.py`, `slicecheck.py`, `printlist.py` |
+| [`hull/`](hull/) | The Vanguard hull: CadQuery source, `check.py`, `slicecheck.py` |
 | [`stl/`](stl/) | Print-ready STL files, one folder per group, each part already in its print orientation. `print-list.csv` lists quantity, material and orientation |
 | [`step/`](step/) | The same parts as STEP, same folders |
 | [`fusion/`](fusion/) | The scripts that build the design, run the checks and export |
@@ -25,7 +25,8 @@ colour is [`../print/`](../print/README.md). The Fusion `chassis.stl` and `deck.
 
 ## What to print
 
-The order to print in, with what to check after each step, is in [`PRINT_ORDER.md`](PRINT_ORDER.md).
+The ready beds, in order, are in [`../print/PRINT.md`](../print/PRINT.md). What to check after each step is
+in [`PRINT_ORDER.md`](PRINT_ORDER.md).
 
 Print the three pieces in `stl/0-test-fits/` first and tune `press`, `fit` and `pivot_bore`
 (see "After the test pieces" below).
@@ -35,7 +36,7 @@ Print the three pieces in `stl/0-test-fits/` first and tune `press`, `fit` and `
 | `0-test-fits` | `fit_bearing`, `fit_shaft`, `fit_pivot` | 1 each | as the real part | as exported |
 | `1-body` | `chassis` | - | - | not printed: `hull_keel` replaces it |
 | | `deck` | - | - | not printed: `hull_deck` replaces it |
-| | `hull_*` | see [`../print/`](../print/README.md) | | |
+| | `hull_*` | see [`../print/`](../print/PRINT.md) | | |
 | | `battery_tray` | 1 | PETG | floor down |
 | | `motor_clamp` | 2 | PETG | flat |
 | `2-drive` | `coupler` | 4 | PETG | bearing end down, motor socket up |
@@ -55,6 +56,7 @@ legs. Bars j, c and f are straight, so their left and right versions are the sam
 one file of each and four to print.
 
 Settings the design assumes: 0.4 mm nozzle, 0.2 mm layers, 4 walls, 40 % infill for PETG and PLA.
+The ready beds print the keel, the deck and the hull faster and lighter than that.
 The only part that needs supports is the coupler: 3.3 mm of support under its sprocket ring, from
 the build plate. Everything else prints without. The largest part is the chassis, 194 x 70 x 39 mm.
 

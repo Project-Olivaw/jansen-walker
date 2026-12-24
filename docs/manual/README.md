@@ -52,7 +52,7 @@ The two motors are tied together. Each one turns an axle, and a printed chain on
 
 ## Parts
 
-Printed parts. The number is how many you need. Every file, by colour and packed on 200 x 200 plates, with its orientation: [`hardware/print/`](../../hardware/print/README.md). No part needs supports. The keel and the deck replace the Fusion chassis and deck: do not print `chassis.stl` or `deck.stl`.
+Printed parts. The number is how many you need. Ready beds for OrcaSlicer, in printing order: [`hardware/print/`](../../hardware/print/PRINT.md). Only the coupler needs supports. The keel and the deck replace the Fusion chassis and deck: do not print `chassis.stl` or `deck.stl`.
 
 | Spool | Parts |
 | --- | --- |

@@ -46,8 +46,8 @@ BLOCKS = [
           "the robot trots."),
     ("img", "fig-drivetrain", 0.7),
     ("h", "Parts"),
-    ("p", "Printed parts. The number is how many you need. Every file, by colour and packed on 200 x 200 plates, "
-          "with its orientation: [`hardware/print/`](../../hardware/print/README.md). No part needs supports. The "
+    ("p", "Printed parts. The number is how many you need. Ready beds for OrcaSlicer, in printing "
+          "order: [`hardware/print/`](../../hardware/print/PRINT.md). Only the coupler needs supports. The "
           "keel and the deck replace the Fusion chassis and deck: do not print `chassis.stl` or `deck.stl`."),
     ("table", ["Spool", "Parts"], [
         ["black PETG", "keel, deck, battery tray, battery spacer, chin, couplers, cranks, pivot posts, pin spacers, "
