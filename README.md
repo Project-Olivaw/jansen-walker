@@ -96,8 +96,8 @@ ice-blue and yellow PLA+ for the hull. The OVONIC 3S packs are in transit. Still
 ## Electronics and firmware
 
 `olivaw-fw` has a build for POTRO: `./scripts/flash.sh potro`, or `potro,twin,uplink` to also send
-telemetry to [olivaw-twin](https://github.com/Project-Olivaw/olivaw-twin) (its `docs/twin.md` has the
-four wires of the IMU). Compiled, never flashed. The pins in `hardware/params.toml` match
+telemetry to [olivaw-twin](https://github.com/Project-Olivaw/olivaw-twin). The four wires of
+the IMU are in olivaw-fw's `docs/twin.md`. Compiled, never flashed. The pins in `hardware/params.toml` match
 `../olivaw-fw/olivaw-board-esp32/src/pins.rs`, so it runs on an ESP32 DevKit V1
 and `olivaw-pilot` drives it over BLE.
 
@@ -120,7 +120,8 @@ and `olivaw-pilot` drives it over BLE.
 
 ## Not done yet
 
-- The prints. The model exists but no part has been printed or test-fitted.
+- The prints. Only fit tests have been printed: a real 627ZZ fits a 22.25 mm seat in black PETG
+  (25 December 2026). The 623ZZ seat is estimated from it.
 - Measured motor torque. With the hull the walker is about 902 g and the torque margin 1.385
   (1.52 without it); both rest on a quoted stall figure. See `hardware/cad/CAD_REPORT.md` and the
   stage B note.
