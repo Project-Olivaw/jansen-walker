@@ -1,5 +1,5 @@
 folder,file,quantity,material,orientation
-0-test-fits,fit_bearing.stl,1,PETG,as exported (wall slice upright)
+0-test-fits,fit_bearing.stl,1,PETG,as exported (hole on its side; a corner of the keel from seats.py)
 0-test-fits,fit_shaft.stl,1,PETG,as exported (shaft socket up)
 0-test-fits,fit_pivot.stl,1,PLA,as exported (two coupons)
 1-body,chassis.stl,0,PETG,not printed: replaced by hull_keel (hardware/print/)

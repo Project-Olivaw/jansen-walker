@@ -66,7 +66,7 @@ def interference(W, theta, keys=None, tol_mm3=0.01, bodies=None):
     return hits
 
 
-# overlaps that are meant: bearings pressed into their seats
+# overlaps that are meant: bearings pressed into their seats (none while the seats are larger than the bearings)
 def intended(a, b):
     names = {a[-1] if a[0] in kin.LEGS else a[0], b[-1] if b[0] in kin.LEGS else b[0]}
     if names == {"brg627", "chassis"}:

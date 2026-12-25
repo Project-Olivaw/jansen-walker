@@ -12,6 +12,7 @@
 * hardware/cad/model/walker-assembly-hull.step (with --manual): the Fusion assembly
   (model/walker-assembly.step) with the chassis and the deck taken out and the hull put in, for the
   manual's pictures until Fusion imports the hull itself.
+* --only <piece>: write the STEP and STL of that piece alone, and the assembly (cad/seats.sh: the keel).
 * --render <dir> [--with eye,buzzer,box,full]: robot-frame STLs of the walker and the hull with an
   index.json of colours, for the Blender renders, with the optional pieces named.
 """
@@ -31,13 +32,14 @@ REPLACES = ("chassis", "deck")
 # imports it (model/walker-assembly.step then holds hull_* bodies too; counting them twice is wrong).
 DROP = REPLACES + ("hull",)
 TOL, ANG = 0.02, 0.1
+FINE = {"hull_keel": (0.005, 0.05)}     # its bearing seats: facets that take less than 0.01 mm off the hole
 
 
 def rel(p):
     return os.path.relpath(p, K.ROOT)
 
 
-def export(pcs):
+def export(pcs, only=None):
     os.makedirs(K.STEP_OUT, exist_ok=True)
     os.makedirs(K.STL_OUT, exist_ok=True)
     rows = []
@@ -46,9 +48,11 @@ def export(pcs):
             continue
         step = os.path.join(K.STEP_OUT, p.name + ".step")
         stl = os.path.join(K.STL_OUT, p.name + ".stl")
-        cq.exporters.export(p.shape, step, opt={"write_pcurves": False})      # a third of the size
         pr = p.printed()
-        cq.exporters.export(pr, stl, tolerance=TOL, angularTolerance=ANG)
+        if only in (None, p.name):
+            tol, ang = FINE.get(p.name, (TOL, ANG))
+            cq.exporters.export(p.shape, step, opt={"write_pcurves": False})      # a third of the size
+            cq.exporters.export(pr, stl, tolerance=tol, angularTolerance=ang)
         b = pr.BoundingBox()
         rows.append(dict(name=p.name, spool=p.spool, material=K.SPOOLS[p.spool][0], colour=K.SPOOLS[p.spool][2],
                          role=p.role, orientation=p.orient, qty=p.qty, optional=p.optional, option=p.option,
@@ -182,8 +186,11 @@ def main(argv):
         opts = argv[argv.index("--with") + 1].split(",") if "--with" in argv else ()
         render_meshes(pcs, argv[argv.index("--render") + 1], opts)
         return
-    rows = export(pcs)
-    print("wrote", len([r for r in rows if not r.get("bought")]), "pieces;", rel(assembly(pcs)))
+    only = argv[argv.index("--only") + 1] if "--only" in argv else None
+    if only and only not in [p.name for p in pcs]:
+        sys.exit("no piece called " + only)
+    rows = export(pcs, only)
+    print("wrote", only or "%d pieces" % len([r for r in rows if not r.get("bought")]), "and", rel(assembly(pcs)))
     open(os.path.join(HERE, "replaces.txt"), "w").write("\n".join(REPLACES) + "\n")
     json.dump(dict(name=K.NAME, model=list(K.MODEL_ROWS), replaces=list(REPLACES), pieces=rows),
               open(os.path.join(HERE, "pieces.json"), "w"), indent=1)

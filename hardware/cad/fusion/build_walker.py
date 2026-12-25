@@ -94,7 +94,8 @@ def joints(W):
 
 
 def tests(cad_dir, here=None):
-    """Build the three fit-test pieces in their own design and export them. Returns log lines."""
+    """Build two of the fit-test pieces in their own design and export them (hardware/cad/seats.py makes
+    fit_bearing). Returns log lines."""
     if "walker_lib" not in sys.modules:
         load(here)
     lib, wt, ex, pm = (sys.modules[n] for n in ("walker_lib", "walker_tests", "walker_export", "walker_params"))
@@ -108,7 +109,7 @@ def tests(cad_dir, here=None):
     os.makedirs(stl_dir, exist_ok=True)
     os.makedirs(step_dir, exist_ok=True)
     em = design.exportManager
-    for i, name in enumerate(("fit_bearing", "fit_shaft", "fit_pivot")):
+    for i, name in enumerate(("fit_shaft", "fit_pivot")):
         mat = adsk.core.Matrix3D.create()
         mat.translation = adsk.core.Vector3D.create(i * 6.0, 0, 0)
         occ = root.occurrences.addNewComponent(mat)

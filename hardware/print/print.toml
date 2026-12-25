@@ -5,11 +5,25 @@
 # chassis.stl and deck.stl are replaced by hull_keel and hull_deck. chain_link.stl is a single spare link.
 
 max_hours = 7
-status = "**Sliced, not printed yet.**"
+status = "**Sliced. Printed so far: an older fit test and the 627 bearing gauge. The bearing seats were changed after them, on 25 December 2026; the parts below have not been printed.**"
 
 [steps]
-"1 fit tests" = "Try these on the real parts before you print anything else."
-"2 first corner and leg" = "Build this leg on the bench and fold it by hand: every pivot must turn freely. The crank's sleeve must slide through a 627ZZ and its key into the coupler."
+"1 fit tests" = """Try these on the real parts before you print anything else. Print one more file with them: [orange-pla/first-bar-j.3mf](orange-pla/first-bar-j.3mf), one bar j alone, 11 minutes, 3 g. It is a part of the robot and the test of the small bearing's seat.
+
+**627ZZ, in `fit_bearing` (black PETG, a corner of the keel).** The seat is 22.25 mm in the model. Measured on 25 December 2026 on the gauge: 22.10 does not go in, 22.25 fits. Push the bearing in from the open side, thumb on the outer ring.
+
+**623ZZ, in the first bar j (orange PLA+).** The seat is 10.15 mm in the model: estimated, not tested. Push the bearing in from either side, thumb on the outer ring, before you print the other bars.
+
+| The bearing | Then |
+| --- | --- |
+| goes in with a firm push, stays when you shake the part, its inner ring spins freely | Right. Print the rest |
+| does not go in by hand, or feels rough once it is in | Too tight. Add 0.05 mm (0.10 if it does not even start), renew the files, print this one part again |
+| drops in, falls out, or its outer ring turns in the seat | Loose. Keep the part: a small drop of glue on the outer ring only, none near the balls. For the parts still to print take 0.05 mm off and renew the files |
+
+The numbers are `axle_seat_mm` (627ZZ) and `crank_pin_seat_mm` (623ZZ) in [`../params.toml`](../params.toml), and only there. `../cad/seats.sh` then renews the parts and all files here in about five minutes.
+
+If you prefer the exact answer to an estimate, [orange-pla/bearing-gauge-623.3mf](orange-pla/bearing-gauge-623.3mf) has the seats 10.10, 10.25 and 10.40 in one piece: 10 minutes, 2.5 g."""
+"2 first corner and leg" = "This leg takes the first bar j from step 1. Build it on the bench and fold it by hand: every pivot must turn freely. The crank's sleeve must slide through a 627ZZ and its key into the coupler."
 "3 keel" = "Press in the bearings, mount the first corner and leg at the front left, and turn the crank a full turn by hand. Do not print the other three legs until it turns without rubbing."
 "4 rest of the drive and legs" = "The other three corners and legs, the motor clamps and the first chain."
 "5 deck and second chain" = "Measure the boards and the battery first: the deck and the tray are drawn from typical sizes."
@@ -21,7 +35,7 @@ stl = "cad/stl/0-test-fits/fit_bearing.stl"
 spool = "black PETG"
 use = "fast"
 step = "1 fit tests"
-note = "the 627ZZ must press by hand, firmly, into the upright wall slice, and a 623ZZ into the flat eye. It prints with the keel's settings on purpose. Too tight or too loose: change `press` in the CAD, for the keel too."
+note = "the front left bearing corner cut out of the keel, with the keel's plastic, settings and layers. Only the 627ZZ goes in here; the 623ZZ is tried on the first bar j, in the plastic of the legs."
 
 [[part]]
 stl = "cad/stl/2-drive/pin_spacer.stl"
@@ -79,13 +93,6 @@ infill = "40%"
 note = "`_L` parts build the front left and rear right legs, `_R` parts the front right and rear left."
 
 [[part]]
-stl = "cad/stl/4-legs/bar_j.stl"
-spool = "orange PLA+"
-use = "fit"
-step = "2 first corner and leg"
-infill = "40%"
-
-[[part]]
 stl = "cad/stl/4-legs/bar_c.stl"
 spool = "orange PLA+"
 use = "fit"
@@ -126,7 +133,7 @@ stl = "cad/stl/1-body/hull_keel.stl"
 spool = "black PETG"
 use = "fast"
 step = "3 keel"
-note = "replaces the older `chassis.stl`: do not print that one."
+note = "replaces the older `chassis.stl`: do not print that one. Its four 627ZZ seats have the measured size."
 
 [[part]]
 stl = "cad/stl/2-drive/crank.stl"
@@ -191,6 +198,7 @@ spool = "orange PLA+"
 use = "fit"
 step = "4 rest of the drive and legs"
 infill = "40%"
+note = "the fourth one is `first-bar-j.3mf`: print that one first, it is the test of the 623ZZ seat."
 
 [[part]]
 stl = "cad/stl/4-legs/bar_c.stl"

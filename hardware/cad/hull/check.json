@@ -455,7 +455,7 @@
     -0.08,
     -5.43
    ],
-   "margin": 1.365,
+   "margin": 1.366,
    "margin_today": 1.517,
    "stance_mm": 0.3,
    "spacer_mm": 0.0,
@@ -587,7 +587,7 @@
   },
   "replaced": {
    "chassis": {
-    "g": 119.3,
+    "g": 119.2,
     "com": [
      -0.1,
      0.1,
@@ -608,7 +608,7 @@
   {
    "name": "hull_keel",
    "spool": "black",
-   "g": 117.45,
+   "g": 117.31,
    "com": [
     0.4,
     0.1,

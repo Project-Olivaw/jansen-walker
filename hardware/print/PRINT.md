@@ -1,39 +1,53 @@
 # Print it
 
-**Sliced, not printed yet.**
+**Sliced. Printed so far: an older fit test and the 627 bearing gauge. The bearing seats were changed after them, on 25 December 2026; the parts below have not been printed.**
 
 Open a file in [OrcaSlicer](https://github.com/SoftFever/OrcaSlicer), slice, upload, print. The settings are inside, for a Creality Ender-3 V3 KE with a 0.4 mm nozzle; with another printer, pick yours after opening. Print in the order of the numbers, and never scale a part. Grams and times are the slicer's, supports included.
 
 | Spool | Grams | Beds |
 | --- | --- | --- |
-| black PETG | 249 | 7 |
+| black PETG | 246 | 7 |
 | black PLA+ | 27 | 3 |
 | black TPU 95A | 5 | 2 |
 | ice blue Matte PLA | 1 | 1 |
-| orange PLA+ | 95 | 5 |
+| orange PLA+ | 92 | 5 |
 | white PLA+ | 47 | 3 |
 | yellow Matte PLA | 0 | 1 |
-| **All** | **423** | **22, 24h 53m** |
+| **All** | **418** | **22, 24h 37m** |
 
 ## 1 fit tests
 
-Try these on the real parts before you print anything else.
+Try these on the real parts before you print anything else. Print one more file with them: [orange-pla/first-bar-j.3mf](orange-pla/first-bar-j.3mf), one bar j alone, 11 minutes, 3 g. It is a part of the robot and the test of the small bearing's seat.
+
+**627ZZ, in `fit_bearing` (black PETG, a corner of the keel).** The seat is 22.25 mm in the model. Measured on 25 December 2026 on the gauge: 22.10 does not go in, 22.25 fits. Push the bearing in from the open side, thumb on the outer ring.
+
+**623ZZ, in the first bar j (orange PLA+).** The seat is 10.15 mm in the model: estimated, not tested. Push the bearing in from either side, thumb on the outer ring, before you print the other bars.
+
+| The bearing | Then |
+| --- | --- |
+| goes in with a firm push, stays when you shake the part, its inner ring spins freely | Right. Print the rest |
+| does not go in by hand, or feels rough once it is in | Too tight. Add 0.05 mm (0.10 if it does not even start), renew the files, print this one part again |
+| drops in, falls out, or its outer ring turns in the seat | Loose. Keep the part: a small drop of glue on the outer ring only, none near the balls. For the parts still to print take 0.05 mm off and renew the files |
+
+The numbers are `axle_seat_mm` (627ZZ) and `crank_pin_seat_mm` (623ZZ) in [`../params.toml`](../params.toml), and only there. `../cad/seats.sh` then renews the parts and all files here in about five minutes.
+
+If you prefer the exact answer to an estimate, [orange-pla/bearing-gauge-623.3mf](orange-pla/bearing-gauge-623.3mf) has the seats 10.10, 10.25 and 10.40 in one piece: 10 minutes, 2.5 g.
 
 | File | Parts | Preset | Plastic | Time |
 | --- | --- | --- | --- | --- |
-| [black-petg/01-fit-tests.3mf](black-petg/01-fit-tests.3mf) | fit_bearing, 12 x pin_spacer | Olivaw Fast 0.28mm | black PETG, 6 g | 0h 30m |
+| [black-petg/01-fit-tests.3mf](black-petg/01-fit-tests.3mf) | fit_bearing, 12 x pin_spacer | Olivaw Fast 0.28mm | black PETG, 4 g | 0h 24m |
 | [black-petg/02-fit-tests.3mf](black-petg/02-fit-tests.3mf) | fit_shaft | Olivaw Fit 0.20mm | black PETG, 3 g | 0h 19m |
 | [orange-pla/03-fit-tests.3mf](orange-pla/03-fit-tests.3mf) | fit_pivot | Olivaw Fit 0.20mm | orange PLA+, 2 g | 0h 09m |
 
 ## 2 first corner and leg
 
-Build this leg on the bench and fold it by hand: every pivot must turn freely. The crank's sleeve must slide through a 627ZZ and its key into the coupler.
+This leg takes the first bar j from step 1. Build it on the bench and fold it by hand: every pivot must turn freely. The crank's sleeve must slide through a 627ZZ and its key into the coupler.
 
 | File | Parts | Preset | Plastic | Time |
 | --- | --- | --- | --- | --- |
 | [black-petg/04-first-corner-and-leg.3mf](black-petg/04-first-corner-and-leg.3mf) | coupler, crank, pivot_post | Olivaw Fit 0.20mm | black PETG, 10 g | 0h 48m |
 | [black-tpu-95a/05-first-corner-and-leg.3mf](black-tpu-95a/05-first-corner-and-leg.3mf) | foot_pad | Olivaw Flex 0.20mm TPU | black TPU 95A, 1 g | 0h 27m |
-| [orange-pla/06-first-corner-and-leg.3mf](orange-pla/06-first-corner-and-leg.3mf) | lower_triangle_L, upper_triangle_L, bar_k_L, bar_j, bar_f, bar_c | Olivaw Fit 0.20mm | orange PLA+, 23 g | 1h 29m |
+| [orange-pla/06-first-corner-and-leg.3mf](orange-pla/06-first-corner-and-leg.3mf) | lower_triangle_L, upper_triangle_L, bar_k_L, bar_f, bar_c | Olivaw Fit 0.20mm | orange PLA+, 20 g | 1h 20m |
 
 ## 3 keel
 
@@ -41,7 +55,7 @@ Press in the bearings, mount the first corner and leg at the front left, and tur
 
 | File | Parts | Preset | Plastic | Time |
 | --- | --- | --- | --- | --- |
-| [black-petg/07-keel.3mf](black-petg/07-keel.3mf) | hull_keel | Olivaw Fast 0.28mm | black PETG, 120 g | 4h 39m |
+| [black-petg/07-keel.3mf](black-petg/07-keel.3mf) | hull_keel | Olivaw Fast 0.28mm | black PETG, 120 g | 4h 40m |
 
 ## 4 rest of the drive and legs
 
@@ -51,8 +65,8 @@ The other three corners and legs, the motor clamps and the first chain.
 | --- | --- | --- | --- | --- |
 | [black-petg/08-rest-of-the-drive-and-legs.3mf](black-petg/08-rest-of-the-drive-and-legs.3mf) | chain_link_plate_x26, 3 x coupler, 2 x motor_clamp, 3 x crank, 3 x pivot_post | Olivaw Fit 0.20mm | black PETG, 40 g | 3h 25m |
 | [black-tpu-95a/09-rest-of-the-drive-and-legs.3mf](black-tpu-95a/09-rest-of-the-drive-and-legs.3mf) | 3 x foot_pad | Olivaw Flex 0.20mm TPU | black TPU 95A, 4 g | 0h 47m |
-| [orange-pla/10-rest-of-the-drive-and-legs-1.3mf](orange-pla/10-rest-of-the-drive-and-legs-1.3mf) | lower_triangle_L, 2 x lower_triangle_R, upper_triangle_L, 2 x upper_triangle_R, bar_k_L, 2 x bar_k_R, 3 x bar_j, bar_f | Olivaw Fit 0.20mm | orange PLA+, 59 g | 3h 32m |
-| [orange-pla/11-rest-of-the-drive-and-legs-2.3mf](orange-pla/11-rest-of-the-drive-and-legs-2.3mf) | 2 x bar_f, 3 x bar_c | Olivaw Fit 0.20mm | orange PLA+, 11 g | 0h 40m |
+| [orange-pla/10-rest-of-the-drive-and-legs-1.3mf](orange-pla/10-rest-of-the-drive-and-legs-1.3mf) | lower_triangle_L, 2 x lower_triangle_R, upper_triangle_L, 2 x upper_triangle_R, 3 x bar_j, bar_k_L, 2 x bar_k_R | Olivaw Fit 0.20mm | orange PLA+, 56 g | 3h 23m |
+| [orange-pla/11-rest-of-the-drive-and-legs-2.3mf](orange-pla/11-rest-of-the-drive-and-legs-2.3mf) | 3 x bar_f, 3 x bar_c | Olivaw Fit 0.20mm | orange PLA+, 13 g | 0h 48m |
 
 ## 5 deck and second chain
 
@@ -88,15 +102,16 @@ Skip this step if you do not fit the speaker.
 
 ## Notes
 
-- `fit_bearing`: the 627ZZ must press by hand, firmly, into the upright wall slice, and a 623ZZ into the flat eye. It prints with the keel's settings on purpose. Too tight or too loose: change `press` in the CAD, for the keel too.
+- `fit_bearing`: the front left bearing corner cut out of the keel, with the keel's plastic, settings and layers. Only the 627ZZ goes in here; the 623ZZ is tried on the first bar j, in the plastic of the legs.
 - `pin_spacer`: all twelve rings for the crank pins, not a test. They print here because this layer height comes closest to their 0.5 mm. Keep them: the first leg needs three.
 - `fit_shaft`: the TT motor's shaft must push into the top socket without play; otherwise change `fit` in the CAD.
 - `fit_pivot`: two coupons, in the plastic of the legs. With an insert, an M3 x 8 and a washer the eye must turn freely, without wobble; otherwise change `pivot_bore` or `pivot_play` in the CAD.
 - `coupler`: the only part with supports. Take all of it off under the sprocket ring, or the chain rubs, and pick it out of the key socket in the end that lay on the bed before you press the insert.
 - `bar_k_L`: `_L` parts build the front left and rear right legs, `_R` parts the front right and rear left.
 - `foot_pad`: tall and narrow, so it has a brim: trim it off.
-- `hull_keel`: replaces the older `chassis.stl`: do not print that one.
+- `hull_keel`: replaces the older `chassis.stl`: do not print that one. Its four 627ZZ seats have the measured size.
 - `chain_link_plate_x26`: 26 links, one chain. Join them with 10 mm lengths of 1.75 mm filament and try this chain on two couplers before you print the second.
+- `bar_j`: the fourth one is `first-bar-j.3mf`: print that one first, it is the test of the 623ZZ seat.
 - `hull_deck`: replaces the older `deck.stl`: do not print that one.
 - `hull_name_plate`: the raised letters are the orange layers above 1.6 mm.
 - `hull_caps`: one file with all four caps.

@@ -3,14 +3,18 @@
 Everything here was generated in Autodesk Fusion by the scripts in [`fusion/`](fusion/) from
 [`FUSION_PROMPT.md`](FUSION_PROMPT.md). Checks, masses and the list of changes from the prompt are
 in [`CAD_REPORT.md`](CAD_REPORT.md); [`checks.txt`](checks.txt) is the raw output of the last check
-run. Nothing has been printed yet.
+run. Printed so far: an older fit test and the 627 bearing gauge; the robot's parts have not been.
 
 **The body is now the Vanguard hull** (CadQuery, [`hull/`](hull/)): `hull_keel` and `hull_deck`
 replace the Fusion `chassis` and `deck` (listed in [`hull/replaces.txt`](hull/replaces.txt)), and
 the armour, spine and head go on top. Its print files are `stl/1-body/hull_*.stl` and
 `step/1-body/hull_*.step`, its assembly `step/1-body/hull_assembly.step`; the ready
 beds are in [`../print/`](../print/PRINT.md). The Fusion `chassis.stl` and `deck.stl` stay in
-`stl/1-body/` as Fusion exports them: do not print them.
+`stl/1-body/`: do not print them.
+
+**The bearing seats are cut without Fusion.** Their two diameters are in [`../params.toml`](../params.toml),
+`[bearings]`: `axle_seat_mm` (627ZZ, measured on a print) and `crank_pin_seat_mm` (623ZZ, estimated, not tested).
+`./seats.sh` cuts them in `chassis`, bar j and bar k, renews the keel and writes the print files.
 
 ![Walker, left side](renders/walker-side-left.png)
 
@@ -18,6 +22,8 @@ beds are in [`../print/`](../print/PRINT.md). The Fusion `chassis.stl` and `deck
 | --- | --- |
 | [`model/`](model/) | `jansen-walker.f3d` (the file keeps the robot's old name; full Fusion design: parameters, skeleton, 25 components, joints), `walker-assembly.step`, `fit-tests.f3d`; `walker-assembly-hull.step` (the Fusion assembly with the hull in place of the chassis and deck, from `hull/build.py --manual`) |
 | [`hull/`](hull/) | The Vanguard hull: CadQuery source, `check.py`, `slicecheck.py` |
+| [`seats.py`](seats.py), [`seats.sh`](seats.sh) | Both bearing seats, cut to the sizes in `../params.toml` in every part that has one |
+| [`bearing-gauge/`](bearing-gauge/) | Three sizes of each seat in one small piece, to find the right one on your printer |
 | [`stl/`](stl/) | Print-ready STL files, one folder per group, each part already in its print orientation. `print-list.csv` lists quantity, material and orientation |
 | [`step/`](step/) | The same parts as STEP, same folders |
 | [`fusion/`](fusion/) | The scripts that build the design, run the checks and export |
@@ -28,8 +34,8 @@ beds are in [`../print/`](../print/PRINT.md). The Fusion `chassis.stl` and `deck
 The ready beds, in order, are in [`../print/PRINT.md`](../print/PRINT.md). What to check after each step is
 in [`PRINT_ORDER.md`](PRINT_ORDER.md).
 
-Print the three pieces in `stl/0-test-fits/` first and tune `press`, `fit` and `pivot_bore`
-(see "After the test pieces" below).
+Print the three pieces in `stl/0-test-fits/` and one bar j first, and tune the two bearing seats, `fit` and
+`pivot_bore` (see "After the test pieces" below).
 
 | Folder | File | Qty | Material | Way up |
 | --- | --- | --- | --- | --- |
@@ -62,15 +68,17 @@ the build plate. Everything else prints without. The largest part is the chassis
 
 ## After the test pieces
 
-- `fit_bearing`: a 627ZZ should press into the upright wall slice by hand with firm pressure and
-  a 623ZZ into the flat eye. Too tight or loose: change `press`.
+- `fit_bearing`: a 627ZZ should go into this corner of the keel by hand with firm pressure, and a 623ZZ
+  into the first bar j. Too tight or loose: change `axle_seat_mm` or `crank_pin_seat_mm` in `../params.toml` and
+  run `./seats.sh`.
 - `fit_shaft`: the TT shaft should push into the top socket without play; the key of a printed
   crank should enter the bottom socket. Change `fit`.
 - `fit_pivot`: press an insert into the boss coupon from its flat face, put the eye coupon on
   (counterbore towards the collar) and fit an M3 x 8 with a washer. The eye must turn freely
   without wobble. Change `pivot_bore` or `pivot_play`.
 
-Put the final values in `fusion/walker_params.py` (and in `../params.toml`), rebuild, re-export.
+Put the final values of `fit`, `pivot_bore` and `pivot_play` in `fusion/walker_params.py` (and in `../params.toml`),
+rebuild, re-export. The bearing seats need no rebuild; Fusion reads them from `../params.toml` at the next one.
 
 ## Assembly notes that are specific to this model
 
@@ -82,8 +90,9 @@ Put the final values in `fusion/walker_params.py` (and in `../params.toml`), reb
 - Crank pin, from the crank outward: spacer, bar k, spacer, bar j, spacer, washer, M3 x 16. The
   washer is required: without it the screw tip reaches the chassis wall.
 - Crank axle: M3 x 20 without a washer, head in the counterbore of the crank.
-- Timing: every sprocket has a dot. Fit both chains with all four dots pointing up, then mount the
-  cranks so the arrows on one side are parallel and the two arrows of one axle point opposite ways.
+- Timing: every sprocket has a dot. The model has all four up. **The robot is built one tooth off that**: one
+  motor's dots up, the other motor's dots one tooth outwards, then the chains
+  ([why](../../docs/design/2026-12-foot-scrub.md)). The two crank arrows of one axle point opposite ways.
 - Mount the ESP32 board in its clips with the header pins pointing up.
 - The battery slides into the tray from the rear. Thread the strap through the two floor slots and
   over the pack before pushing the pack in; it closes under the tray.

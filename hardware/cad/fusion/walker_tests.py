@@ -1,36 +1,6 @@
-"""Three small test pieces to print before anything else. Each is modelled in its print orientation."""
-from walker_lib import bbox_mm, is_circ, near
-from walker_parts_leg import pivot_boss, seat_chamfers
-
-
-def fit_bearing(P):
-    """A slice of the chassis wall with the 627ZZ seat (axis horizontal, as it prints in the tub)
-    and a flat eye with the 623ZZ seat (as it prints in bars j and k)."""
-    P.box("XY", "-18 mm", "24 mm", "-10 mm", "10 mm", "2 mm", 1, "new", name="Base")
-    P.body.name = "fit_bearing"
-    half = "(wall + brg_boss) / 2"
-    P.box("XZ", "-brg_boss_dia / 2", "brg_boss_dia / 2", "2 mm", "2 mm + brg_boss_dia", "wall + brg_boss", 1, "join",
-          start="-" + half, name="Wall slice")
-    zc = "2 mm + brg_boss_dia / 2"
-    P.cyl("XZ", "0 mm", zc, "brg_bore_clear", "wall + brg_boss", 1, "cut", start="-" + half, name="Axle bore")
-    P.cyl("XZ", "0 mm", zc, "brg_od - press", "brg_wid", 1, "cut", start="-" + half, name="627ZZ seat")
-    r, face = P.mm("(brg_od - press) / 2"), P.mm("-" + half)
-
-    def mouth(e):
-        b = bbox_mm(e)
-        return is_circ(e) and near(b[1], face) and near(b[4], face) and near(b[5] - b[2], 2 * r, 0.02)
-    P.chamfer(P.edges(mouth), "0.5 mm", name="627ZZ lead-in")
-    # 623ZZ eye, joined to the base by a short neck; the seat is at this component's (30, 0)
-    sk = P.sketch("XY", "Eye")
-    sk.circle("30 mm", "0 mm", "crank_eye_dia")
-    P.extrude(sk, "layer_thk", 1, "join", name="Eye")
-    P.cyl("XY", "30 mm", "0 mm", "pin_brg_od - press", "layer_thk", 1, "cut", name="623ZZ seat")
-    r2 = P.mm("(pin_brg_od - press) / 2")
-
-    def seat(e):
-        b = bbox_mm(e)
-        return is_circ(e) and near(b[3] - b[0], 2 * r2, 0.02) and near((b[0] + b[3]) / 2, 30, 0.02)
-    P.chamfer(P.edges(seat), "0.3 mm", name="623ZZ lead-in")
+"""Two small test pieces to print before anything else. Each is modelled in its print orientation.
+The third, fit_bearing, is cut out of the keel by hardware/cad/seats.py, not made here."""
+from walker_parts_leg import pivot_boss
 
 
 def fit_shaft(P):

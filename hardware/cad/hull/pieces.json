@@ -22,7 +22,7 @@
    "option": null,
    "group": "keel",
    "swap": null,
-   "grams": 117.4,
+   "grams": 117.3,
    "print_size_mm": [
     194.0,
     70.0,
@@ -173,7 +173,7 @@
    "print_size_mm": [
     20.0,
     31.0,
-    4.7
+    2.4
    ],
    "step": "hardware/cad/step/1-body/hull_bezel.step",
    "stl": "hardware/cad/stl/1-body/hull_bezel.stl"

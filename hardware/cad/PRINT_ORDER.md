@@ -2,7 +2,8 @@
 
 The ready beds are in [`../print/PRINT.md`](../print/PRINT.md), numbered in the order to print. The order
 is chosen so that each cheap print proves a fit before an expensive print depends on it. This page
-says what to check after each step. Nothing here has been printed yet, so treat the checks as real.
+says what to check after each step. Printed so far: an older fit test and the 627 bearing gauge
+([`CAD_REPORT.md`](CAD_REPORT.md), "Bearing seats"). Treat the checks as real.
 
 ## Before printing
 
@@ -14,15 +15,21 @@ says what to check after each step. Nothing here has been printed yet, so treat 
 
 ## Step 1: fit tests
 
-- `fit_bearing`: a 627ZZ presses into the upright wall slice by hand, firmly; a 623ZZ into the flat
-  eye. Otherwise change `press`.
+- `fit_bearing`: a 627ZZ goes into this corner of the keel by hand, firmly, and stays. Otherwise change
+  `axle_seat_mm`.
+- `first-bar-j.3mf`, one bar j alone: the same with a 623ZZ. Its seat size is an estimate, so print no
+  other bar j or bar k before this one is right. Otherwise change `crank_pin_seat_mm`.
 - `fit_shaft`: the TT shaft pushes into the top socket without play. Otherwise change `fit`.
 - `fit_pivot`: press an insert into the boss coupon from its flat face. Put the eye coupon on with its
   counterbore over the collar, fit an M3 x 8 with a washer and tighten: the eye must still turn
   freely, without wobble. Otherwise change `pivot_bore` or `pivot_play`.
 
-If you changed a parameter, rebuild and re-export, run `../print/print.sh` again, then reprint only the
-test piece it affects. The keel is a hull part: a change of `press` has to reach it too ([`hull/`](hull/)).
+Both seat sizes are in [`../params.toml`](../params.toml), `[bearings]`. After a change run `./seats.sh`: it
+renews the keel, the bars and the print files in about five minutes, without Fusion. What to do when a
+bearing is tight or loose is in [`../print/PRINT.md`](../print/PRINT.md), step 1.
+
+For any other parameter, rebuild and re-export in Fusion and run `../print/print.sh` again. Then reprint
+only the test piece it affects.
 
 ## Step 2: first corner and leg
 

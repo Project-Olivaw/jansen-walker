@@ -3,3 +3,4 @@ __pycache__/
 .DS_Store
 hardware/print/olivaw_print/__pycache__/
 *.tmp.3mf
+*.owner.3mf

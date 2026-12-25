@@ -146,7 +146,7 @@ def export_model(W, cad_dir):
 def print_list(cad_dir):
     """Write stl/print-list.csv: what to print, how many, in what and which way up."""
     lines = ["folder,file,quantity,material,orientation"]
-    lines.append("0-test-fits,fit_bearing.stl,1,PETG,as exported (wall slice upright)")
+    lines.append("0-test-fits,fit_bearing.stl,1,PETG,as exported (hole on its side; a corner of the keel from seats.py)")
     lines.append("0-test-fits,fit_shaft.stl,1,PETG,as exported (shaft socket up)")
     lines.append("0-test-fits,fit_pivot.stl,1,PLA,as exported (two coupons)")
     for folder, items in GROUPS:

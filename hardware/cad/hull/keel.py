@@ -2,10 +2,11 @@
 docs/design/work/round2/hull.py, made the production part).
 
 Neither is modelled again from scratch. Every functional interface of the tub (the four 627ZZ seats
-with their `press` fit, the post flange pockets and inserts, both motor cradles with their cheeks,
+with their lead-in, the post flange pockets and inserts, both motor cradles with their cheeks,
 clamp posts and tray inserts, the chain reliefs, the deck-screw inserts, the hall pads, the side
 walls the cranks run against, the rim the deck sits on, the drain and wire hole) is carved out of
-hardware/cad/step/1-body/chassis.step as a keep zone and copied bit for bit. Only the outside of
+hardware/cad/step/1-body/chassis.step as a keep zone and copied bit for bit. The seats there have the
+diameter of hardware/params.toml ([bearings] axle_seat_mm; ../seats.py cuts them). Only the outside of
 the ends changes:
 
 * the R14 corners become 45 degree facets (8 mm legs), so the keel is an octagon in plan;

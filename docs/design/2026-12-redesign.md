@@ -387,7 +387,7 @@ by volume and by surface area. They must be equal. The last run checked 25 zones
 
 | Keep zone (each is a box or cylinder round the interface) | Count |
 | --- | --- |
-| 627ZZ bearing seat, with the `press` fit, front and rear, left and right | 4 |
+| 627ZZ bearing seat, its diameter in `hardware/params.toml`, front and rear, left and right | 4 |
 | Post flange pocket and its two inserts | 4 |
 | Deck screw insert | 4 |
 | Side wall the crank runs against (31 to 35.6 mm off the centre line, x within 86) | 4 |

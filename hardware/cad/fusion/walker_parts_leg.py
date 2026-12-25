@@ -27,7 +27,7 @@ def pivot_boss(P, a, b, top, name):
 
 def seat_chamfers(P, name):
     """Small lead-in on both sides of the 623ZZ seat at the local origin."""
-    r = P.mm("(pin_brg_od - press) / 2")
+    r = P.mm("pin_brg_seat / 2")
 
     def seat_edge(e):
         b = bbox_mm(e)
@@ -56,7 +56,7 @@ def bar_j(P):
     sk.rect("0 mm", "jj", "-bar_wid / 2", "bar_wid / 2")
     P.extrude(sk, "layer_thk", 1, "new", name="Bar j")
     P.body.name = "bar_j"
-    P.cyl("XY", "0 mm", "0 mm", "pin_brg_od - press", "layer_thk", 1, "cut", name="Bearing seat A")
+    P.cyl("XY", "0 mm", "0 mm", "pin_brg_seat", "layer_thk", 1, "cut", name="Bearing seat A")
     seat_chamfers(P, "Bearing seat lead-in")
     pivot_boss(P, "jj", "0 mm", "boss_top", "C")
     P.pivots({"A": ("0 mm", "0 mm"), "C": ("jj", "0 mm")})
@@ -91,7 +91,7 @@ def bar_k(P, hand):
     sk.circle("0 mm", "0 mm", "crank_eye_dia")
     sk.circle("jk", "0 mm", "insert_eye_dia")
     P.extrude(sk, "layer_thk", 1, "join", name="Eyes")
-    P.cyl("XY", "0 mm", "0 mm", "pin_brg_od - press", "layer_thk", 1, "cut", name="Bearing seat A")
+    P.cyl("XY", "0 mm", "0 mm", "pin_brg_seat", "layer_thk", 1, "cut", name="Bearing seat A")
     seat_chamfers(P, "Bearing seat lead-in")
     pivot_boss(P, "jk", "0 mm", "boss_top_k", "E")
     P.pivots({"A": ("0 mm", "0 mm"), "E": ("jk", "0 mm")})

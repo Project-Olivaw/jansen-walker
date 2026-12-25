@@ -139,7 +139,7 @@ def chassis(P):
                      ("%s + boss_tail" % axx, "z_floor"), ("%s - boss_tail" % axx, "z_floor")])
             P.extrude(sk, "brg_boss", -sy, "join", start=inner, name="Bearing boss" + tag)
             P.cyl("XZ", axx, "0 mm", "brg_bore_clear", "wall + brg_boss", -sy, "cut", start=outer, name="Axle bore" + tag)
-            P.cyl("XZ", axx, "0 mm", "brg_od - press", "brg_wid", sy, "cut", start=S(sy, "brg_face"), name="Bearing seat" + tag)
+            P.cyl("XZ", axx, "0 mm", "brg_seat", "brg_wid", sy, "cut", start=S(sy, "brg_face"), name="Bearing seat" + tag)
             # post pad inside, flange pocket outside (45 degree roof), two inserts
             P.box("XZ", "%s - post_flange_len / 2 - 1 mm" % bx, "%s + post_flange_len / 2 + 1 mm" % bx, "z_floor",
                   "-jl + post_flange_wid / 2 + 1 mm", "post_pad_thk", -sy, "join", start=inner, name="Post pad" + tag)
@@ -201,7 +201,7 @@ def chassis(P):
         P.box("XY", "-(ax + 18 mm)", "ax + 18 mm", S(sy, "15.5 mm"), S(sy, "26.5 mm"), "chain_relief", -1, "cut",
               start="z_floor", name="Chain relief " + lr)
     P.cyl("XY", "0 mm", "0 mm", "8 mm", "floor_thk", 1, "cut", start="z_bot", name="Drain and wire hole")
-    r, face = P.mm("(brg_od - press) / 2"), P.mm("brg_face")
+    r, face = P.mm("brg_seat / 2"), P.mm("brg_face")
 
     def pocket_mouth(e):
         b = bbox_mm(e)

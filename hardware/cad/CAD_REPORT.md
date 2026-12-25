@@ -43,8 +43,9 @@ degrees in 3 degree steps, every moving part stayed within 0.0001 mm of the solv
 
 **Interference.** Checked at every 10 degrees and at every degree from 0 to 24 and from 180 to
 204, where the legs move fastest. All bodies were tested pair by pair, together with a screw, head
-and washer at every leg fastener. Nothing overlaps except the twelve bearings in their press-fit
-seats (0.05 mm on the diameter, as designed). The chains were checked at crank angle 0 only: they
+and washer at every leg fastener. Nothing overlapped except the twelve bearings in their press-fit
+seats, which were 0.05 mm smaller than the bearings in that run (they are larger now, see "Bearing
+seats"). The chains were checked at crank angle 0 only: they
 are not jointed and stay still when the cranks are turned.
 
 **Smallest gaps over the turn.** The tight ones all occur about 192 degrees after a leg's crank points rearward, when pivots D and E pass each other.
@@ -127,6 +128,43 @@ Downward faces that are not on the plate, by part:
 The 627ZZ seats print with their axis horizontal, so their fit depends on the printer more than
 any other feature. That is why `fit_bearing` prints its 627ZZ seat upright.
 
+### Bearing seats (25 December 2026)
+
+| Seat | In | Hole in the model | Bearing | Basis |
+| --- | --- | --- | --- | --- |
+| 627ZZ, four | keel, black PETG, hole on its side, 0.28 mm layers | **22.25 mm** (was 21.95) | 22.00 | **Measured** on a print |
+| 623ZZ, eight | bars j and k, orange PLA+, hole flat on the bed, 0.20 mm layers | **10.15 mm** (was 9.95) | 10.00 | **Estimated, not tested.** The first bar j is the test |
+
+Lead-in chamfers: 0.5 mm at the mouth of a 627ZZ seat, 0.3 mm on both faces of a bar. The bar is as thick as the
+bearing (4 mm), and 0.3 leaves 3.4 mm of seat to hold it. At 22.25 mm the wall round a 627ZZ seat is 3.9 mm
+(1.6 mm beside the hall sensor pocket at the rear), and round a 623ZZ seat 2.9 mm.
+
+**How the 627ZZ was measured.** [`bearing-gauge/gauge.py`](bearing-gauge/gauge.py) has three seats, each standing as
+in the keel, printed with the keel's plastic and settings (black PETG, Olivaw Fast 0.28 mm, Ender-3 V3 KE). The owner
+pushed a real 627ZZ into each:
+
+| Hole in the model | What the layer steps leave open | Result |
+| --- | --- | --- |
+| 22.10 mm (1 dot) | 21.82 mm | does not go in |
+| 22.25 mm (2 dots) | 21.98 mm | fits properly |
+| 22.40 mm (3 dots) | 22.12 mm | very hard to start, then goes in like the 2-dot seat |
+
+**Why a hole on its side needs more.** The slicer cuts it into steps. At the top and the bottom each step reaches up to
+half a layer into the hole, on both sides, so the hole loses about one layer height of diameter: 0.28 mm here. The
+middle column is worked out from the layers of the sliced gauge; the keel's seats, 21 mm above the bed, come out the
+same (21.97 mm). A hole that prints flat has no such steps. That is why the 623ZZ does not get the same +0.25: it
+gets +0.15, for the bead that bulges into a small hole, and the `fit` preset adds another 0.05 when it slices. That
+part is reasoning. The one print we have says only that 9.95 mm, flat, in black PETG at 0.28 mm, was too tight.
+
+**The 3-dot seat.** The step loss makes a defect at the rim the more likely reason for its hard start, because that hole
+has 0.12 mm of room even with the steps. In the sliced file the seam of that ring runs up its back rim for 60 layers;
+on the 2-dot ring it lies inside the lead-in chamfer, and the back has no chamfer. So a seam scar fits, if the
+bearing went in from the side without dots. Where the seam is, we know; that it was the cause, we do not.
+
+**To change a seat** edit `axle_seat_mm` or `crank_pin_seat_mm` in [`../params.toml`](../params.toml) and run
+[`./seats.sh`](seats.sh). [`seats.py`](seats.py) fills the old seat, cuts the new one and stops if anything outside the
+seat changed. The files that still have the old seats are in "Not checked".
+
 ## Changes from the prompt
 
 ### Things that could not work as written
@@ -203,7 +241,8 @@ any other feature. That is why `fit_bearing` prints its 627ZZ seat upright.
 
 ## Parameters
 
-All 74 parameters of the prompt exist under their names, except `floor` (item 1). The build added
+All 74 parameters of the prompt exist under their names, except `floor` (item 1) and `press`, which became
+`brg_seat` and `pin_brg_seat` ("Bearing seats"). The build added
 136 more, all listed with a comment each in [`fusion/walker_params.py`](fusion/walker_params.py)
 and visible in Fusion's Change Parameters dialog. The ones worth knowing:
 
@@ -231,8 +270,15 @@ and visible in Fusion's Change Parameters dialog. The ones worth knowing:
 
 ## Not checked
 
-- No part has been printed or measured; the motors, bearings, inserts and boards have not been
-  measured either.
+- No part of the robot has been printed. The motors, bearings, inserts and boards have not been measured.
+- The 627ZZ seat is measured on a thin gauge (3.5 mm deep). The keel's seat is 7 mm deep in a thicker wall, so
+  the bearing will need more push. `fit_bearing` is a real corner of the keel and shows how much.
+- The 623ZZ seat is an estimate.
+- These files are Fusion's and still have the old seats (21.95 and 9.95 mm): `model/jansen-walker.f3d`,
+  `model/walker-assembly.step`, `model/fit-tests.f3d`, and `model/walker-assembly-hull.step`, which is made from the
+  second. They serve pictures and checks; nothing is printed from them. The next Fusion rebuild
+  ([`README.md`](README.md), "Using the Fusion design") reads the new sizes and renews the first three. The scripts
+  were changed for that but have not been run in Fusion since.
 - Strength was not analysed beyond hand estimates for the foot blade and the crank key.
 - The joint solver in Fusion follows the linkage only in small steps (see the README).
 

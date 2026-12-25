@@ -16,6 +16,11 @@ Before you start, **measure with calipers** and overwrite every parameter marked
 
 Print the three test pieces in the last section before printing anything else.
 
+**Changed since the prompt was written:** `press` is gone. One press fit for both bearings did not work in a
+print, so each seat has its own diameter: `brg_seat` and `pin_brg_seat`, read from `../params.toml` (`[bearings]`).
+Wherever the prompt says `brg_od - press` or `pin_brg_od - press`, read those. `fit_bearing` is now cut out of the
+keel by [`seats.py`](seats.py).
+
 ---
 
 ```text
@@ -424,7 +429,7 @@ added.
 ## After Fusion
 
 1. Put the exports in `stl/`.
-2. Print the three `fit_*` pieces and adjust `press`, `fit` and `pivot_bore` until the bearing
+2. Print the three `fit_*` pieces and adjust the bearing seats, `fit` and `pivot_bore` until the bearing
    presses in by hand with firm pressure, the TT shaft pushes in without play, and the pivot turns
    freely with no wobble. Put the final values in `params.toml` and in Fusion.
 3. Copy the reported masses into `[mass]` in `params.toml` and re-run `python3 sim/report.py`.

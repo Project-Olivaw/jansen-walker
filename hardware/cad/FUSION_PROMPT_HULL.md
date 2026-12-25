@@ -29,7 +29,7 @@ and the eye display are not in it.
 - `hardware/cad/hull/replaces.txt` lists the Fusion bodies the hull replaces (for example
   `chassis`, `deck`, `battery_tray`), one per line. Everything else is still built by Fusion.
 - Every functional interface of the old chassis is reproduced exactly: bearing seats (with the
-  tuned `press` fit), post holes, motor cradle faces, deck and board mounts, switch cut-out. The
+  diameter in `hardware/params.toml`), post holes, motor cradle faces, deck and board mounts, switch cut-out. The
   hull's `check.py` proves this against the old chassis STEP.
 
 ## Prompt (paste into Claude Desktop with the Fusion connector)

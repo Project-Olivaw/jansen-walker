@@ -1,11 +1,13 @@
 """User Parameters of the Jansen walker, one per line: name | expression | unit | comment.
 
-PROMPT repeats hardware/cad/FUSION_PROMPT.md and hardware/params.toml with the exact names.
+PROMPT repeats hardware/cad/FUSION_PROMPT.md and hardware/params.toml with the exact names, except
+`press`: one press fit for both bearings did not work in a print, so each seat has its own diameter.
 ADDED holds the parameters the build added; [measure] marks typical values to check with
-calipers. Lengths are mm.
+calipers. Lengths are mm. The two bearing seats (SEATS) are read from hardware/params.toml.
 """
 
 import os
+import re
 
 # -- the hull (hardware/cad/hull, CadQuery). False rebuilds the Fusion tub and deck as before. ----------
 USE_HULL = True
@@ -60,7 +62,6 @@ brg_wid | 7 mm | mm | 627ZZ width
 pin_brg_od | 10 mm | mm | [measure] 623ZZ outer diameter
 pin_brg_id | 3 mm | mm | 623ZZ bore
 pin_brg_wid | 4 mm | mm | 623ZZ width
-press | 0.05 mm | mm | bearing seat diameter = outer diameter - press
 tt_thk | 18.8 mm | mm | [measure] gearbox thickness, along the shaft
 tt_wid | 22.5 mm | mm | [measure] gearbox width (vertical once mounted)
 tt_gear_len | 37 mm | mm | [measure] gearbox length
@@ -263,5 +264,18 @@ batt_slot_y | -15 mm | mm | battery lead slot centre, across
 """
 
 
+def _seat(key):
+    """A seat diameter from hardware/params.toml, the only place where it is written."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "params.toml")
+    with open(path, encoding="utf-8") as f:
+        return re.search(r"^%s\s*=\s*([\d.]+)" % key, f.read(), re.M).group(1)
+
+
+SEATS = """
+brg_seat | %s mm | mm | 627ZZ seat diameter, measured on a print (hardware/params.toml, axle_seat_mm)
+pin_brg_seat | %s mm | mm | 623ZZ seat diameter, estimated, not tested (hardware/params.toml, crank_pin_seat_mm)
+""" % (_seat("axle_seat_mm"), _seat("crank_pin_seat_mm"))
+
+
 def table():
-    return _rows(PROMPT) + _rows(ADDED) + _rows(DERIVED) + _rows(DERIVED2) + _rows(BODY)
+    return _rows(PROMPT) + _rows(SEATS) + _rows(ADDED) + _rows(DERIVED) + _rows(DERIVED2) + _rows(BODY)

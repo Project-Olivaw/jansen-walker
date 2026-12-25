@@ -22,8 +22,8 @@
    "pin_spacer 9"
   ],
   "ok": true,
-  "grams": 6.0,
-  "hours": 0.5,
+  "grams": 3.8,
+  "hours": 0.4,
   "warnings": [],
   "pause": []
  },
@@ -104,13 +104,12 @@
    "lower_triangle_L",
    "upper_triangle_L",
    "bar_k_L",
-   "bar_j",
    "bar_f",
    "bar_c"
   ],
   "ok": true,
-  "grams": 23.1,
-  "hours": 1.49,
+  "grams": 20.4,
+  "hours": 1.33,
   "warnings": [],
   "pause": []
  },
@@ -125,8 +124,8 @@
    "hull_keel"
   ],
   "ok": true,
-  "grams": 119.7,
-  "hours": 4.65,
+  "grams": 119.6,
+  "hours": 4.66,
   "warnings": [],
   "pause": []
  },
@@ -189,17 +188,16 @@
    "upper_triangle_L",
    "upper_triangle_R 1",
    "upper_triangle_R 2",
-   "bar_k_L",
-   "bar_k_R 1",
-   "bar_k_R 2",
    "bar_j 1",
    "bar_j 2",
    "bar_j 3",
-   "bar_f 1"
+   "bar_k_L",
+   "bar_k_R 1",
+   "bar_k_R 2"
   ],
   "ok": true,
-  "grams": 58.7,
-  "hours": 3.53,
+  "grams": 56.2,
+  "hours": 3.38,
   "warnings": [],
   "pause": []
  },
@@ -211,6 +209,7 @@
   "swap_mm": 0,
   "swap_to": "",
   "parts": [
+   "bar_f 1",
    "bar_f 2",
    "bar_f 3",
    "bar_c 1",
@@ -218,8 +217,8 @@
    "bar_c 3"
   ],
   "ok": true,
-  "grams": 10.6,
-  "hours": 0.66,
+  "grams": 13.0,
+  "hours": 0.8,
   "warnings": [],
   "pause": []
  },
