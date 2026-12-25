@@ -95,8 +95,10 @@ ice-blue and yellow PLA+ for the hull. The OVONIC 3S packs are in transit. Still
 
 ## Electronics and firmware
 
-No new firmware is needed for version 1. The pins in `hardware/params.toml` match
-`../olivaw-fw/olivaw-board-esp32/src/pins.rs`, so `olivaw-fw` runs unchanged on an ESP32 DevKit V1
+`olivaw-fw` has a build for POTRO: `./scripts/flash.sh potro`, or `potro,twin,uplink` to also send
+telemetry to [olivaw-twin](https://github.com/Project-Olivaw/olivaw-twin) (its `docs/twin.md` has the
+four wires of the IMU). Compiled, never flashed. The pins in `hardware/params.toml` match
+`../olivaw-fw/olivaw-board-esp32/src/pins.rs`, so it runs on an ESP32 DevKit V1
 and `olivaw-pilot` drives it over BLE.
 
 - Front motor on the L298N channel the firmware calls "right" (EN 22, IN 16/17), rear motor on
@@ -104,8 +106,8 @@ and `olivaw-pilot` drives it over BLE.
 - The two motors face opposite ways, so one of them must have its two wires swapped at the
   L298N. Check with the chains off: at a small forward command both axles must turn the same way,
   top moving forward.
-- Drive with both sticks equal. Unequal commands make the motors fight each other through the
-  chains.
+- The `potro` build gives both motors the mean of the two sticks. With the plain car build, keep both
+  sticks equal: unequal commands make the motors fight each other through the chains.
 - Keep the firmware's 55 percent duty cap on a 3S pack; the TT motors are 3 to 6 V parts.
 - Power wiring, the buck, the bulk capacitor and the battery divider are the same as the car:
   see `../P-Olivaw-Second-Brain/Hardware/Power and the 3S pack.md`.
@@ -122,6 +124,9 @@ and `olivaw-pilot` drives it over BLE.
 - Measured motor torque. With the hull the walker is about 902 g and the torque margin 1.385
   (1.52 without it); both rest on a quoted stall figure. See `hardware/cad/CAD_REPORT.md` and the
   stage B note.
+- The torque margin counts only lifting the body. Feet that slide cost more, and in simulation both
+  chains moved one tooth back make that loss about four times smaller, for free. Measure the motor
+  and try both: [`docs/design/2026-12-foot-scrub.md`](docs/design/2026-12-foot-scrub.md).
 - The hull in Fusion: run `hardware/cad/FUSION_PROMPT_HULL.md` so the Fusion model imports it.
 - The optional eye display and buzzer voice: the firmware is in `olivaw-fw` (features `voice` and
   `eyes`) but has not been flashed, heard or seen. The PAM8403 amplifier and the speaker are not
