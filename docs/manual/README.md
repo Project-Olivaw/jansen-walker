@@ -174,11 +174,13 @@ Push the top of the piece (the hole with two flats) onto the TT motor shaft. The
 
 <p align="center"><img src="img/fit-pivot.png" width="640"></p>
 
-**1.** Melt the insert into the piece with the pin, from its flat face, until it is flush. **2.** Turn the piece over. Put the ring piece on the pin with its wide recess down. Add the washer, then the screw from this side, and tighten.
+**1.** Melt the insert into the piece with the pin, from its flat face, until it is flush. **2.** Turn the piece over. Put the ring piece on the pin with its wide recess down. Add the washer, then the screw from this side, and tighten until its head sits on the washer and the washer on the pin.
 
 > The two pieces do not snap together: the pin is 6.0 mm and the hole 6.3 mm, so that the leg turns with little friction. Without the insert the screw has nothing to hold and falls out. Without the washer the ring slips off over the screw's head, which is smaller than the hole.
 
 > **Good:** with the screw tight the ring still turns freely. A little play is normal: the far end of the ring piece moves up and down by up to half a millimetre.
+
+> **Is the screw really down?** Look from the side: no light between the head and the washer, and a slit of about 0.5 mm between the two pieces. If it stops early, the insert has pushed melted plastic into the hole. Take the screw out, turn an M3 x 20 through the insert from the flat face to push the plastic out, and try again.
 
 | If | Then | Change |
 | --- | --- | --- |

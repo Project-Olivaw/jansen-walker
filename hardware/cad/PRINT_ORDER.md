@@ -2,8 +2,8 @@
 
 The ready beds are in [`../print/PRINT.md`](../print/PRINT.md), numbered in the order to print. The order
 is chosen so that each cheap print proves a fit before an expensive print depends on it. This page
-says what to check after each step. Printed so far: an older fit test and the 627 bearing gauge
-([`CAD_REPORT.md`](CAD_REPORT.md), "Bearing seats"). Treat the checks as real.
+says what to check after each step. What has been printed is at the top of
+[`PRINT.md`](../print/PRINT.md). Treat the checks as real.
 
 ## Before printing
 
@@ -24,7 +24,10 @@ says what to check after each step. Printed so far: an older fit test and the 62
   2026: it fits, and the coupler has the same socket.
 - `fit_pivot`: press an insert into the boss coupon from its flat face. Put the eye coupon on with its
   counterbore over the collar, fit an M3 x 8 with a washer and tighten: the eye must still turn
-  freely, without wobble. Otherwise change `pivot_bore` or `pivot_play`.
+  freely, without wobble. Otherwise change `pivot_bore` or `pivot_play`. Tried on 25 December 2026: the
+  insert goes in flush and the eye turns, but a video shows light under the screw's head and a slit of
+  about 0.85 mm (measured in the picture, 0.4 to 0.6 by design). So the wobble is judged only after the
+  screw is all the way down.
 
 Both seat sizes are in [`../params.toml`](../params.toml), `[bearings]`. After a change run `./seats.sh`: it
 renews the keel, the bars and the print files in about five minutes, without Fusion. What to do when a

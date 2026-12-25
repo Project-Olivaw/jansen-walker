@@ -5,7 +5,7 @@
 # chassis.stl and deck.stl are replaced by hull_keel and hull_deck. chain_link.stl is a single spare link.
 
 max_hours = 7
-status = "**Sliced. Printed so far: the motor shaft test, which fits, and both bearing gauges. The bearing seats were changed after them, on 25 December 2026; the parts below have not been printed.**"
+status = "**Sliced. Printed on 25 December 2026: the motor shaft test (fits), both bearing gauges, the pivot test (the insert goes in, the ring turns; its screw still has to go all the way down), the first bar j and bed 06. Not reported yet: a 623ZZ in the first bar j. Everything else has not been printed.**"
 
 [steps]
 "1 fit tests" = """Try these on the real parts before you print anything else. Print one more file with them: [orange-pla/first-bar-j.3mf](orange-pla/first-bar-j.3mf), one bar j alone, 11 minutes, 3 g. It is a part of the robot and the test of the small bearing's seat.
@@ -59,7 +59,7 @@ spool = "orange PLA+"
 use = "fit"
 step = "1 fit tests"
 infill = "40%"
-note = "two coupons, in the plastic of the legs. With an insert, an M3 x 8 and a washer the eye must turn freely, without wobble; otherwise change `pivot_bore` or `pivot_play` in the CAD."
+note = "two coupons, in the plastic of the legs. With an insert, an M3 x 8 and a washer the eye must turn freely, without wobble; otherwise change `pivot_bore` or `pivot_play` in the CAD. The screw is down when no light shows between its head and the washer; the slit between the two pieces is then about 0.5 mm."
 
 [[part]]
 stl = "cad/stl/2-drive/crank.stl"
@@ -198,7 +198,7 @@ spool = "orange PLA+"
 use = "fit"
 step = "4 rest of the drive and legs"
 infill = "40%"
-note = "the fourth one is `first-bar-j.3mf`: print that one first, it is the test of the 623ZZ seat."
+note = "three here and `first-bar-j.3mf` make the four that the robot needs. Print that one first, it is the test of the 623ZZ seat."
 
 [[part]]
 stl = "cad/stl/4-legs/bar_c.stl"

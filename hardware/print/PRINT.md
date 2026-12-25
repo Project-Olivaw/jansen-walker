@@ -1,6 +1,6 @@
 # Print it
 
-**Sliced. Printed so far: the motor shaft test, which fits, and both bearing gauges. The bearing seats were changed after them, on 25 December 2026; the parts below have not been printed.**
+**Sliced. Printed on 25 December 2026: the motor shaft test (fits), both bearing gauges, the pivot test (the insert goes in, the ring turns; its screw still has to go all the way down), the first bar j and bed 06. Not reported yet: a 623ZZ in the first bar j. Everything else has not been printed.**
 
 Open a file in [OrcaSlicer](https://github.com/SoftFever/OrcaSlicer), slice, upload, print. The settings are inside, for a Creality Ender-3 V3 KE with a 0.4 mm nozzle; with another printer, pick yours after opening. Print in the order of the numbers, and never scale a part. Grams and times are the slicer's, supports included.
 
@@ -105,13 +105,13 @@ Skip this step if you do not fit the speaker.
 - `fit_bearing`: the front left bearing corner cut out of the keel, with the keel's plastic, settings and layers. Only the 627ZZ goes in here; the 623ZZ is tried on the first bar j, in the plastic of the legs.
 - `pin_spacer`: all twelve rings for the crank pins, not a test. They print here because this layer height comes closest to their 0.5 mm. Keep them: the first leg needs three.
 - `fit_shaft`: the TT motor's shaft must push into the top socket without play; otherwise change `fit` in the CAD.
-- `fit_pivot`: two coupons, in the plastic of the legs. With an insert, an M3 x 8 and a washer the eye must turn freely, without wobble; otherwise change `pivot_bore` or `pivot_play` in the CAD.
+- `fit_pivot`: two coupons, in the plastic of the legs. With an insert, an M3 x 8 and a washer the eye must turn freely, without wobble; otherwise change `pivot_bore` or `pivot_play` in the CAD. The screw is down when no light shows between its head and the washer; the slit between the two pieces is then about 0.5 mm.
 - `coupler`: the only part with supports. Take all of it off under the sprocket ring, or the chain rubs, and pick it out of the key socket in the end that lay on the bed before you press the insert.
 - `bar_k_L`: `_L` parts build the front left and rear right legs, `_R` parts the front right and rear left.
 - `foot_pad`: tall and narrow, so it has a brim: trim it off.
 - `hull_keel`: replaces the older `chassis.stl`: do not print that one. Its four 627ZZ seats have the measured size.
 - `chain_link_plate_x26`: 26 links, one chain. Join them with 10 mm lengths of 1.75 mm filament and try this chain on two couplers before you print the second.
-- `bar_j`: the fourth one is `first-bar-j.3mf`: print that one first, it is the test of the 623ZZ seat.
+- `bar_j`: three here and `first-bar-j.3mf` make the four that the robot needs. Print that one first, it is the test of the 623ZZ seat.
 - `hull_deck`: replaces the older `deck.stl`: do not print that one.
 - `hull_name_plate`: the raised letters are the orange layers above 1.6 mm.
 - `hull_caps`: one file with all four caps.

@@ -15,12 +15,12 @@ gearmotors and two printed chains, reverse engineered from the clips in `../insp
 ![POTRO with its Vanguard hull, as it will be printed: white armour, black spine and keel, orange legs](docs/design/img/hull-hero.png)
 
 Part of [Project Olivaw](https://github.com/Project-Olivaw) ([brand](https://github.com/Project-Olivaw/.github/blob/main/brand/README.md)).
-**Status: modelled, not printed.** The Fusion model, print-ready STL and STEP files and the CAD
+**Status: being printed, not assembled.** The Fusion model, print-ready STL and STEP files and the CAD
 report are in [`hardware/cad/`](hardware/cad/). The body is the **Vanguard hull** (stage B of the
 redesign: E Vanguard's armour with D Hauler's open spine), modelled in CadQuery in
 [`hardware/cad/hull/`](hardware/cad/hull/) and checked against the legs, the chains and the motor
 torque ([`docs/design/2026-12-stage-b-vanguard.md`](docs/design/2026-12-stage-b-vanguard.md)).
-Nothing has been printed or run. The linkage geometry is checked by the script in `sim/` and again
+The fit tests and the first leg are printed (25 December 2026); nothing has walked. The linkage geometry is checked by the script in `sim/` and again
 in the CAD; every dimension of a bought part is still a typical value marked `[measure]`.
 
 ## Building one
@@ -33,7 +33,7 @@ and the first run.
 
 The beds are ready: open a file from [`hardware/print/PRINT.md`](hardware/print/PRINT.md) in OrcaSlicer, slice,
 upload, print. The settings are inside and the numbers are the order. What to check between the
-steps is in [`PRINT_ORDER.md`](hardware/cad/PRINT_ORDER.md). Sliced only: nothing has been printed yet.
+steps is in [`PRINT_ORDER.md`](hardware/cad/PRINT_ORDER.md). What has been printed so far is at the top of `PRINT.md`.
 
 <p align="center"><a href="docs/manual/README.md"><img src="docs/manual/img/map.png" width="520" alt="The seven builds of the assembly manual"></a></p>
 
@@ -120,9 +120,9 @@ and `olivaw-pilot` drives it over BLE.
 
 ## Not done yet
 
-- The prints. Only fit tests have been printed (25 December 2026): a real 627ZZ fits a 22.25 mm seat in black
+- The prints. The fit tests and the orange parts of the first leg are printed (25 December 2026): a real 627ZZ fits a 22.25 mm seat in black
   PETG, a real 623ZZ is tight at 10.25 and loose at 10.40 in orange PLA+, so its seat is 10.30, and the motor's
-  shaft fits its socket.
+  shaft fits its socket. The first pivot turns; its play is judged once the screw is all the way down.
 - Measured motor torque. With the hull the walker is about 902 g and the torque margin 1.385
   (1.52 without it); both rest on a quoted stall figure. See `hardware/cad/CAD_REPORT.md` and the
   stage B note.

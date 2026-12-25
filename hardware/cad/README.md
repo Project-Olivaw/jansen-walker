@@ -3,7 +3,7 @@
 Everything here was generated in Autodesk Fusion by the scripts in [`fusion/`](fusion/) from
 [`FUSION_PROMPT.md`](FUSION_PROMPT.md). Checks, masses and the list of changes from the prompt are
 in [`CAD_REPORT.md`](CAD_REPORT.md); [`checks.txt`](checks.txt) is the raw output of the last check
-run. Printed so far: an older fit test and the 627 bearing gauge; the robot's parts have not been.
+run. What has been printed is at the top of [`PRINT.md`](../print/PRINT.md).
 
 **The body is now the Vanguard hull** (CadQuery, [`hull/`](hull/)): `hull_keel` and `hull_deck`
 replace the Fusion `chassis` and `deck` (listed in [`hull/replaces.txt`](hull/replaces.txt)), and
