@@ -151,7 +151,7 @@ Push the 627ZZ into the upright piece, a corner of the keel, and the 623ZZ into 
 
 Then run `hardware/cad/seats.sh`: it renews the keel, the bars and the print files.
 
-> The big seat, 22.25 mm in the model, was measured on a print: 22.10 did not go in. A hole that prints on its side is cut into steps by the layers and loses about one layer height, so it needs that much more. The small seat, 10.15 mm, prints flat and has no steps; its size is an estimate that nobody has tried yet. To get the big bearing back out, push it from behind through the small hole.
+> The big seat, 22.25 mm in the model, was measured on a print: 22.10 did not go in. A hole that prints on its side is cut into steps by the layers and loses about one layer height, so it needs that much more. The small seat, 10.30 mm, prints flat. On a print 10.10 did not go in, 10.25 was tight and 10.40 loose; 10.30 lies between them. To get the big bearing back out, push it from behind through the small hole.
 
 ### T2  Motor shaft socket  (`fit_shaft`, PETG)
 

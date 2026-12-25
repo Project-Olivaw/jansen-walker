@@ -133,7 +133,7 @@ any other feature. That is why `fit_bearing` prints its 627ZZ seat upright.
 | Seat | In | Hole in the model | Bearing | Basis |
 | --- | --- | --- | --- | --- |
 | 627ZZ, four | keel, black PETG, hole on its side, 0.28 mm layers | **22.25 mm** (was 21.95) | 22.00 | **Measured** on a print |
-| 623ZZ, eight | bars j and k, orange PLA+, hole flat on the bed, 0.20 mm layers | **10.15 mm** (was 9.95) | 10.00 | **Estimated, not tested.** The first bar j is the test |
+| 623ZZ, eight | bars j and k, orange PLA+, hole flat on the bed, 0.20 mm layers | **10.30 mm** (was 9.95) | 10.00 | **Between two measured sizes**, not printed itself. The first bar j shows it |
 
 Lead-in chamfers: 0.5 mm at the mouth of a 627ZZ seat, 0.3 mm on both faces of a bar. The bar is as thick as the
 bearing (4 mm), and 0.3 leaves 3.4 mm of seat to hold it. At 22.25 mm the wall round a 627ZZ seat is 3.9 mm
@@ -152,9 +152,21 @@ pushed a real 627ZZ into each:
 **Why a hole on its side needs more.** The slicer cuts it into steps. At the top and the bottom each step reaches up to
 half a layer into the hole, on both sides, so the hole loses about one layer height of diameter: 0.28 mm here. The
 middle column is worked out from the layers of the sliced gauge; the keel's seats, 21 mm above the bed, come out the
-same (21.97 mm). A hole that prints flat has no such steps. That is why the 623ZZ does not get the same +0.25: it
-gets +0.15, for the bead that bulges into a small hole, and the `fit` preset adds another 0.05 when it slices. That
-part is reasoning. The one print we have says only that 9.95 mm, flat, in black PETG at 0.28 mm, was too tight.
+same (21.97 mm). A hole that prints flat has no such steps. From that we
+reasoned that the 623ZZ needs less than +0.25 and gave it +0.15, 10.15 mm. **The gauge says that was too little.**
+
+**How the 623ZZ was measured.** The same gauge with three flat seats, printed with the plastic and settings of the leg
+bars (orange PLA+, Olivaw Fit 0.20 mm, which adds 0.05 mm to a hole when it slices). The owner pushed a real 623ZZ into
+each:
+
+| Hole in the model | Result |
+| --- | --- |
+| 10.10 mm (1 dot) | does not go in |
+| 10.25 mm (2 dots) | goes in, but tight |
+| 10.40 mm (3 dots) | good, but loose |
+
+So a small flat hole also loses about 0.2 mm, not to layer steps but to the bead on its tight curve. 10.30 mm is chosen
+between the last two, nearer the tight one: a loose bearing is held by a drop of glue, a tight one costs a new part.
 
 **The 3-dot seat.** The step loss makes a defect at the rim the more likely reason for its hard start, because that hole
 has 0.12 mm of room even with the steps. In the sliced file the seam of that ring runs up its back rim for 60 layers;

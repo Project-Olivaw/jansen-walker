@@ -13,7 +13,8 @@ beds are in [`../print/`](../print/PRINT.md). The Fusion `chassis.stl` and `deck
 `stl/1-body/`: do not print them.
 
 **The bearing seats are cut without Fusion.** Their two diameters are in [`../params.toml`](../params.toml),
-`[bearings]`: `axle_seat_mm` (627ZZ, measured on a print) and `crank_pin_seat_mm` (623ZZ, estimated, not tested).
+`[bearings]`: `axle_seat_mm` (627ZZ, measured on a print) and `crank_pin_seat_mm` (623ZZ, chosen between two
+sizes tried on a print).
 `./seats.sh` cuts them in `chassis`, bar j and bar k, renews the keel and writes the print files.
 
 ![Walker, left side](renders/walker-side-left.png)

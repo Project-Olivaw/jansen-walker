@@ -1,6 +1,6 @@
 # Print it
 
-**Sliced. Printed so far: an older fit test and the 627 bearing gauge. The bearing seats were changed after them, on 25 December 2026; the parts below have not been printed.**
+**Sliced. Printed so far: the motor shaft test, which fits, and both bearing gauges. The bearing seats were changed after them, on 25 December 2026; the parts below have not been printed.**
 
 Open a file in [OrcaSlicer](https://github.com/SoftFever/OrcaSlicer), slice, upload, print. The settings are inside, for a Creality Ender-3 V3 KE with a 0.4 mm nozzle; with another printer, pick yours after opening. Print in the order of the numbers, and never scale a part. Grams and times are the slicer's, supports included.
 
@@ -21,7 +21,7 @@ Try these on the real parts before you print anything else. Print one more file 
 
 **627ZZ, in `fit_bearing` (black PETG, a corner of the keel).** The seat is 22.25 mm in the model. Measured on 25 December 2026 on the gauge: 22.10 does not go in, 22.25 fits. Push the bearing in from the open side, thumb on the outer ring.
 
-**623ZZ, in the first bar j (orange PLA+).** The seat is 10.15 mm in the model: estimated, not tested. Push the bearing in from either side, thumb on the outer ring, before you print the other bars.
+**623ZZ, in the first bar j (orange PLA+).** The seat is 10.30 mm in the model. Measured on 25 December 2026 on the gauge: 10.10 does not go in, 10.25 goes in but tight, 10.40 is good but loose. 10.30 lies between them and has not been printed itself, so push a bearing into this bar, from either side, thumb on the outer ring, before you print the other bars.
 
 | The bearing | Then |
 | --- | --- |
@@ -31,7 +31,7 @@ Try these on the real parts before you print anything else. Print one more file 
 
 The numbers are `axle_seat_mm` (627ZZ) and `crank_pin_seat_mm` (623ZZ) in [`../params.toml`](../params.toml), and only there. `../cad/seats.sh` then renews the parts and all files here in about five minutes.
 
-If you prefer the exact answer to an estimate, [orange-pla/bearing-gauge-623.3mf](orange-pla/bearing-gauge-623.3mf) has the seats 10.10, 10.25 and 10.40 in one piece: 10 minutes, 2.5 g.
+With another printer or another plastic, print the gauge first: [orange-pla/bearing-gauge-623.3mf](orange-pla/bearing-gauge-623.3mf) has the seats 10.10, 10.25 and 10.40 in one piece, 10 minutes, 2.5 g.
 
 | File | Parts | Preset | Plastic | Time |
 | --- | --- | --- | --- | --- |

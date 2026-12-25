@@ -120,8 +120,9 @@ and `olivaw-pilot` drives it over BLE.
 
 ## Not done yet
 
-- The prints. Only fit tests have been printed: a real 627ZZ fits a 22.25 mm seat in black PETG
-  (25 December 2026). The 623ZZ seat is estimated from it.
+- The prints. Only fit tests have been printed (25 December 2026): a real 627ZZ fits a 22.25 mm seat in black
+  PETG, a real 623ZZ is tight at 10.25 and loose at 10.40 in orange PLA+, so its seat is 10.30, and the motor's
+  shaft fits its socket.
 - Measured motor torque. With the hull the walker is about 902 g and the torque margin 1.385
   (1.52 without it); both rest on a quoted stall figure. See `hardware/cad/CAD_REPORT.md` and the
   stage B note.

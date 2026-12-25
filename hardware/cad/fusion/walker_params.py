@@ -273,7 +273,7 @@ def _seat(key):
 
 SEATS = """
 brg_seat | %s mm | mm | 627ZZ seat diameter, measured on a print (hardware/params.toml, axle_seat_mm)
-pin_brg_seat | %s mm | mm | 623ZZ seat diameter, estimated, not tested (hardware/params.toml, crank_pin_seat_mm)
+pin_brg_seat | %s mm | mm | 623ZZ seat diameter, between two sizes tried on a print (hardware/params.toml, crank_pin_seat_mm)
 """ % (_seat("axle_seat_mm"), _seat("crank_pin_seat_mm"))
 
 

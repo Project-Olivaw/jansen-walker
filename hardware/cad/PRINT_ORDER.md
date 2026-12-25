@@ -17,9 +17,11 @@ says what to check after each step. Printed so far: an older fit test and the 62
 
 - `fit_bearing`: a 627ZZ goes into this corner of the keel by hand, firmly, and stays. Otherwise change
   `axle_seat_mm`.
-- `first-bar-j.3mf`, one bar j alone: the same with a 623ZZ. Its seat size is an estimate, so print no
-  other bar j or bar k before this one is right. Otherwise change `crank_pin_seat_mm`.
-- `fit_shaft`: the TT shaft pushes into the top socket without play. Otherwise change `fit`.
+- `first-bar-j.3mf`, one bar j alone: the same with a 623ZZ. Its seat, 10.30 mm, lies between two
+  sizes that were tried on the gauge and has not been printed itself, so print no other bar j or bar k before this
+  one is right. Otherwise change `crank_pin_seat_mm`.
+- `fit_shaft`: the TT shaft pushes into the top socket without play. Otherwise change `fit`. Done on 25 December
+  2026: it fits, and the coupler has the same socket.
 - `fit_pivot`: press an insert into the boss coupon from its flat face. Put the eye coupon on with its
   counterbore over the collar, fit an M3 x 8 with a washer and tighten: the eye must still turn
   freely, without wobble. Otherwise change `pivot_bore` or `pivot_play`.

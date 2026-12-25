@@ -6,7 +6,8 @@ The dots next to a seat are its number. Seats go right through, so a bearing can
 Push it in from the side with the dots: that side has the lead-in.
 
 Result, 25 December 2026, a real 627ZZ: 22.10 does not go in, 22.25 fits, 22.40 starts very hard and then fits.
-gauge_623 has not been printed. What follows from it: ../CAD_REPORT.md, "Bearing seats".
+A real 623ZZ, the same day: 10.10 does not go in, 10.25 goes in but tight, 10.40 is good but loose.
+What follows from both: ../CAD_REPORT.md, "Bearing seats".
 Run: uv run --python 3.12 --with cadquery python gauge.py
 """
 from pathlib import Path
@@ -14,7 +15,7 @@ from pathlib import Path
 import cadquery as cq
 
 SIZES_627 = (22.1, 22.25, 22.4)     # hole in the model, mm; the robot has 22.25 since the result
-SIZES_623 = (10.1, 10.25, 10.4)             # the robot has 10.15, an estimate
+SIZES_623 = (10.1, 10.25, 10.4)             # the robot has 10.30, between the last two
 HERE = Path(__file__).parent
 
 
