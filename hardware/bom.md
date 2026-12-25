@@ -40,7 +40,7 @@ flashed or heard.
 | Part | Qty | Used for | Notes |
 | --- | --- | --- | --- |
 | OVONIC 3S LiPo 2200 mAh 95C, XT60 | 1 of 2 | power | LiHV, 3.8 V a cell nominal: charge it as LiHV. Until it arrives the car's 3S 3300 mAh pack works, but it is heavier |
-| ELEGOO Rapid PETG white, 2 kg x 2 | | not needed by the walker any more | the Vanguard hull prints the structure (keel, deck, tray) in black PETG and the armour in white PLA+ |
+| ELEGOO Rapid PETG white, 2 kg x 2 | | not needed by the walker any more | delivered 24 December 2026; the Vanguard hull prints the structure (keel, deck, tray) in black PETG and the armour in white PLA+ |
 
 Count the kit before printing: the bearing assortment is 68 pieces across six sizes, so there
 should be around ten of each. Four 627ZZ and eight 623ZZ are needed. The 693ZZ, 624ZZ, 685ZZ and
