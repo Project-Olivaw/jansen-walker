@@ -115,14 +115,19 @@ BLOCKS = [
     ("table", ["If", "Then", "Change"], [
         ["it rocks or twists on the shaft", "too loose", "`fit` from 0.15 to 0.10"],
         ["it will not go on by hand", "too tight", "`fit` from 0.15 to 0.20"]]),
-    ("step", "T3", "A leg pivot", "`fit_pivot`, PLA, two pieces", [(1, "insert"), (1, "washer"), (1, "M3x8")], "fit-pivot-2",
-     "Melt the insert into the piece with the pin, from its flat face, until it is flush. Put the ring piece on the "
-     "pin with its wide recess down. Add the washer and the screw and tighten.", 6.0),
-    ("good", "**Good:** with the screw tight the ring still turns freely, and it does not rock from side to side."),
+    ("step", "T3", "A leg pivot", "`fit_pivot`, PLA, two pieces", [(1, "insert"), (1, "washer"), (1, "M3x8")], "fit-pivot",
+     "**1.** Melt the insert into the piece with the pin, from its flat face, until it is flush. **2.** Turn the piece "
+     "over. Put the ring piece on the pin with its wide recess down. Add the washer, then the screw from this side, and "
+     "tighten.", 6.0),
+    ("note", "The two pieces do not snap together: the pin is 6.0 mm and the hole 6.3 mm, so that the leg turns with "
+             "little friction. Without the insert the screw has nothing to hold and falls out. Without the washer the ring "
+             "slips off over the screw's head, which is smaller than the hole."),
+    ("good", "**Good:** with the screw tight the ring still turns freely. A little play is normal: the far end of the "
+             "ring piece moves up and down by up to half a millimetre."),
     ("table", ["If", "Then", "Change"], [
         ["the ring locks when you tighten the screw", "pin too short", "`pivot_play` from 0.2 to 0.3"],
         ["the ring is stiff even without the screw", "hole too small", "`pivot_bore` from 6.3 to 6.4"],
-        ["the ring rocks or rattles", "hole too big", "`pivot_bore` from 6.3 to 6.2"]]),
+        ["the ring rocks more than that, with the screw tight", "hole too big", "`pivot_bore` from 6.3 to 6.2"]]),
     ("note", "After changing `fit`, `pivot_play` or `pivot_bore`: rebuild and re-export "
              "([`hardware/cad/README.md`](../../hardware/cad/README.md)). Reprint only the test piece that failed."),
 

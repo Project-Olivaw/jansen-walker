@@ -5,7 +5,24 @@ import shutil
 import numpy as np
 import pyvista as pv
 import hardware as hw
+from PIL import Image, ImageDraw, ImageFont
 from scene import shot
+
+
+
+def beside(names, out):
+    """Pictures of one step next to each other, numbered in the order of the work."""
+    pics = [Image.open(n).convert("RGB") for n in names]
+    gap, top = 60, 60
+    sheet = Image.new("RGB", (sum(p.width for p in pics) + gap * (len(pics) - 1), max(p.height for p in pics) + top), "white")
+    draw, x = ImageDraw.Draw(sheet), 0
+    for i, p in enumerate(pics, 1):
+        sheet.paste(p, (x, top + (sheet.height - top - p.height) // 2))
+        draw.ellipse((x + 4, 4, x + 52, 52), fill=(30, 30, 30))
+        draw.text((x + 28, 28), str(i), fill="white", font=ImageFont.load_default(34), anchor="mm")
+        x += p.width + gap
+    sheet.save(out)
+
 
 BENCH = [[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]]     # left side lying down, outer face up
 BENCH_IN = [[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1]]  # left side, inner face up
@@ -103,6 +120,7 @@ def render(P, out, root):
     shot(F, o("fit-pivot-2"), old="bar_fitp", view=v, size=(800, 700),
          new=[("upper_triangle_fitp", (0, 0, 12)), ("wsh8_fitp", (0, 0, 22)), ("scr8_fitp", (0, 0, 34))],
          labels=[("counterbore down", (8, 0, 17), (130, -10))])
+    beside([o("fit-pivot-1"), o("fit-pivot-2")], o("fit-pivot"))
     # inserts
     for n, pat in (("j", "bar_j_1 ins_C_1"), ("f", "bar_f_1 ins_D_1 ins_F_1"), ("k", "bar_k_L_1 ins_E_1")):
         bar, ins = pat.split(" ", 1)

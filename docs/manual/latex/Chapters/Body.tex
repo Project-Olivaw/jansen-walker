@@ -143,16 +143,18 @@ it will not go on by hand & too tight & \code{fit} from 0.15 to 0.20 \\
 
 \buildstep{T3}{A leg pivot}{\code{fit\_\allowbreak pivot}, PLA, two pieces}{\need{1}{\insertpic}{M3 insert}
 \need{1}{\washerpic}{M3 washer}
-\need{1}{\screwpic{8}{Scr8}}{M3\,×\,8}}{fit-pivot-2}{Melt the insert into the piece with the pin, from its flat face, until it is flush. Put the ring piece on the pin with its wide recess down. Add the washer and the screw and tighten.}{6.0cm}
+\need{1}{\screwpic{8}{Scr8}}{M3\,×\,8}}{fit-pivot}{\textbf{1.} Melt the insert into the piece with the pin, from its flat face, until it is flush. \textbf{2.} Turn the piece over. Put the ring piece on the pin with its wide recess down. Add the washer, then the screw from this side, and tighten.}{6.0cm}
 
-\begin{goodbox}\textbf{Good:} with the screw tight the ring still turns freely, and it does not rock from side to side.\end{goodbox}
+\begin{nota}The two pieces do not snap together: the pin is 6.0 mm and the hole 6.3 mm, so that the leg turns with little friction. Without the insert the screw has nothing to hold and falls out. Without the washer the ring slips off over the screw's head, which is smaller than the hole.\end{nota}
+
+\begin{goodbox}\textbf{Good:} with the screw tight the ring still turns freely. A little play is normal: the far end of the ring piece moves up and down by up to half a millimetre.\end{goodbox}
 
 {\small\zebra\begin{tabularx}{\linewidth}{@{}YYY@{}}
 \toprule
 \thd{If} & \thd{Then} & \thd{Change} \\ \midrule
 the ring locks when you tighten the screw & pin too short & \code{pivot\_\allowbreak play} from 0.2 to 0.3 \\
 the ring is stiff even without the screw & hole too small & \code{pivot\_\allowbreak bore} from 6.3 to 6.4 \\
-the ring rocks or rattles & hole too big & \code{pivot\_\allowbreak bore} from 6.3 to 6.2 \\
+the ring rocks more than that, with the screw tight & hole too big & \code{pivot\_\allowbreak bore} from 6.3 to 6.2 \\
 \bottomrule
 \end{tabularx}}
 
