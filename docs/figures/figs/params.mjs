@@ -28,6 +28,7 @@ export default {
    "rear_left_deg": 0.0,
    "rear_right_deg": 180.0,
    "rear_legs_mirrored": true,
+   "rear_chain_teeth_back": 1,
    "assembly_crank_deg": 0.0
   },
   "layers": {
@@ -66,7 +67,8 @@ export default {
    "crank_pin_bore_mm": 3.0,
    "crank_pin_od_mm": 10.0,
    "crank_pin_width_mm": 4.0,
-   "press_fit_undersize_mm": 0.05
+   "axle_seat_mm": 22.25,
+   "crank_pin_seat_mm": 10.15
   },
   "motor": {
    "model": "TT 1:48 dual shaft",
@@ -260,7 +262,6 @@ export default {
   "post_insert_bore": 8.0,
   "post_neck_dia": 8.0,
   "post_pad_thk": 6.0,
-  "press": 0.05,
   "rail_cap_w": 7.0,
   "rail_h": 1.3,
   "rail_stem_w": 4.0,

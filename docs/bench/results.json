@@ -1,0 +1,11 @@
+{
+  "stall": { "date": null, "lever_mm": 50, "volts": 6.0, "front_g": null, "rear_g": null },
+  "walk": {
+    "date": null,
+    "floor": null,
+    "robot_g": null,
+    "one_tooth_back": { "battery_v": null, "runs": [], "tilt_deg": null, "stops": null },
+    "in_step": { "battery_v": null, "runs": [], "tilt_deg": null, "stops": null },
+    "one_tooth_back_again": { "battery_v": null, "runs": [], "tilt_deg": null, "stops": null }
+  }
+}

@@ -80,6 +80,8 @@ def emit(b):
         return "\\section{%s}\n" % esc(b[1]), "## %s\n" % b[1]
     if k == "p":
         return tex(b[1]) + "\n", b[1] + "\n"
+    if k == "page":                       # the PDF starts a new page here; the Markdown has no pages
+        return "\\clearpage\n", ""
     if k == "img":
         return "\\begin{center}\\includegraphics[width=%.2f\\linewidth]{%s}\\end{center}\n" % (b[2], b[1]), \
                '<p align="center"><img src="img/%s.png" width="%d%%"></p>\n' % (b[1], int(b[2] * 100))

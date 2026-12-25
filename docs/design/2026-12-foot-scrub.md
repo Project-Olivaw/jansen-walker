@@ -1,52 +1,68 @@
 # POTRO: feet that scrub, and one tooth of chain
 
-**Everything on this page is simulated or calculated. Nothing is measured yet.** It comes from
-[olivaw-twin](https://github.com/Project-Olivaw/olivaw-twin), where the whole linkage walks in a
-physics engine. Two things to do on the bench decide if it is right; they are at the end.
+**Decision, 25 December 2026: both chains go on one tooth back.** It costs nothing and nothing has to be
+printed again. `hardware/params.toml` has it (`rear_chain_teeth_back = 1`), the manual builds it that way
+(steps A3 and B6), and the simulation uses it.
+
+**Everything on this page is calculated or simulated. Nothing is measured yet.** The test that decides if it
+is right is in [`docs/bench`](../bench/README.md), and the video has a place for its numbers.
 
 ## What the torque margin leaves out
 
-`sim/report.py` gives a margin of 1.385. It counts one load: lifting the robot's weight 5.3 mm per
-radian of crank. That load gives its energy back on the way down, so over a full turn it costs
-nothing.
+`sim/report.py` gives a margin of 1.385 with the hull. It counts one load: lifting the robot.
 
-Feet on the floor at the same time do not move back at the same speed. The hull can only follow one
-of them, so the others slide under load, and that energy is lost. Over a full turn, with a 902 g
-robot on a floor with friction 0.7:
+Feet on the floor at the same time do not move back at the same speed. The hull can only follow one of
+them, so the others slide under load, and that energy is lost. The robot also rocks from one set of feet to
+the next, and that lifts it more than the leg's path alone says. `python3 sim/scrub.py`, 902 g with the hull,
+friction 0.7:
 
-| Chains | Lost to sliding, geometry only | Torque a perfect motor needs, full physics |
+| Chains | Lost to sliding, mean | The hardest moment of a turn | Two motors at stall, over that need |
+| --- | --- | --- | --- |
+| one tooth forward (+36 degrees) | 62 mNm | 134 mNm | 0.5 |
+| in step, as first drawn | 36 mNm | 110 mNm | **0.6** |
+| **one tooth back (-36 degrees)** | **9 mNm** | **31 mNm** | **2.1** |
+| two teeth back (-72 degrees) | 13 mNm | 56 mNm | 1.2 |
+
+The last column uses the quoted 0.078 Nm per motor, the 55 percent duty cap and half lost in the drivetrain,
+as `sim/report.py` does. **Under 1 it gets stuck once every turn**, unless it has enough speed to swing past.
+In step the hull also rocks about 8 degrees each way; one tooth back, about 1.
+
+Checked by a second way that shares nothing with it, the full physics of
+[olivaw-twin](https://github.com/Project-Olivaw/olivaw-twin), turned slowly:
+
+| | In step | One tooth back |
 | --- | --- | --- |
-| one tooth forward (+36 degrees) | 62 mNm | 59 mNm |
-| as drawn | 37 mNm | 43 mNm |
-| **one tooth back (-36 degrees)** | **8 mNm** | **12 mNm** |
-| two teeth back (-72 degrees) | 12 mNm | 15 mNm |
+| mean torque | 45 mNm | 12 mNm |
+| hardest moment, over 10 degrees | 155 mNm | 32 mNm |
 
-Mean torque on both axles together, turned slowly. The two columns are independent: the first has no
-simulator in it. olivaw-twin checks them against each other in `core/tests/test_potro_scrub.py`.
-
-For comparison, two motors at the quoted 0.078 Nm, with the 55 percent duty cap and half lost in the
-drivetrain, give about 65 mNm at stall.
+Those are for one turn in six seconds, after the first turn. At half that speed they fall to 42 and 8 mNm on
+average, 133 and 28 at the hardest moment: the slower it turns, the closer it comes to the table above, which has
+no speed in it.
 
 ## One tooth back
 
-The sprockets have 10 teeth, so one tooth is 36 degrees. Nothing has to be printed again. Walking
-forward, the tops of the cranks move to the front. "One tooth back" means the rear axle runs 36
-degrees behind the front one:
+The sprockets have 10 teeth, so one tooth is 36 degrees. When the robot walks forward the tops of the
+cranks move to the front, and the rear axle runs 36 degrees behind the front one. On the bench there is a
+rule that cannot go wrong, whichever way round the drive unit lies:
 
-1. Close both chains as in the manual and turn the cranks by hand.
-2. Lift both chains off the rear sprockets.
-3. Turn the rear axle 36 degrees against the walking direction. Both rear cranks move together.
-4. Put both chains back. Left and right must have moved the same tooth.
+> One motor's dots up. The other motor's dots one tooth **outwards**.
 
-Each leg stays inside its own space whatever the phase, so nothing new can collide.
+- It works the same walking backward.
+- One tooth inwards is the worst case of the table. The side view in step B6 shows which one you have.
+- Front and rear legs on one side never come closer than 46 mm, whatever the tooth (`sim/test_scrub.py`).
+- The diagonal legs no longer step at exactly the same moment. That is the point: the next pair is already
+  down when the first one lets go.
 
 ## Will it walk?
 
-The motor, the losses and the floor are not measured, so 80 robots that could all be the real one
-were simulated for each case. "Walks" means at least 150 mm in 5 s. These are shares of the
-possibilities, not promises.
+With the middle value of every number, the simulated robot goes **0.14 m in 8 s in step and 1.03 m one tooth
+back**, at full stick on a flat floor.
 
-| Motors | As drawn | One tooth back |
+But the motor, the losses and the floor are not measured, and the ranges are wide: a stall torque from 0.03 to
+0.12 Nm, for example. So 80 robots that could all be the real one were simulated for each case. "Walks"
+means at least 150 mm in 5 s. These are shares of the possibilities, not promises.
+
+| Motors | In step | One tooth back |
 | --- | --- | --- |
 | yellow TT, 1:48 | 22 % | 34 % |
 | yellow TT, 1:120 (same body, slower, stronger) | 62 % | 75 % |
@@ -66,7 +82,5 @@ on the motor shaft against a kitchen scale, 6 V on the motor, one second at a ti
 
 ## On the bench
 
-1. **Before buying anything: the lever and the scale.** Both motors. Write the grams in
-   `hardware/params.toml`.
-2. **With the legs on: as drawn, then one tooth back.** Same floor, same battery. Record both with
-   `twin record`. If the second is not clearly better, this page is wrong and should say so.
+[`docs/bench`](../bench/README.md): the lever and the scale before anything is built, then one tooth back
+against in step, on the same floor.

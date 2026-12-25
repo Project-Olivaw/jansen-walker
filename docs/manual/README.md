@@ -46,7 +46,7 @@ Each leg is a Jansen linkage: one crank turning a full circle moves the foot alo
 
 <p align="center"><img src="img/fig-linkage.png" width="70%"></p>
 
-The two motors are tied together. Each one turns an axle, and a printed chain on each side links the front axle to the rear one, so all four cranks turn as one. On each axle the left and right cranks point opposite ways; front and rear cranks on the same side point the same way. That puts diagonal legs in step: the robot trots.
+The two motors are tied together. Each one turns an axle, and a printed chain on each side links the front axle to the rear one, so all four cranks turn as one. On each axle the left and right cranks point opposite ways; the rear cranks run one tooth of the sprocket behind the front ones. Diagonal legs step almost together: the robot trots, and its feet slide less than with the axles exactly in step.
 
 <p align="center"><img src="img/fig-drivetrain.png" width="70%"></p>
 
@@ -132,24 +132,26 @@ Tools: 2 mm hex key, soldering iron for the inserts and the wiring, multimeter (
 
 ## Fit tests
 
-Three small prints that tell you if your printer makes holes the right size, before you print 128 pieces that depend on them. Nothing else gets built onto them: test, write down the result, keep them.
+Three small prints and one bar j tell you if your printer makes holes the right size, before you print the pieces that depend on them. The test pieces are not built into the robot: test, write down the result, keep them. The bar j is a real part.
 
-### T1  Bearing seats  (`fit_bearing`, PETG)
+### T1  Bearing seats  (`fit_bearing`, PETG, and the first bar j, PLA)
 
-**You need:** 1 x 627ZZ, 1 x 623ZZ
+**You need:** 1 x 627ZZ, 1 x 623ZZ, 1 x bar j
 
 <p align="center"><img src="img/fit-bearing.png" width="640"></p>
 
-Push the 627ZZ into the upright square and the 623ZZ into the flat ring. Use your thumb, square to the hole. If it needs more, squeeze it in a vice with something flat on the **outer** ring. Never hammer.
+Push the 627ZZ into the upright piece, a corner of the keel, and the 623ZZ into the big eye of the bar. Use your thumb, square to the hole. If it needs more, squeeze it in a vice with something flat on the **outer** ring. Never hammer.
 
-> **Good:** it goes in with a firm push and stops flush against the lip. It does not fall out when you shake the piece. The inner ring still spins freely with a finger. No cracks or white marks in the plastic. A tight bearing that stays put is the result you want.
+> **Good:** it goes in with a firm push. The big one stops at the lip, the small one is flush on both sides. It does not fall out when you shake the piece. The inner ring still spins freely with a finger. No cracks or white marks in the plastic. A tight bearing that stays put is the result you want.
 
-| If | Then | Change in `walker_params.py` |
+| If | Then | Change in `hardware/params.toml` |
 | --- | --- | --- |
-| it drops in, falls out, or the outer ring turns in the seat | too loose | `press` from 0.05 to 0.10 (then 0.15) |
-| it will not go in by vice, the plastic cracks, or the bearing feels rough afterwards | too tight | `press` from 0.05 to 0.00 |
+| it drops in, falls out, or the outer ring turns in the seat | too loose: a drop of glue on the outer ring only saves this piece | 0.05 off `axle_seat_mm` (627ZZ) or `crank_pin_seat_mm` (623ZZ) |
+| it will not go in by vice, the plastic cracks, or the bearing feels rough afterwards | too tight | add 0.05 to the same number |
 
-> Why the big seat stands upright: in the chassis it prints the same way, with its axis lying down, so the hole comes out very slightly oval. The test piece copies that. To get a bearing back out, push it from behind through the small hole.
+Then run `hardware/cad/seats.sh`: it renews the keel, the bars and the print files.
+
+> The big seat, 22.25 mm in the model, was measured on a print: 22.10 did not go in. A hole that prints on its side is cut into steps by the layers and loses about one layer height, so it needs that much more. The small seat, 10.15 mm, prints flat and has no steps; its size is an estimate that nobody has tried yet. To get the big bearing back out, push it from behind through the small hole.
 
 ### T2  Motor shaft socket  (`fit_shaft`, PETG)
 
@@ -182,7 +184,7 @@ Melt the insert into the piece with the pin, from its flat face, until it is flu
 | the ring is stiff even without the screw | hole too small | `pivot_bore` from 6.3 to 6.4 |
 | the ring rocks or rattles | hole too big | `pivot_bore` from 6.3 to 6.2 |
 
-> After changing a number: rebuild and re-export ([`hardware/cad/README.md`](../../hardware/cad/README.md)), then reprint only the test piece that failed.
+> After changing `fit`, `pivot_play` or `pivot_bore`: rebuild and re-export ([`hardware/cad/README.md`](../../hardware/cad/README.md)). Reprint only the test piece that failed.
 
 ## Inserts
 
@@ -240,11 +242,16 @@ Push a coupler onto each end of the shaft.
 
 Join 26 links with filament pins. Leave each chain open for now.
 
+
 ### A3  Close the chains
 
 <p align="center"><img src="img/a3.png" width="640"></p>
 
-Lay the motors 64 mm apart, shaft to shaft, cans pointing out. Turn every sprocket so its dot is up. Wrap each chain round two sprockets and push in the last pin.
+Lay the motors 64 mm apart, shaft to shaft, cans pointing out. Turn one motor until the dots of both its sprockets are up. Turn the other motor until both its dots are **one tooth outwards**, away from the first motor. Wrap each chain round two sprockets and push in the last pin.
+
+<p align="center"><img src="img/a3-dots.png" width="62%"></p>
+
+> Why one tooth: feet that are on the floor together move at different speeds, so some slide, and sliding costs torque. With the rear axle one tooth (36 degrees) behind, they slide about four times less. It does not matter which motor becomes the front one. One tooth **inwards** is worse than none. Calculated and simulated, not measured yet: [`docs/bench`](../bench/README.md).
 
 ## B  Keel
 
@@ -292,7 +299,11 @@ Sleeve through the bearing, key into the coupler, screw through the crank. No wa
 
 <p align="center"><img src="img/b6.png" width="640"></p>
 
-Seen from above: left cranks point back, right cranks point forward. If a crank is wrong, take it off and put it back half a turn round.
+Turn a crank until the front ones are level. Seen from above, left cranks point back and right cranks point forward. If a crank is wrong, take it off and put it back half a turn round.
+
+<p align="center"><img src="img/b6-side.png" width="62%"></p>
+
+> **Check from the left side:** the front crank is level and points back. The rear crank points back and **down**, one tooth behind. If it points back and up, both chains are one tooth the wrong way: open them and go back to A3.
 
 ## C  Leg
 
@@ -304,7 +315,7 @@ Build four: two left-hand legs from the `_L` parts and two right-hand legs from 
 
 <p align="center"><img src="img/c1.png" width="640"></p>
 
-Press a 623ZZ into the big eye of bar k and of bar j.
+Press a 623ZZ into the big eye of bar k and of bar j. The first bar j has its bearing already, from test T1.
 
 ### C2  Bar c on bar k
 
@@ -374,7 +385,7 @@ Stack in this order, then screw into the crank. Do not leave out the washer.
 
 Left-hand legs (L) go front-left and rear-right. Right-hand legs (R) go front-right and rear-left.
 
-> **Check:** turn one crank slowly by hand through a full turn. All four legs move together and nothing rubs. Diagonal legs move as a pair.
+> **Check:** turn one crank slowly by hand through a full turn. All four legs move together and nothing rubs. Diagonal legs move almost as a pair, the rear one a little later.
 
 ## E  Deck
 
@@ -461,13 +472,14 @@ Firmware: [olivaw-fw](https://github.com/Project-Olivaw/olivaw-fw) (`./scripts/f
 | --- | --- | --- |
 | 1 | Put the robot on a box so the feet hang free. Switch on | ESP32 LED on, nothing moves |
 | 2 | Connect with the app. Both sticks forward, gently, the same amount | the legs walk forward |
-| 3 | Put it on the floor. Both sticks forward | it trots: diagonal legs together |
+| 3 | Put it on the floor. Both sticks forward | it trots: diagonal legs almost together |
 
 | If | Fix |
 | --- | --- |
 | the motors hum and the legs do not move | the motors fight each other: swap the two wires of **one** motor at the L298N |
 | it walks backward | swap the wires of **both** motors |
 | one leg is out of step | that crank is half a turn off: see B6 |
+| it stops at the same point of every turn | look at B6 from the side: both chains one tooth back? Then the motors: [`docs/bench`](../bench/README.md) says how to measure them |
 | a chain clicks or jumps | chain too loose or dots not aligned: see A3 |
 | it stalls on carpet | too heavy for the motors: try a lighter battery |
 

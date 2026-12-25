@@ -25,15 +25,17 @@ Chapters
 0:17 How it works
 0:36 Parts
 0:58 Fit tests
-1:28 Inserts
-1:38 Drive unit
-2:12 Keel
-3:16 Leg
-4:10 Legs on
-4:54 Deck
-5:41 Battery
-6:05 Hull
-7:09 First walk
+1:38 Inserts
+1:48 Drive unit
+2:22 Keel
+3:26 Leg
+4:20 Legs on
+5:04 Deck
+5:51 Battery
+6:15 Hull
+7:19 First walk
+7:43 One tooth
+8:31 Build your own
 
 Juan Manuel Young Hoyos · Project Olivaw
 ```

@@ -5,9 +5,16 @@ BLOCKS = [
      "Push a coupler onto each end of the shaft.", 5.6),
     ("step", "A2", "Two chains", "x 2", [(26, "link"), (26, "pin")], "a2",
      "Join 26 links with filament pins. Leave each chain open for now.", 4.6),
+    ("page",),
     ("step", "A3", "Close the chains", "", [], "a3",
-     "Lay the motors 64 mm apart, shaft to shaft, cans pointing out. Turn every sprocket so its dot is up. "
+     "Lay the motors 64 mm apart, shaft to shaft, cans pointing out. Turn one motor until the dots of both its "
+     "sprockets are up. Turn the other motor until both its dots are **one tooth outwards**, away from the first motor. "
      "Wrap each chain round two sprockets and push in the last pin.", 6.6),
+    ("img", "a3-dots", 0.62),
+    ("note", "Why one tooth: feet that are on the floor together move at different speeds, so some slide, and sliding costs "
+             "torque. With the rear axle one tooth (36 degrees) behind, they slide about four times less. It does not "
+             "matter which motor becomes the front one. One tooth **inwards** is worse than none. Calculated and "
+             "simulated, not measured yet: [`docs/bench`](../bench/README.md)."),
 
     ("h", "B  Keel"),
     ("p", "The keel is the chassis of the Vanguard hull: the same tub, bearing seats, post pockets and inserts, with "
@@ -21,14 +28,18 @@ BLOCKS = [
     ("step", "B5", "Cranks", "both sides", [(4, "crank"), (4, "M3x20")], "b5",
      "Sleeve through the bearing, key into the coupler, screw through the crank. No washer.", 6.0),
     ("step", "B6", "Check the timing", "", [], "b6",
-     "Seen from above: left cranks point back, right cranks point forward. If a crank is wrong, take it off and put it "
-     "back half a turn round.", 8.4),
+     "Turn a crank until the front ones are level. Seen from above, left cranks point back and right cranks point "
+     "forward. If a crank is wrong, take it off and put it back half a turn round.", 8.4),
+    ("img", "b6-side", 0.62),
+    ("good", "**Check from the left side:** the front crank is level and points back. The rear crank points back and **down**, "
+             "one tooth behind. If it points back and up, both chains are one tooth the wrong way: open them and go back "
+             "to A3."),
 
     ("h", "C  Leg"),
     ("p", "Build four: two left-hand legs from the `_L` parts and two right-hand legs from the `_R` parts. "
           "The pictures show a left-hand leg. A right-hand leg is its mirror image."),
     ("step", "C1", "Bearings", "", [(1, "bar_k"), (1, "bar_j"), (2, "623")], "c1",
-     "Press a 623ZZ into the big eye of bar k and of bar j.", 5.0),
+     "Press a 623ZZ into the big eye of bar k and of bar j. The first bar j has its bearing already, from test T1.", 5.0),
     ("step", "C2", "Bar c on bar k", "", [(1, "bar_c")], "c2",
      "Bar k with its pin up. Bar c goes on the pin, recess down.", 5.6),
     ("step", "C3", "Lower triangle", "", [(1, "bar_f"), (1, "lower"), (2, "washer"), (1, "M3x12"), (1, "M3x8")], "c3",
@@ -50,7 +61,7 @@ BLOCKS = [
     ("step", "D4", "All four legs", "x 4", [], "d4",
      "Left-hand legs (L) go front-left and rear-right. Right-hand legs (R) go front-right and rear-left.", 8.6),
     ("good", "**Check:** turn one crank slowly by hand through a full turn. All four legs move together and nothing rubs. "
-             "Diagonal legs move as a pair."),
+             "Diagonal legs move almost as a pair, the rear one a little later."),
 
     ("h", "E  Deck"),
     ("step", "E1", "Boards", "", [(1, "deck"), (1, "l298n"), (4, "M3x6"), (1, "esp32"), (1, "buck"), (1, "switch")], "e1",
@@ -105,11 +116,13 @@ BLOCKS = [
     ("table", ["Step", "Do", "Expect"], [
         ["1", "Put the robot on a box so the feet hang free. Switch on", "ESP32 LED on, nothing moves"],
         ["2", "Connect with the app. Both sticks forward, gently, the same amount", "the legs walk forward"],
-        ["3", "Put it on the floor. Both sticks forward", "it trots: diagonal legs together"]]),
+        ["3", "Put it on the floor. Both sticks forward", "it trots: diagonal legs almost together"]]),
     ("table", ["If", "Fix"], [
         ["the motors hum and the legs do not move", "the motors fight each other: swap the two wires of **one** motor at the L298N"],
         ["it walks backward", "swap the wires of **both** motors"],
         ["one leg is out of step", "that crank is half a turn off: see B6"],
+        ["it stops at the same point of every turn", "look at B6 from the side: both chains one tooth back? Then the motors: "
+         "[`docs/bench`](../bench/README.md) says how to measure them"],
         ["a chain clicks or jumps", "chain too loose or dots not aligned: see A3"],
         ["it stalls on carpet", "too heavy for the motors: try a lighter battery"]]),
     ("p", "With the voice and the eye (none of this has been tried on a walker yet):"),

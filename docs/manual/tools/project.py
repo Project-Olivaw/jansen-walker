@@ -5,7 +5,7 @@ SUMMARY = ("POTRO is a four-leg walker with Jansen-linkage legs, two TT gearmoto
            "Vanguard hull. 128 printed pieces, 12 bearings, 58 screws.")
 AUTHOR = "Juan Manuel Young Hoyos"
 HANDLE = "@Youngermaster"
-VERSION = "1.1"
+VERSION = "1.2"
 PLACE_DATE = "Medellín, December 2026"
 REPO = "https://github.com/Project-Olivaw/potro"
 KEYWORDS = "3D printing, Jansen linkage, walking robot, ESP32, heat-set inserts"
@@ -51,8 +51,11 @@ COLORS = [
 
 
 def extra_parts(parts):
-    """Bought parts that the STEP file does not carry: screws, washers, inserts, boards, battery."""
+    """Bought parts that the STEP file does not carry: screws, washers, inserts, boards, battery.
+    First the rear axle and its legs go to where the chains put them (chains.py)."""
+    import chains
     import hardware as hw
+    chains.apply(parts)
     extra = {}
     for leg in hw.LEGS:
         extra.update(hw.leg_hardware(leg))

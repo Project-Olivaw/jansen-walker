@@ -1,6 +1,6 @@
 # Storyboard: P.O.T.R.O., full build
 
-One 16:9 YouTube video, 1920 x 1080 at 30 fps, about 6 to 8 minutes once the footage is in.
+One 16:9 YouTube video, 1920 x 1080 at 30 fps, about 7 to 9 minutes once the footage is in.
 The data is `src/timeline.ts`; this page is the idea behind it.
 
 ## Concept
@@ -23,21 +23,35 @@ can follow with the PDF open.
 | --- | --- | --- |
 | 0:00 | Hook (footage) | It really walks. I want to know how |
 | 0:12 | Title card | What this is and who made it |
-| 0:17 | How it works (code) | One crank turn is one step; diagonal legs pair up; two motors and two chains drive it |
-| 0:39 | Parts (code) + printing (footage) | It is mostly printed, and the bought parts are cheap and common |
-| 1:01 | Fit tests T1 to T3, inserts | Test small before printing big |
-| 1:41 | A Drive unit | The drive is built on the bench as one piece |
-| 2:12 | B Keel | Bearings, posts, drive in, cranks on, arrows checked |
-| 3:19 | C Leg | A leg is pins, washers and screws; build four |
-| 4:13 | D Legs on | The crank pin stack order; turning one crank moves all four legs |
-| 4:57 | E Deck + wiring card | Three boards, six signal wires |
-| 5:41 | F Battery | A thin spacer, then the pack |
-| 6:05 | G Hull | Chin, head, two white masses and the black spine between them; orange livery. Done |
-| 7:09 | First walk (footage) | The feet-in-the-air test, then it walks |
-| 7:33 | End card | Where to get everything |
+| 0:17 | How it works (code) | One crank turn is one step; diagonal legs step almost as one; two motors and two chains drive it |
+| 0:36 | Parts (code) + printing (footage) | It is mostly printed, and the bought parts are cheap and common |
+| 0:58 | Fit tests T1 to T3, the motor on the scale, inserts | Test small before printing big |
+| 1:48 | A Drive unit | The drive is built on the bench as one piece |
+| 2:22 | B Keel | Bearings, posts, drive in, cranks on, arrows checked |
+| 3:26 | C Leg | A leg is pins, washers and screws; build four |
+| 4:20 | D Legs on | The crank pin stack order; turning one crank moves all four legs |
+| 5:04 | E Deck + wiring card | Three boards, six signal wires |
+| 5:51 | F Battery | A thin spacer, then the pack |
+| 6:15 | G Hull | Chin, head, two white masses and the black spine between them; orange livery. Done |
+| 7:19 | First walk (footage) | The feet-in-the-air test, then it walks |
+| 7:43 | One tooth (code, then footage) | Same parts, one tooth of chain: the feet stop fighting. First the calculation, then the real floor |
+| 8:22 | One tooth, measured (code) | Real numbers from `docs/bench/results.json`, with their date |
+| 8:31 | End card | Where to get everything |
 
 Times are with every slot at its placeholder length; `pnpm docs` rewrites the real ones into
 `SHOTLIST.md` and `YOUTUBE.md`.
+
+## The one tooth chapter
+
+The payoff for the viewer who builds along: a real problem, a free fix, and proof.
+
+- **Two kinds of numbers, never mixed.** The first card says "Calculated, not measured" on screen. The last card
+  shows only what the bench gave, and says "not measured yet" in every cell that has nothing. Do not publish
+  the video with an empty cell: measure it, or take the card out of `src/timeline.ts`.
+- **If the bench says something else**, the video says that. "The computer was wrong" is a better video than a
+  hidden result. Change the lines in `src/timeline.ts`.
+- **Filming:** the camera does not move between the runs, so the two walks can be shown side by side.
+  How to run the test: [`docs/bench`](../docs/bench/README.md).
 
 ## On-screen assets (all drawn in code)
 
@@ -48,9 +62,11 @@ Times are with every slot at its placeholder length; `pnpm docs` rewrites the re
 | Manual picture of the step | bottom-right | `ManualPic` |
 | Chapter bar | top edge, whole video | `ChapterBar` |
 | Name strap | hook, 1 to 6 s | `LowerThird` |
-| Leg and gait animation | How it works | `src/kit/Linkage.tsx`, `src/scenes/HowItWorks.tsx` |
-| Title, chapter, parts, wiring, end cards | between footage | `src/scenes/Cards.tsx` |
-| Thumbnail 1280 x 720 | upload | `src/Thumbnail.tsx` |
+| Leg and drive figures | How it works | `../docs/figures/figs/linkage.mjs`, `drivetrain.mjs` |
+| The two linkages walking, in step and one tooth back | One tooth | `src/scenes/OneTooth.tsx`, numbers from `sim/scrub.py --video` |
+| Measured numbers card | One tooth | `src/scenes/OneTooth.tsx`, numbers from `docs/bench/results.json` |
+| Title, chapter, parts, wiring, end cards | between footage | `src/kit/cards.tsx` |
+| Thumbnail 1280 x 720 | upload | `src/kit/Thumbnail.tsx` |
 
 ## Filming notes
 

@@ -2,13 +2,14 @@
  {
   "id": "T1",
   "title": "Bearing seats",
-  "tag": "`fit_bearing`, PETG",
+  "tag": "`fit_bearing`, PETG, and the first bar j, PLA",
   "need": [
    "1 x 627ZZ",
-   "1 x 623ZZ"
+   "1 x 623ZZ",
+   "1 x bar j"
   ],
   "img": "fit-bearing",
-  "text": "Push the 627ZZ into the upright square and the 623ZZ into the flat ring. Use your thumb, square to the hole. If it needs more, squeeze it in a vice with something flat on the **outer** ring. Never hammer."
+  "text": "Push the 627ZZ into the upright piece, a corner of the keel, and the 623ZZ into the big eye of the bar. Use your thumb, square to the hole. If it needs more, squeeze it in a vice with something flat on the **outer** ring. Never hammer."
  },
  {
   "id": "T2",
@@ -60,7 +61,7 @@
   "tag": "",
   "need": [],
   "img": "a3",
-  "text": "Lay the motors 64 mm apart, shaft to shaft, cans pointing out. Turn every sprocket so its dot is up. Wrap each chain round two sprockets and push in the last pin."
+  "text": "Lay the motors 64 mm apart, shaft to shaft, cans pointing out. Turn one motor until the dots of both its sprockets are up. Turn the other motor until both its dots are **one tooth outwards**, away from the first motor. Wrap each chain round two sprockets and push in the last pin."
  },
  {
   "id": "B1",
@@ -119,7 +120,7 @@
   "tag": "",
   "need": [],
   "img": "b6",
-  "text": "Seen from above: left cranks point back, right cranks point forward. If a crank is wrong, take it off and put it back half a turn round."
+  "text": "Turn a crank until the front ones are level. Seen from above, left cranks point back and right cranks point forward. If a crank is wrong, take it off and put it back half a turn round."
  },
  {
   "id": "C1",
@@ -131,7 +132,7 @@
    "2 x 623ZZ"
   ],
   "img": "c1",
-  "text": "Press a 623ZZ into the big eye of bar k and of bar j."
+  "text": "Press a 623ZZ into the big eye of bar k and of bar j. The first bar j has its bearing already, from test T1."
  },
  {
   "id": "C2",

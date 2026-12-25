@@ -21,8 +21,9 @@ def render(P, out, root):
          labels=[("pin: 1.75 mm filament, 10 mm long", (-8, 0, 13), (-60, 110))])
     shot(P, o("a3"), old="tt_* coupler_*", new=[("chain_link_* chain_pin_*", E0)], view=(0.5, -1.3, 1.0), size=(1500, 900),
          arrows=[((-32, -40, 30), (32, -40, 30)), ((32, -40, 30), (-32, -40, 30))],
-         labels=[("64 mm", (0, -40, 30), (0, -34)), ("dot up", (32, -21, 12), (150, 60)), ("dot up", (-32, -21, 12), (-170, 30)),
-                 ("26 links", (0, 21, 14), (60, -90))])
+         labels=[("64 mm", (0, -40, 30), (0, -34)), ("26 links", (0, 21, 14), (60, -90))])
+    shot(P, o("a3-dots"), old="tt_* coupler_*", view=(0, -1, 0), size=(1500, 700),
+         labels=[("dot up", (32, -21, 9.6), (110, -120)), ("one tooth out", (-37.6, -21, 7.8), (-190, -120))])
     # ---- B: chassis
     shot(P, o("b1"), old="hull_keel", view=(1, 1.5, 1.3), size=(1500, 950),
          new=[("brg_627_1 brg_627_3", (0, -24, 0), E0, "each"), ("brg_627_2 brg_627_4", (0, 24, 0), E0, "each")],
@@ -40,6 +41,8 @@ def render(P, out, root):
          arrows=[((32, 50, 0), (12, 50, 0)), ((-32, 50, 0), (-52, 50, 0)), ((32, -50, 0), (52, -50, 0)), ((-32, -50, 0), (-12, -50, 0))],
          labels=[("FRONT", (110, 0, 20), (0, 0)), ("LEFT", (0, 75, 0), (0, 0)),
                  ("RIGHT", (0, -75, 0), (0, 0))], lsize=30)
+    shot(P, o("b6-side"), old=base, new=[("crank_1 crank_3 scr20_O_1 scr20_O_3", E0)], view=(0, 1, 0), size=(1500, 700),
+         labels=[("FRONT", (124, 50, 0), (0, 0)), ("level", (17, 50, 0), (-120, 170)), ("one tooth behind", (-44.1, 50, -8.8), (160, 160))])
     # ---- C: one leg on the bench (leg 1, outer face up)
     k, j, f, c = "bar_k_L_1 ins_E_1", "bar_j_1 ins_C_1", "bar_f_1 ins_D_1 ins_F_1", "bar_c_1"
     lv = dict(turn=BENCH, view=LEGVIEW)

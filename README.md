@@ -75,7 +75,7 @@ ice-blue and yellow PLA+ for the hull. The OVONIC 3S packs are in transit. Still
 
 1. Measure the TT motors, inserts, bearings and boards; put the numbers in `hardware/params.toml`
    and in the parameter list of the Fusion prompt.
-2. `python3 sim/test_linkage.py` and `python3 sim/report.py` (Python 3.11 or newer, no packages).
+2. `python3 -m unittest discover sim`, `python3 sim/report.py` and `python3 sim/scrub.py` (Python 3.11 or newer, no packages).
 3. Rebuild the CAD with the measured numbers (`hardware/cad/README.md`). Print the three `fit_*`
    test pieces first.
 4. Print, press the bearings and inserts, assemble one leg and turn it by hand before the rest.
@@ -83,9 +83,9 @@ ice-blue and yellow PLA+ for the hull. The OVONIC 3S packs are in transit. Still
 
 ## Assembly notes
 
-- Timing: every sprocket has a dot and every crank an arrow. Fit both chains with all four dots
-  pointing the same way. On each axle the left and right crank arrows point in opposite
-  directions; on each side the front and rear arrows point the same way.
+- Timing: every sprocket has a dot and every crank an arrow. One motor's dots up, the other motor's
+  dots one tooth outwards, then the chains (manual, A3). On each axle the left and right crank arrows
+  point in opposite directions; on each side the rear crank is one tooth, 36 degrees, behind the front one.
 - The CAD changed some pivot details and screw lengths from the prompt: follow the assembly notes
   in `hardware/cad/README.md`.
 - Leg parts come in two hands. `_L` parts build the front-left and rear-right legs, `_R` parts
@@ -125,9 +125,10 @@ and `olivaw-pilot` drives it over BLE.
 - Measured motor torque. With the hull the walker is about 902 g and the torque margin 1.385
   (1.52 without it); both rest on a quoted stall figure. See `hardware/cad/CAD_REPORT.md` and the
   stage B note.
-- The torque margin counts only lifting the body. Feet that slide cost more, and in simulation both
-  chains moved one tooth back make that loss about four times smaller, for free. Measure the motor
-  and try both: [`docs/design/2026-12-foot-scrub.md`](docs/design/2026-12-foot-scrub.md).
+- The proof that the chain setting is right. Both chains go on one tooth back, because feet that slide
+  cost torque that the margin above leaves out: calculated, the motors have 2.1 times what the hardest
+  moment of a turn needs, and only 0.6 times with the chains in step
+  ([why](docs/design/2026-12-foot-scrub.md)). The test with real numbers: [`docs/bench`](docs/bench/README.md).
 - The hull in Fusion: run `hardware/cad/FUSION_PROMPT_HULL.md` so the Fusion model imports it.
 - The optional eye display and buzzer voice: the firmware is in `olivaw-fw` (features `voice` and
   `eyes`) but has not been flashed, heard or seen. The PAM8403 amplifier and the speaker are not

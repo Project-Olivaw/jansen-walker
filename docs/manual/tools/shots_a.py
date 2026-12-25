@@ -42,8 +42,10 @@ def fit_parts(P, stl):
     """The three test pieces with the bought parts that go into them, in their own small frame."""
     F = {}
     F["chassis_fitb"] = pv.read(os.path.join(stl, "0-test-fits", "fit_bearing.stl"))
-    F["brg_627_f"] = P["brg_627_1"].translate((-32, -31, 17), inplace=False)
-    F["brg_623_f"] = P["brg_623_1"].translate((-17, -42, 0), inplace=False).transform(np.array(BENCH, float), inplace=False).translate((30, 0, 0), inplace=False)
+    foot = 15.68                                             # the seat's axis above the foot (cad/seats.py, corner)
+    F["brg_627_f"] = P["brg_627_1"].translate((-32, -27, foot), inplace=False)
+    F["bar_fitj"] = pv.read(os.path.join(stl, "4-legs", "bar_j.stl")).translate((60.05, 0, 0), inplace=False)   # its big eye at x 36
+    F["brg_623_f"] = P["brg_623_1"].translate((-17, -42, 0), inplace=False).transform(np.array(BENCH, float), inplace=False).translate((36, 0, 0), inplace=False)
     F["coupler_fits"] = pv.read(os.path.join(stl, "0-test-fits", "fit_shaft.stl"))
     boss, eye = pv.read(os.path.join(stl, "0-test-fits", "fit_pivot.stl")).split_bodies()
     F["bar_fitp"] = boss.extract_surface(algorithm=None)
@@ -89,9 +91,9 @@ def render(P, out, root):
     # fit tests
     F = fit_parts(P, stl)
     v = (0.9, -1.3, 0.9)
-    shot(F, o("fit-bearing"), old="chassis_fitb", new=[("brg_627_f", (0, -26, 0)), ("brg_623_f", (0, 0, 22))],
-         view=v, size=(1100, 800), labels=[("627ZZ", (0, -30, 30), (-70, -40)), ("623ZZ", (30, 0, 26), (70, -40))])
-    shot(F, o("fit-bearing-done"), old="chassis_fitb brg_627_f brg_623_f", pale=False, view=v, size=(1100, 800))
+    shot(F, o("fit-bearing"), old="chassis_fitb bar_fitj", new=[("brg_627_f", (0, -26, 0)), ("brg_623_f", (0, 0, 22))],
+         view=v, size=(1100, 800), labels=[("627ZZ", (0, -26, 27), (-70, -40)), ("623ZZ", (36, 0, 26), (70, -40))])
+    shot(F, o("fit-bearing-done"), old="chassis_fitb bar_fitj brg_627_f brg_623_f", pale=False, view=v, size=(1100, 800))
     shot(F, o("fit-shaft"), old="coupler_fits", pale=False, view=(0.9, -1.3, 1.3), size=(700, 600),
          labels=[("motor shaft in here", (0, 0, 17.3), (90, -70))])
     shot(F, o("fit-shaft-under"), old="coupler_fits", pale=False, view=(0.9, -1.3, -1.3), size=(700, 600),

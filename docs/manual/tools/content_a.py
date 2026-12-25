@@ -42,8 +42,8 @@ BLOCKS = [
     ("img", "fig-linkage", 0.7),
     ("p", "The two motors are tied together. Each one turns an axle, and a printed chain on each side links the "
           "front axle to the rear one, so all four cranks turn as one. On each axle the left and right cranks point "
-          "opposite ways; front and rear cranks on the same side point the same way. That puts diagonal legs in step: "
-          "the robot trots."),
+          "opposite ways; the rear cranks run one tooth of the sprocket behind the front ones. Diagonal legs step almost "
+          "together: the robot trots, and its feet slide less than with the axles exactly in step."),
     ("img", "fig-drivetrain", 0.7),
     ("h", "Parts"),
     ("p", "Printed parts. The number is how many you need. Ready beds for OrcaSlicer, in printing "
@@ -88,20 +88,26 @@ BLOCKS = [
           "wire stripper, calipers, flush cutters, a small vice or clamp."),
 
     ("h", "Fit tests"),
-    ("p", "Three small prints that tell you if your printer makes holes the right size, before you print "
-          "128 pieces that depend on them. Nothing else gets built onto them: test, write down the result, keep them."),
-    ("step", "T1", "Bearing seats", "`fit_bearing`, PETG", [(1, "627"), (1, "623")], "fit-bearing",
-     "Push the 627ZZ into the upright square and the 623ZZ into the flat ring. Use your thumb, square to the hole. "
-     "If it needs more, squeeze it in a vice with something flat on the **outer** ring. Never hammer.", 6.2),
-    ("good", "**Good:** it goes in with a firm push and stops flush against the lip. It does not fall out when you "
-             "shake the piece. The inner ring still spins freely with a finger. No cracks or white marks in the plastic. "
-             "A tight bearing that stays put is the result you want."),
-    ("table", ["If", "Then", "Change in `walker_params.py`"], [
-        ["it drops in, falls out, or the outer ring turns in the seat", "too loose", "`press` from 0.05 to 0.10 (then 0.15)"],
-        ["it will not go in by vice, the plastic cracks, or the bearing feels rough afterwards", "too tight", "`press` from 0.05 to 0.00"]]),
-    ("note", "Why the big seat stands upright: in the chassis it prints the same way, with its axis lying down, so the "
-             "hole comes out very slightly oval. The test piece copies that. To get a bearing back out, push it from behind "
-             "through the small hole."),
+    ("p", "Three small prints and one bar j tell you if your printer makes holes the right size, before you print "
+          "the pieces that depend on them. The test pieces are not built into the robot: test, write down the result, "
+          "keep them. The bar j is a real part."),
+    ("step", "T1", "Bearing seats", "`fit_bearing`, PETG, and the first bar j, PLA", [(1, "627"), (1, "623"), (1, "bar_j")],
+     "fit-bearing",
+     "Push the 627ZZ into the upright piece, a corner of the keel, and the 623ZZ into the big eye of the bar. Use your "
+     "thumb, square to the hole. If it needs more, squeeze it in a vice with something flat on the **outer** ring. "
+     "Never hammer.", 6.2),
+    ("good", "**Good:** it goes in with a firm push. The big one stops at the lip, the small one is flush on both sides. It "
+             "does not fall out when you shake the piece. The inner ring still spins freely with a finger. No cracks or "
+             "white marks in the plastic. A tight bearing that stays put is the result you want."),
+    ("table", ["If", "Then", "Change in `hardware/params.toml`"], [
+        ["it drops in, falls out, or the outer ring turns in the seat", "too loose: a drop of glue on the outer ring only saves this piece",
+         "0.05 off `axle_seat_mm` (627ZZ) or `crank_pin_seat_mm` (623ZZ)"],
+        ["it will not go in by vice, the plastic cracks, or the bearing feels rough afterwards", "too tight", "add 0.05 to the same number"]]),
+    ("p", "Then run `hardware/cad/seats.sh`: it renews the keel, the bars and the print files."),
+    ("note", "The big seat, 22.25 mm in the model, was measured on a print: 22.10 did not go in. A hole that prints on its "
+             "side is cut into steps by the layers and loses about one layer height, so it needs that much more. The small "
+             "seat, 10.15 mm, prints flat and has no steps; its size is an estimate that nobody has tried yet. To get the "
+             "big bearing back out, push it from behind through the small hole."),
     ("step", "T2", "Motor shaft socket", "`fit_shaft`, PETG", [(1, "motor")], "fit-shaft",
      "Push the top of the piece (the hole with two flats) onto the TT motor shaft. The bottom hole is for the key of a "
      "printed crank: try that once the first crank is printed.", 4.6),
@@ -117,8 +123,8 @@ BLOCKS = [
         ["the ring locks when you tighten the screw", "pin too short", "`pivot_play` from 0.2 to 0.3"],
         ["the ring is stiff even without the screw", "hole too small", "`pivot_bore` from 6.3 to 6.4"],
         ["the ring rocks or rattles", "hole too big", "`pivot_bore` from 6.3 to 6.2"]]),
-    ("note", "After changing a number: rebuild and re-export ([`hardware/cad/README.md`](../../hardware/cad/README.md)), "
-             "then reprint only the test piece that failed."),
+    ("note", "After changing `fit`, `pivot_play` or `pivot_bore`: rebuild and re-export "
+             "([`hardware/cad/README.md`](../../hardware/cad/README.md)). Reprint only the test piece that failed."),
 
     ("h", "Inserts"),
     ("p", "58 M3 heat-set inserts. Set them all before you build. Soldering iron at about 220 C for PLA and 240 C for "
