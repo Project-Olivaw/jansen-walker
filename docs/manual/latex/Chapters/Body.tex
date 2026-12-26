@@ -29,6 +29,69 @@ are drawn here at real size: hold a screw against the page.
     \screwpic{12}{Scr12} & M3\,×\,12 & \washerpic\quad\insertpic\quad\pinpic & washer, insert, filament pin \\[3pt]
 \end{tabular}\end{nota}
 
+\section{Choose your options}
+
+\textbf{The normal steps build the complete robot.} Nothing on this page is needed, and no normal step waits for it. An option is a yellow square with a dashed frame and the word OPTIONAL. It stands where the work has to be done, before the step that covers the place. Its steps are called \textbf{E-opt 1}, \textbf{G-opt 2} and so on, and its parts are counted \hyperlink{opt-parts}{on their own}. Not chosen? Skip the square.
+
+{\small\zebra\begin{tabularx}{\linewidth}{@{}YYYY@{}}
+\toprule
+\thd{Option} & \thd{What you get} & \thd{What it costs} & \thd{State today} \\ \midrule
+\textbf{Battery voltage} & volts in the app; the motors stop before the pack is hurt & 3 small parts, 1 g & in the normal firmware; never wired \\
+\textbf{Motion sensor} & a real walk, recorded on your computer & a GY-6500 board, 2 g, taped on & compiled, never flashed \\
+\textbf{Buzzer voice} & chirps: a greeting, an alarm, chatter & a KY-006 board and 6 small parts, 3 g & compiled, never flashed or heard \\
+\textbf{Eye display} & a moving eye instead of the ice-blue lens & a 0.96 inch display, and a tail box (print bed 22) with steel or the speaker: 21 g & compiled, never flashed or seen \\
+\textbf{Speaker} & later: a fuller voice than the buzzer's & speaker, PAM8403 amplifier, tail box (print bed 22): 13 g & \textbf{not driven yet:} no firmware for it \\
+\bottomrule
+\end{tabularx}}
+
+\begin{goodbox}\textbf{For a first build: only the battery voltage.} It protects the pack, and the normal firmware reads it already. Leave the rest until the robot walks: every gram costs torque, and the motors are not measured yet (\href{https://github.com/Project-Olivaw/potro/blob/master/bench/README.md}{\code{docs/bench}}). To measure the walk, add the motion sensor. Waiting costs little: the hull comes off with ten screws, its rear mass alone with three, and its guides, posts and bosses are in the normal prints. Only a \textbf{glued} ice-blue lens (step G2) cannot be undone. If a display may come later, hold the lens with tape from inside.\end{goodbox}
+
+Where each one comes back:
+
+{\small\zebra\begin{tabularx}{\linewidth}{@{}YYYY@{}}
+\toprule
+\thd{Option} & \thd{E, before the deck goes on} & \thd{F and First run} & \thd{G, hull} \\ \midrule
+Battery voltage & \hyperlink{opt-battery}{E-opt 1} & \hyperlink{opt-run-battery}{check it} & nothing \\
+Eye display & \hyperlink{opt-eye-wires}{E-opt 2} & \hyperlink{opt-spacer}{spacer}, \hyperlink{opt-firmware}{firmware}, \hyperlink{opt-run-show}{test} & \hyperlink{opt-eye}{G-opt 1}, \hyperlink{opt-eye-cable}{G-opt 2}, \hyperlink{opt-box}{box with steel} \\
+Buzzer voice & \hyperlink{opt-buzzer}{E-opt 3 and 4} & \hyperlink{opt-firmware}{firmware}, \hyperlink{opt-run-show}{test} & \hyperlink{opt-buzzer-tail}{G-opt 3} \\
+Motion sensor & \hyperlink{opt-motion}{E-opt 5} & \hyperlink{opt-firmware}{firmware}, \hyperlink{opt-run-motion}{record} & nothing \\
+Speaker & \hyperlink{opt-speaker}{nothing to wire yet} & \hyperlink{opt-spacer}{spacer} & \hyperlink{opt-box}{box with speaker} \\
+\bottomrule
+\end{tabularx}}
+
+\clearpage
+
+\textbf{Weight and balance of every combination.} The motors need a margin of at least 1.3. The last column says how far the weight stays inside the two feet that carry it, at the worst moment of a turn. \textbf{Calculated, nothing weighed,} and with the chains in step, not one tooth back as you build them:
+
+{\small\zebra\begin{tabularx}{\linewidth}{@{}YYYYY@{}}
+\toprule
+\thd{You fit} & \thd{At the tail} & \thd{Spacer in F2} & \thd{Weight, margin} & \thd{Inside by} \\ \midrule
+none of these & nothing & 2 mm & 902 g, 1.385 & 0.2 mm \\
+buzzer & buzzer & 2 mm & 906 g, 1.380 & 0.3 mm \\
+display & box with 6 g of steel & 2 mm & 924 g, 1.353 & 0.2 mm \\
+display, buzzer & buzzer, box with 2 g of steel & 2 mm & 923 g, 1.354 & 0.2 mm \\
+speaker & box with speaker & none & 915 g, 1.366 & 0.3 mm \\
+speaker, buzzer & buzzer, box with speaker & none & 918 g, 1.361 & 0.1 mm \\
+speaker, display & box with speaker & 2 mm & 925 g, 1.351 & 0.2 mm \\
+all three & buzzer, box with speaker & 2 mm & 928 g, 1.347 & 0.3 mm \\
+\bottomrule
+\end{tabularx}}
+
+The display without weight at the tail comes out at 0.3 mm \textbf{outside}: the robot leans on its nose. Battery voltage and motion sensor weigh about 2 g together, in the middle, and are not in the table.
+
+\textbf{Prepared, not used yet.} You will find these on the parts. Leave them alone:
+
+{\small\zebra\begin{tabularx}{\linewidth}{@{}YYY@{}}
+\toprule
+\thd{What} & \thd{Where} & \thd{Why nothing happens with it} \\ \midrule
+Pocket for a hall sensor, with a slot for its wires & keel, inside both side walls, 15 mm from the rear axle & meant for steering. No pin and no firmware, and the magnet pocket in the coupler does not face it \\
+Steering: one motor for each side & both motors, the couplers & a second version: other couplers, two sensors and new firmware (\href{https://github.com/Project-Olivaw/potro/blob/master/reverse-engineering.md}{notes}) \\
+Pins \code{D13}, \code{D14}, \code{D35} & ESP32 & kept free for the amplifier and a sound player; no code uses them \\
+Pins \code{D25}, \code{D27} & ESP32 & a lidar on the Olivaw car. POTRO has no place for one \\
+Mast with a slot in its head & rear mass (G5) & decoration: no sensor and no wire goes in \\
+\bottomrule
+\end{tabularx}}
+
 \section{How it walks}
 
 Each leg is a Jansen linkage: one crank turning a full circle moves the foot along a flat path on the ground and a raised one back. One turn of the crank is one step of 63 mm, and the foot lifts 22.5 mm on the way back. The figure is the front-left leg on a bench, its foot path drawn from \code{sim/linkage.py}.
@@ -94,16 +157,28 @@ M3 heat-set insert & 58 & see Inserts \\
 \bottomrule
 \end{tabularx}}
 
-{\small\zebra\begin{tabularx}{\linewidth}{@{}YYY@{}}
+\begin{optionbox}{opt-parts}{Parts of the options}{not in the counts above}
+\begin{center}
+\partcell{1}{part-opt-oled}{0.96 inch display}\partcell{3}{part-opt-m2}{M2\,×\,3 self-tapping}\partcell{1}{part-opt-buzzer}{KY-006 buzzer}\partcell{1}{part-opt-imu}{GY-6500 sensor}\par\vspace{4pt}
+\partcell{1}{part-opt-speaker}{speaker, 1 W 8 Ohm}\partcell{1}{part-opt-amp}{PAM8403 amplifier}\partcell{1}{part-opt-box}{tail box}\partcell{1}{part-opt-lid}{tail box lid}
+\end{center}
+
+{\small\zebra\begin{tabularx}{\linewidth}{@{}YY@{}}
 \toprule
-\thd{Optional: voice and eye} & \thd{Qty} & \thd{Where} \\ \midrule
-Passive buzzer (KY-006 module or a bare 12085) & 1 & tail, under the rear roof; wiring in E1 \\
-NPN transistor (2N2222, S8050 or BC337), 1N4148 diode & 1 each & the buzzer's driver stage \\
-Resistors 1 kOhm, 10 kOhm, 33 Ohm; capacitor 10 uF & 1 each & the buzzer's driver stage \\
-0.96 inch OLED, SSD1306, I2C & 1 & the eye, behind the head's window (G2) \\
-M2\,×\,5 self-tapping & 4 & the eye display \\
+\thd{Option and steps} & \thd{Parts} \\ \midrule
+Battery voltage: E-opt 1 & resistors 100 kOhm and 22 kOhm, capacitor 100 nF \\
+Eye display: E-opt 2, G-opt 1, 2, 5, 6 & 0.96 inch OLED, 128\,×\,64, SSD1306, I2C, four pads; 3 screws M2\,×\,3 self-tapping; four wires of 20 cm; 10 cm of 4 mm braided sleeve; and the tail box with 6 g of steel (2 g with the buzzer), or with the speaker \\
+Buzzer voice: E-opt 3, 4, G-opt 3 & KY-006 passive buzzer board; NPN transistor (2N2222, S8050 or BC337); diode 1N4148; resistors 33 Ohm, 1 kOhm, 10 kOhm; capacitor 10 uF; a strip of perforated board; hot glue \\
+Motion sensor: E-opt 5 & GY-6500 board (MPU-6500); four wires; thin double-sided tape \\
+Speaker: G-opt 4, 6, 7 & speaker 1 W 8 Ohm; Mini PAM8403 amplifier; the tail box; foam tape \\
+Tail box: G-opt 4 to 6 & \code{hull\_\allowbreak voice\_\allowbreak box} and \code{hull\_\allowbreak voice\_\allowbreak lid}, black PLA+, bed 22, 7 g; 2 screws M3\,×\,6 and 2 M3 washers \\
 \bottomrule
 \end{tabularx}}
+
+\begin{nota}\textbf{Bed 22 is not only for the speaker.} A display without a speaker needs the same box, with steel in it. With the display, leave out bed 16, the ice-blue lens; its black frame (the bezel) stays.\end{nota}
+
+\begin{nota}\textbf{Measure the speaker before you print the box.} The box is drawn for one of 30\,×\,20\,×\,4.5 mm. The opening in its floor is 27\,×\,17 mm: a 20\,×\,10 mm speaker falls through.\end{nota}
+\end{optionbox}
 
 Tools: 2 mm hex key, soldering iron for the inserts and the wiring, multimeter (to set the buck to 5.0 V), wire stripper, calipers, flush cutters, a small vice or clamp.
 
@@ -202,6 +277,10 @@ spine & 2 & 1 & 2 \\
 \textbf{Total} &  &  & \textbf{58} \\
 \bottomrule
 \end{tabularx}}
+
+\begin{optionbox}{opt-inserts}{Inserts: none for the options}{nothing to do here}
+No option needs a heat-set insert. Two places look as if they did. Leave them empty: the two small bosses under the \textbf{rear mass's} roof (2.6 mm holes) and the four thin posts behind the \textbf{head's} window (1.6 mm holes). Screws cut their own thread there.
+\end{optionbox}
 
 \section{A  Drive unit}
 
@@ -325,22 +404,93 @@ GPIO 17 & \code{IN2} & GPIO 19 & \code{IN4} \\
 \bottomrule
 \end{tabularx}}
 
-\begin{nota}Take the two jumpers off \code{ENA} and \code{ENB}. Battery voltage sensing on GPIO 34 (100 k and 22 k divider) is optional and is the same as on the Olivaw car.\end{nota}
+\begin{nota}Take the two jumpers off \code{ENA} and \code{ENB}.\end{nota}
 
-Optional voice and eye. Wire them now if you will fit them: the hull covers the deck. The firmware needs its \code{voice} and \code{eyes} features (see First run).
+\begin{optionbox}{opt-pins}{All options: the pins}{for every option in this section}
+The ESP32 lies with its pins up, so its printed names face the deck. This is what you see from above, with every pin that an option uses:
 
-{\small\zebra\begin{tabularx}{\linewidth}{@{}lY@{}}
+\begin{center}\includegraphics[width=0.98\linewidth]{opt-pins}\end{center}
+
+Every option also needs a \code{GND}. Wire on the bench, with the battery off and the USB cable out. The options do not share a pin except \code{3V3} and \code{GND}: join those wires in one connector.
+\end{optionbox}
+
+\begin{optionbox}{opt-battery}{Battery voltage}{in the normal firmware; never wired}
+\widestep{E-opt 1}{Two resistors to D34}{}{\need{1}{\thumb{part-opt-r100k}}{100 kOhm}
+\need{1}{\thumb{part-opt-r22k}}{22 kOhm}
+\need{1}{\thumb{part-opt-100nF}}{100 nF}}{opt-divider}{The pack's voltage is too high for the ESP32. The two resistors pass on 0.18 of it. Solder them into the wire, the capacitor close to \code{D34}, and put heat-shrink tube over all of it. The red wire goes under the L298N's \code{12V} screw, behind the switch.}
+
+\begin{goodbox}\textbf{Check before the wire goes on \code{D34}:} battery on, meter between the middle and \code{GND}. 2.0 V with 11.1 V in the pack, 2.3 V with 12.6 V. More than 3.1 V: the resistors are swapped, and it would damage the pin.\end{goodbox}
+\end{optionbox}
+
+\begin{optionbox}{opt-eye-wires}{Eye display}{compiled, never flashed or seen}
+\widestep{E-opt 2}{Four wires on the display}{}{\need{1}{\thumb{part-opt-oled}}{0.96 inch display}}{opt-eye-wires}{Solder the wires straight onto the four pads, flat, and lead them away to the top. \textbf{No pin header:} with pins on its back the display does not get past the rail in the head. If yours has one, unsolder it. Plugs for the ESP32 go on the other ends. Plug them in and let the display hang: you test it at First run and build it in after that (G-opt 1).}
+
+{\small\zebra\begin{tabularx}{\linewidth}{@{}YYYY@{}}
 \toprule
-\thd{Part} & \thd{Wire} \\ \midrule
-NPN transistor & base to GPIO 4 through 1 kOhm, 10 kOhm from base to \code{GND}, emitter to \code{GND} \\
-Buzzer & plus to buck \code{OUT+} (5 V) through 33 Ohm, minus to the transistor's collector \\
-1N4148 diode & across the buzzer: stripe (cathode) to the 5 V side, the other end to the collector \\
-10 uF capacitor & across 5 V and \code{GND}, next to the stage \\
-Eye display, four wires & \code{SDA} to GPIO 32, \code{SCL} to GPIO 33, \code{VCC} to ESP32 \code{3V3}, \code{GND} to ESP32 \code{GND} \\
+\thd{Display} & \thd{ESP32} & \thd{Display} & \thd{ESP32} \\ \midrule
+\code{SDA} & \code{D32} (GPIO 32) & \code{VCC} & \code{3V3} \\
+\code{SCL} & \code{D33} (GPIO 33) & \code{GND} & \code{GND} \\
+\bottomrule
+\end{tabularx}}
+\end{optionbox}
+
+\begin{optionbox}{opt-buzzer}{Buzzer voice}{compiled, never flashed or heard}
+A pin of the ESP32 is too weak for a buzzer. It only switches a transistor, and the transistor switches the buzzer's 5 V. \textbf{Never wire a buzzer straight to a pin.}
+
+\textbf{Measure the buzzer first,} in Ohm, between \code{S} and \code{-}:
+
+{\small\zebra\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+\thd{The meter shows} & \thd{It is} & \thd{Build} \\ \midrule
+10 to 50 Ohm & a coil (magnetic) & exactly as drawn \\
+nothing, open & a crystal (piezo) & leave out the diode; a second 1 kOhm goes in its place \\
 \bottomrule
 \end{tabularx}}
 
-\begin{nota}Measure the buzzer before wiring it: 10 to 50 Ohm between its pins is a magnetic element and needs the transistor and the diode; open is a piezo: leave the diode out and put 1 kOhm across it. Never wire a buzzer straight to a GPIO. Its ground goes back to the ESP32's \code{GND} pin, not through the motor wiring. On the KY-006 use \code{S} and \code{-}; check its pinout with the meter \code{[measure]}.\end{nota}
+\widestep{E-opt 3}{The transistor's little board}{}{\need{1}{\thumb{part-opt-npn}}{NPN transistor}
+\need{1}{\thumb{part-opt-diode}}{1N4148 diode}
+\need{1}{\thumb{part-opt-r33}}{33 Ohm}
+\need{1}{\thumb{part-opt-r1k}}{1 kOhm}
+\need{1}{\thumb{part-opt-r10k}}{10 kOhm}
+\need{1}{\thumb{part-opt-10uF}}{10 uF}}{opt-stage}{Solder it on a strip of perforated board, 17 mm wide at most. Three wires go to the deck: 5 V to the buck's \code{OUT+}, \code{GND} to a \code{GND} \textbf{pin of the ESP32} (not to the motor wiring), and \code{D4}. Two wires of 25 cm go to the buzzer: \code{S} is plus, \code{-} is minus.}
+
+{\small\zebra\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+\thd{Part} & \thd{One end} & \thd{Other end} \\ \midrule
+33 Ohm & 5 V & buzzer plus \\
+Transistor \code{C} & buzzer minus &  \\
+Transistor \code{E} & \code{GND} &  \\
+1 kOhm & \code{D4} (GPIO 4) & transistor \code{B} \\
+10 kOhm & transistor \code{B} & \code{GND}: keeps it quiet while the ESP32 starts \\
+Diode 1N4148 & stripe: buzzer plus & other end: buzzer minus \\
+Capacitor 10 uF & plus: 5 V & minus, with the stripe: \code{GND} \\
+\bottomrule
+\end{tabularx}}
+
+\begin{nota}\textbf{Which leg is B?} Meter on the diode sign, red probe on one leg. When it shows about 0.6 to 0.7 V to \textbf{both} other legs, the red probe is on B. Of those two, the slightly higher number is E.\end{nota}
+
+\begin{goodbox}\textbf{Check before \code{D4} is connected.} Battery off: no short (0 Ohm) between 5 V and \code{GND}. Battery on: touch \code{3V3} with the free end of the 1 kOhm for an instant. The buzzer clicks. Do not hold it there: the 33 Ohm gets hot.\end{goodbox}
+
+\buildstep{E-opt 4}{Its place on the deck}{}{}{opt-deck-stage}{The CAD has no holder for it. The deck is flat on both sides of the ESP32, 17 mm wide: tape it down there, on the robot's right. No bare solder joint may touch another board. The buzzer waits on its wires for the rear mass (G-opt 3).}{5.4cm}
+\end{optionbox}
+
+\begin{optionbox}{opt-motion}{Motion sensor}{compiled and tested on a computer, never flashed}
+\buildstep{E-opt 5}{Sensor on the deck}{}{\need{1}{\thumb{part-opt-imu}}{GY-6500 sensor}}{opt-deck-motion}{The CAD has no holder for it. Thin double-sided tape, flat on the deck beside the ESP32, on the robot's left. \textbf{Chip up, the printed X arrow to the front.} Press it down hard: a loose sensor measures its own shaking.}{5.4cm}
+
+{\small\zebra\begin{tabularx}{\linewidth}{@{}YYYY@{}}
+\toprule
+\thd{Sensor} & \thd{ESP32} & \thd{Sensor} & \thd{ESP32} \\ \midrule
+\code{SDA} & \code{D21} (GPIO 21) & \code{VCC} & \code{3V3} \\
+\code{SCL} & \code{D26} (GPIO 26) & \code{GND} & \code{GND} \\
+\bottomrule
+\end{tabularx}}
+
+Arrow another way? Set \code{IMU\_\allowbreak AXES} in \code{olivaw-car/src/config.rs}.
+\end{optionbox}
+
+\begin{optionbox}{opt-speaker}{Speaker}{not driven yet}
+\textbf{Nothing to wire here.} The firmware can drive the buzzer, not the amplifier. Keep \code{D13} free: it is reserved for it. The speaker and its box can be built in all the same (G-opt 4), and then they balance the eye display.
+\end{optionbox}
 
 \buildstep{E2}{Deck on}{}{\need{4}{\screwpic{8}{Scr8}}{M3\,×\,8}}{e2}{Motor wires up to the L298N, then four screws in the corners.}{8.0cm}
 
@@ -349,14 +499,44 @@ Eye display, four wires & \code{SDA} to GPIO 32, \code{SCL} to GPIO 33, \code{VC
 \buildstep{F1}{Battery tray}{}{\need{1}{\thumb{part-battery_tray}}{battery tray}
 \need{4}{\screwpic{8}{Scr8}}{M3\,×\,8}}{f1}{Robot on its back. Four screws.}{7.6cm}
 
+\begin{optionbox}{opt-spacer}{Spacer: only a speaker changes it}{decide before F2}
+{\small\zebra\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+\thd{In the tail box} & \thd{Eye display} & \thd{Do in F2} \\ \midrule
+speaker & no & \textbf{leave the spacer out,} the pack goes against the front wall: the box does the spacer's job from the tail \\
+speaker & yes & as in F2, with the spacer \\
+steel, or no box & yes or no & as in F2, with the spacer \\
+\bottomrule
+\end{tabularx}}
+\end{optionbox}
+
 \buildstep{F2}{Spacer and battery}{}{\need{1}{\thumb{part-hull_battery_spacer}}{battery spacer}
 \need{1}{\thumb{part-battery}}{3S battery}}{f2}{Thread the strap through the two slots in the tray floor. Push the 2 mm spacer in from the rear against the tray's front wall, then slide the pack in behind it and close the strap.}{7.0cm}
 
-\begin{nota}The spacer moves the pack 1 mm back, which balances the hull over the feet. With the speaker box of the optional voice fitted and no eye display, leave the spacer out: the box's grams do the same job from the tail.\end{nota}
+\begin{nota}The spacer moves the pack 1 mm back, which balances the hull over the feet.\end{nota}
 
 \section{First run}
 
-Firmware: \href{https://github.com/Project-Olivaw/olivaw-fw}{olivaw-fw} (\code{./scripts/flash.sh}; with the voice and the eye, \code{./scripts/flash.sh voice,eyes}). App: \href{https://github.com/Project-Olivaw/olivaw-pilot}{olivaw-pilot}.
+Firmware: \href{https://github.com/Project-Olivaw/olivaw-fw}{olivaw-fw} (\code{./scripts/flash.sh potro}). \code{potro} is this robot's own build: both motors always get the same power, the middle of the two sticks. App: \href{https://github.com/Project-Olivaw/olivaw-pilot}{olivaw-pilot}.
+
+\begin{aviso}\textbf{Never two 5 V at once.} Take the buck's wire off the ESP32's \code{VIN} before you plug in the USB cable, every time, and put it back afterwards.\end{aviso}
+
+\begin{optionbox}{opt-firmware}{Firmware for the options}{all compiled, never flashed}
+{\small\zebra\begin{tabularx}{\linewidth}{@{}YY@{}}
+\toprule
+\thd{You fitted} & \thd{In olivaw-fw} \\ \midrule
+nothing, or only battery voltage & \code{./scripts/flash.sh potro} \\
+buzzer & \code{./scripts/flash.sh potro,voice} \\
+display & \code{./scripts/flash.sh potro,eyes} \\
+buzzer and display & \code{./scripts/flash.sh potro,voice,eyes} \\
+motion sensor & \code{./scripts/flash.sh potro,twin} \\
+buzzer, display and motion sensor & \code{./scripts/flash.sh potro,voice,eyes,twin} \\
+speaker & nothing yet \\
+\bottomrule
+\end{tabularx}}
+
+To test the buzzer with the USB cable in, \code{VIN} free as above and the battery on: the buzzer needs the battery, the display does not.
+\end{optionbox}
 
 {\small\zebra\begin{tabularx}{\linewidth}{@{}lYY@{}}
 \toprule
@@ -379,29 +559,58 @@ it stalls on carpet & too heavy for the motors: try a lighter battery \\
 \bottomrule
 \end{tabularx}}
 
-With the voice and the eye (none of this has been tried on a walker yet):
+\begin{aviso}Always move both sticks together. Unequal commands make the two motors pull against each other through the chains. Keep the 55 percent power limit of the firmware on a 3S pack, and keep a cell alarm on the battery.\end{aviso}
 
+\begin{optionbox}{opt-run-battery}{Battery voltage: does it work?}{never tried on a robot}
+{\small\zebra\begin{tabularx}{\linewidth}{@{}YY@{}}
+\toprule
+\thd{Do} & \thd{Expect} \\ \midrule
+Connect with the app & volts and percent. 0 V and 0 \% mean that the firmware sees no resistors: look at E-opt 1 \\
+Compare with the meter on the pack & a few tenths of a volt apart is normal \\
+Too far off? Correct \code{BATTERY\_\allowbreak ADC\_\allowbreak MODEL} in \code{olivaw-car/src/config.rs} & the app and the meter agree \\
+\bottomrule
+\end{tabularx}}
+\end{optionbox}
+
+\begin{optionbox}{opt-run-show}{Buzzer and eye: do they work?}{never tried on a robot}
 {\small\zebra\begin{tabularx}{\linewidth}{@{}YY@{}}
 \toprule
 \thd{Do} & \thd{Expect} \\ \midrule
 Switch on & a boot arpeggio; the eye opens \\
-Connect with the app, then walk and stop & a greeting; two beeps when the legs start; the eye narrows as they speed up \\
-Leave it alone & chatter now and then, blinks; the eye gets sleepy after 45 s \\
-Serial monitor (\code{./scripts/monitor.sh} in olivaw-fw), type \code{stats} & whether the display answers, and the timings \\
-Type \code{voice off} or \code{eyes off} & silence, or a dark display (\code{on} brings them back; every boot starts on) \\
+Connect with the app, then walk and stop & a greeting; an "understood" when the legs start; the eye narrows as they speed up \\
+Leave it alone & chatter now and then, blinks; the eye gets sleepy after 45 s and sleeps after 150 s \\
+USB cable in (\code{VIN} wire off), \code{./scripts/monitor.sh} in olivaw-fw, type \code{stats} & whether the display answers, and the timings \\
+Type \code{say happy}, then \code{say alarmed} & that mood, now. \code{help} lists them all \\
+Type \code{voice off} or \code{eyes off} & silence, or a dark display. \code{on} brings them back; every start begins with both on \\
 \bottomrule
 \end{tabularx}}
 
 {\small\zebra\begin{tabularx}{\linewidth}{@{}YY@{}}
 \toprule
 \thd{If} & \thd{Fix} \\ \midrule
-no sound & check the stage against E1; a buzzer is loudest at 1.5 to 2.5 kHz and the motors may drown it \\
-the eye stays dark and \code{stats} says the display does not answer & SDA and SCL swapped, no 3.3 V, or an address other than 0x3C \\
-the picture is shifted two columns with a stripe at one edge & the module is an SH1106, not an SSD1306: see olivaw-eyes \code{docs/04-firmware.md} \\
+no sound & check the little board against E-opt 3. A buzzer is loudest at 1.5 to 2.5 kHz, and the motors may drown it \\
+the eye stays dark and \code{stats} says the display does not answer & \code{SDA} and \code{SCL} swapped, no 3.3 V, or an address other than 0x3C \\
+the picture is shifted two columns, with a stripe at one edge & the display has an SH1106 chip, not an SSD1306: see olivaw-eyes \code{docs/04-firmware.md} \\
 \bottomrule
 \end{tabularx}}
 
-\begin{aviso}Always move both sticks together. Unequal commands make the two motors pull against each other through the chains. Keep the 55 percent power limit of the firmware on a 3S pack, and keep a cell alarm on the battery.\end{aviso}
+\begin{goodbox}\textbf{Test here, before the hull.} After G the display sits in the head and the buzzer under the rear roof.\end{goodbox}
+\end{optionbox}
+
+\begin{optionbox}{opt-run-motion}{Motion sensor: check and record}{never tried on a robot}
+{\small\zebra\begin{tabularx}{\linewidth}{@{}YY@{}}
+\toprule
+\thd{Do} & \thd{Expect} \\ \midrule
+Switch on and keep the robot still for two seconds & it finds its zero. Before that it sends no motion \\
+On the computer: \code{twin record --name first-walk} (\href{https://github.com/Project-Olivaw/olivaw-twin}{olivaw-twin}) & a file in \code{runs/potro/}, and the walk live in the viewer \\
+By hand: nose down, then right side down, then turn it left & pitch goes up, then roll goes up, then \code{imu.gz} is positive \\
+Without a cable: put your Wi-Fi in \code{olivaw-car/secrets.toml} and flash \code{potro,twin,uplink} & \code{twin record --udp --name first-walk} records over Wi-Fi \\
+No \code{imu} in the file & it was never still, or the wires: the robot's log says which \\
+\bottomrule
+\end{tabularx}}
+
+\code{twin} also works without the sensor: it then sends the motors' power, the battery and the events.
+\end{optionbox}
 
 \section{G  Hull}
 
@@ -410,13 +619,46 @@ Do the first run before this: the hull covers the wiring. It comes off again wit
 \buildstep{G1}{Chin}{}{\need{1}{\thumb{part-hull_chin}}{chin}
 \need{2}{\screwpic{8}{Scr8}}{M3\,×\,8}}{g1}{Chin plate against the keel's front face, platform forward. Two screws into the chin inserts.}{6.6cm}
 
+\begin{optionbox}{opt-eye}{Eye display: into the head, before G2}{compiled, never flashed or seen}
+\buildstep{G-opt 1}{Display behind the window}{}{\need{1}{\thumb{part-opt-oled}}{0.96 inch display}
+\need{3}{\thumb{part-opt-m2}}{M2\,×\,3 self-tapping}}{opt-eye-1}{Glue as in G2, but \textbf{without the ice-blue lens}. Unplug the display. In from behind, \textbf{bottom edge first, leaning back}, over the rail; then upright against the posts. Three screws, \textbf{3 mm long: 5 mm come out through the face}. The fourth post, low on the robot's left, ends in the yellow window's hole: hot glue there. Hot glue on all four holds it too.}{5.6cm}
+\end{optionbox}
+
 \buildstep{G2}{Head}{}{\need{1}{\thumb{part-hull_head}}{head}
 \need{2}{\screwpic{8}{Scr8}}{M3\,×\,8}}{g2}{Glue the bezel round the eye window, the ice-blue lens into the window from inside and the yellow status window into its hole. Head on the platform, two screws up from below into the rail.}{6.6cm}
 
-\begin{nota}Optional eye display: a 0.96 inch SSD1306 module goes on the four standoffs behind the window instead of the lens (four M2\,×\,5 self-tapping screws). Its four wires run along the ceiling, out of the open back and down to the deck: SDA to GPIO 32, SCL to GPIO 33, VCC to 3.3 V, GND. With the display fitted the walker is nose heavy: put 6 g of steel (washers) in the speaker box at the tail, or fit the speaker.\end{nota}
+\begin{optionbox}{opt-eye-cable}{Eye display: its cable, before G3}{compiled, never flashed or seen}
+\buildstep{G-opt 2}{Four wires back to the ESP32}{}{}{opt-eye-2}{Sleeve over the four wires. Out of the head's open back on the robot's right, over the deck's front edge, plugs on \code{D32}, \code{D33}, \code{3V3} and \code{GND} as before (E-opt 2). Do it now: the front mass covers the ESP32's front half.}{5.8cm}
+
+\begin{nota}\textbf{The robot is now nose heavy.} It needs weight at the tail: the \hyperlink{opt-box}{box with steel or speaker}, before G4.\end{nota}
+\end{optionbox}
 
 \buildstep{G3}{Front mass}{}{\need{1}{\thumb{part-hull_front}}{front mass}
 \need{2}{\screwpic{12}{Scr12}}{M3\,×\,12}}{g3}{Take out the two front deck screws. Lower the front mass on; two M3\,×\,12 down through the holes in its roof and its tubes, through the deck into the same inserts.}{7.4cm}
+
+\begin{optionbox}{opt-buzzer-tail}{Buzzer: into the tail, before G4}{compiled, never flashed or heard}
+\buildstep{G-opt 3}{Buzzer in its guides}{}{\need{1}{\thumb{part-opt-buzzer}}{KY-006 buzzer}}{opt-buzzer}{Rear mass on its roof. Slide the board down between the two guides until it stops, its can towards the three slots. A dab of hot glue on each guide. Pins on a short edge are in the way of a guide: unsolder them and solder the two wires to the pads.}{6.4cm}
+
+\begin{nota}A bare round buzzer without a board does the same job, but the guides cannot hold it.\end{nota}
+\end{optionbox}
+
+\begin{optionbox}{opt-box}{Tail box with speaker or steel, before G4}{never printed; speaker not driven yet}
+The eye display needs this box: with the speaker in it, or with steel. The steps: \textbf{4} or \textbf{5}, then \textbf{6}; \textbf{7} only with the speaker.
+
+\buildstep{G-opt 4}{Either: speaker in the box}{}{\need{1}{\thumb{part-opt-speaker}}{speaker, 1 W 8 Ohm}
+\need{1}{\thumb{part-opt-box}}{tail box}
+\need{1}{\thumb{part-opt-lid}}{tail box lid}}{opt-box-1}{Glue the speaker on the floor over the opening, face down. The box has no hole for its wires: drill one of 2 mm and close it with hot glue afterwards. Glue the lid on all round, tube down. Air may only pass through the tube.}{6.4cm}
+
+\buildstep{G-opt 5}{Or: steel on the lid}{}{\need{1}{\thumb{part-opt-box}}{tail box}
+\need{1}{\thumb{part-opt-lid}}{tail box lid}}{opt-steel}{Screws, nuts or washers, weighed on a kitchen scale: \textbf{6 g} with the display alone, \textbf{2 g} with display and buzzer. Glue them on the \textbf{inside of the lid}, clear of the tube: the box's floor is open, so loose steel falls out. Then glue the lid on the box.}{5.6cm}
+
+\buildstep{G-opt 6}{Box under the rear roof}{}{\need{2}{\screwpic{6}{Scr6}}{M3\,×\,6}
+\need{2}{\washerpic}{M3 washer}}{opt-box-2}{Rear mass on its roof. The lid's two holes on the two bosses. The screws cut their own thread: turn gently, stop when the head sits. \textbf{Do not leave out the washers:} without them the screws are 0.4 mm too long and press on the thin roof.}{6.4cm}
+
+\buildstep{G-opt 7}{Amplifier, with the speaker only}{}{\need{1}{\thumb{part-opt-amp}}{PAM8403 amplifier}}{opt-box-3}{Foam tape, on the wall above the two screws. After the screws: the board covers one of them. Leave it without power until the firmware can drive it.}{6.0cm}
+
+\begin{goodbox}\textbf{Check after G4:} no wire hangs lower than the box, and turning a crank by hand a full turn, no leg touches it. On the table the robot may rock onto a third foot. If it leans on its nose much more than on its tail, add steel, 2 g at a time.\end{goodbox}
+\end{optionbox}
 
 \buildstep{G4}{Spine and rear mass}{}{\need{1}{\thumb{part-hull_spine}}{spine}
 \need{1}{\thumb{part-hull_rear}}{rear mass}

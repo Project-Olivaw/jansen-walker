@@ -1,6 +1,6 @@
 # Print it
 
-**Sliced. Printed on 25 December 2026: the motor shaft test (fits), both bearing gauges, the pivot test (the insert goes in, the ring turns; its screw still has to go all the way down), the first bar j and bed 06. Not reported yet: a 623ZZ in the first bar j. Everything else has not been printed.**
+**Sliced. Printed on 25 December 2026: the motor shaft test (fits), both bearing gauges, the pivot test (the insert goes in, the ring turns; its screw still has to go all the way down), the first bar j and beds 06, 10 and 11: all orange parts of the four legs. Not reported yet: a 623ZZ in a bar j or bar k. Everything else has not been printed.**
 
 Open a file in [OrcaSlicer](https://github.com/SoftFever/OrcaSlicer), slice, upload, print. The settings are inside, for a Creality Ender-3 V3 KE with a 0.4 mm nozzle; with another printer, pick yours after opening. Print in the order of the numbers, and never scale a part. Grams and times are the slicer's, supports included.
 
@@ -94,7 +94,7 @@ White armour, black spine and details, orange, yellow and ice blue inlays.
 
 ## 7 optional voice
 
-Skip this step if you do not fit the speaker.
+Print this bed if you fit the speaker **or the eye display**: without the speaker, the box carries the steel that balances the display. Neither of them? Skip it. Measure the speaker first: the box is drawn for one of 30 x 20 x 4.5 mm, and a smaller one falls through the opening in its floor.
 
 | File | Parts | Preset | Plastic | Time |
 | --- | --- | --- | --- | --- |
@@ -117,6 +117,6 @@ Skip this step if you do not fit the speaker.
 - `hull_caps`: one file with all four caps.
 - `hull_inlay_number`: the inlays are 0.6 mm thin pieces, glued into pockets in the hull with the side that lay on the bed facing out. They are several loose pieces per file: collect them all.
 - `hull_eye_blank`: leave it out if you fit the eye display.
-- `hull_voice_box`: only for the speaker. The box has to be airtight, so it has thick walls.
+- `hull_voice_box`: for the speaker, or for the steel that balances the eye display. With a speaker it has to be airtight, so it has thick walls.
 
 Made by `olivaw_print/make.py` from [print.toml](print.toml): edit that, then run `./print.sh`. To have the presets in your own OrcaSlicer: close it, then `python3 olivaw_print/orca.py install` (Python 3.11 or newer).

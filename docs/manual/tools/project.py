@@ -5,7 +5,7 @@ SUMMARY = ("POTRO is a four-leg walker with Jansen-linkage legs, two TT gearmoto
            "Vanguard hull. 128 printed pieces, 12 bearings, 58 screws.")
 AUTHOR = "Juan Manuel Young Hoyos"
 HANDLE = "@Youngermaster"
-VERSION = "1.2"
+VERSION = "1.3"
 PLACE_DATE = "Medellín, December 2026"
 REPO = "https://github.com/Project-Olivaw/potro"
 KEYWORDS = "3D printing, Jansen linkage, walking robot, ESP32, heat-set inserts"
@@ -23,8 +23,8 @@ LINKS = [
 ]
 FACTS = [("Pieces", "128 printed (PETG, PLA, TPU), 12 bearings, 58 screws")]     # extra rows on the cover
 
-CONTENT_MODULES = ["content_a", "content_b"]
-SHOT_MODULES = ["shots_a", "shots_b"]
+CONTENT_MODULES = ["content_a", "content_b", "content_opt"]     # content_opt: placed by the other two
+SHOT_MODULES = ["shots_a", "shots_b", "shots_opt"]
 
 # part-name prefix -> colour, first match wins (screws, washers, inserts and bearings come from the kit).
 # Printed parts take the brand's spool colours (olivaw-makerkit/docs/brand.md, section 5): white
@@ -47,6 +47,8 @@ COLORS = [
     ("pcb_esp32", "mask_black"), ("blk_esp32_can", "shield"), ("hdr_", "plastic_black"),
     ("pcb_buck", "mask_green"), ("blk_buck_coil", "plastic_black"), ("blk_", "plastic_grey"),
     ("swt_", "plastic_black"), ("bat_", "wrap_grey"),
+    ("opt_box", "print_black"), ("opt_lid", "print_black"), ("opt_steel", "steel"), ("opt_m2", "steel"),
+    ("opt_sleeve", "rubber"),
 ]
 
 

@@ -31,7 +31,10 @@ flashed or heard.
 | NPN transistor (2N2222, S8050 or BC337) | 1 | buzzer driver | to find |
 | 1N4148 diode | 1 | across a magnetic buzzer | to find |
 | Resistors 1 kOhm, 10 kOhm, 33 Ohm; capacitor 10 uF | 1 each | buzzer driver: base, base pull-down, series, decoupling | to find |
-| 0.96 inch OLED, SSD1306, I2C, 128 x 64 | 1 owned | the eye, I2C0 on GPIO 32 / 33, address 0x3C | controller (SSD1306 or SH1106) `[measure]`; four M2 x 5 self-tapping screws |
+| 0.96 inch OLED, SSD1306, I2C, 128 x 64 | 1, none free | the eye, I2C0 on GPIO 32 / 33, address 0x3C | six are owned, all planned for other robots: buy one or take one of those. Controller (SSD1306 or SH1106) `[measure]`; no pin header; three M2 x 3 self-tapping screws |
+| GY-6500 board (MPU-6500) | 1 | motion sensor for recordings, I2C1 on GPIO 21 / 26 | optional; no holder in the CAD, taped on the deck; feature `twin` |
+| Braided sleeve, 4 mm | 10 cm | round the display's four wires | optional; the hull's mass budget counts it in every build (1 g) |
+| Steel: screws, nuts or washers | 6 g, or 2 g with the buzzer | in the tail box, balances the display | only with the display and without the speaker |
 | PAM8403 amplifier module | 1 owned | the full voice, later | not driven yet: the car firmware has only the buzzer back end |
 | Speaker | 1 owned | the full voice, later | for the speaker box; size `[measure]` |
 
@@ -82,8 +85,8 @@ reverse. The ESP32-S2 Mini boards cannot be used with that firmware because the 
 | M3 x 12 | 4 more | hull: the 4 deck screws again, through the masses' 4 mm feet (the deck's M3 x 8 come out) |
 | M3 x 6 | 4 | L298N |
 | M3 washer | 24 and spares | one under each pivot, post and crank pin screw head (not on the crank axles) |
-| M3 x 6 self-tapping | 2 | optional: the speaker box lid, into the rear mass's bosses |
-| M2 x 5 self-tapping | 4 | optional: the 0.96 inch display, into the head's standoffs |
+| M3 x 6, each with an M3 washer | 2 | optional: the tail box's lid, into the rear mass's bosses (printed holes). Without the washer they are 0.4 mm too long |
+| M2 x 3 self-tapping | 3 | optional: the 0.96 inch display, into the head's posts (hot glue on the fourth). M2 x 5 comes out through the face |
 
 The lengths at the pivots follow the CAD, which moved the insert collars (see
 `cad/CAD_REPORT.md`, item 6). The mechanism takes 52 screws and 52 inserts; the Vanguard hull adds
@@ -116,7 +119,7 @@ slices without supports and without a warning (`cad/hull/slicecheck.py`); none h
 | --- | --- | --- | --- |
 | White | ELEGOO PLA+ white | 49 g | the Vanguard armour: front and rear masses, head; the name and model plates (pause at 1.6 mm, swap to orange for the letters) |
 | Orange | ELEGOO PLA+ orange | 85 g | legs (bar_k, bar_j, bar_c, bar_f, triangles), the chevron and pinstripe inlays |
-| Black | PETG black and ELEGOO PLA+ black | 263 g | keel and deck (replace the Fusion chassis and deck), battery tray, spacer, motor clamps, drive, chain; spine, chin, mast, bezel, caps, small inlays (+ 7 g for the optional speaker box) |
+| Black | PETG black and ELEGOO PLA+ black | 263 g | keel and deck (replace the Fusion chassis and deck), battery tray, spacer, motor clamps, drive, chain; spine, chin, mast, bezel, caps, small inlays (+ 7 g for the optional tail box: speaker or steel) |
 | Ice blue | ELEGOO matte PLA | 0.8 g | the blank eye lens (left out when the display is fitted) |
 | Yellow | ELEGOO matte PLA | under 0.1 g | status window, hazard inlay |
 | TPU | black TPU 95A | 5.6 g | foot pads |

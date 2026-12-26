@@ -5,7 +5,7 @@
 # chassis.stl and deck.stl are replaced by hull_keel and hull_deck. chain_link.stl is a single spare link.
 
 max_hours = 7
-status = "**Sliced. Printed on 25 December 2026: the motor shaft test (fits), both bearing gauges, the pivot test (the insert goes in, the ring turns; its screw still has to go all the way down), the first bar j and bed 06. Not reported yet: a 623ZZ in the first bar j. Everything else has not been printed.**"
+status = "**Sliced. Printed on 25 December 2026: the motor shaft test (fits), both bearing gauges, the pivot test (the insert goes in, the ring turns; its screw still has to go all the way down), the first bar j and beds 06, 10 and 11: all orange parts of the four legs. Not reported yet: a 623ZZ in a bar j or bar k. Everything else has not been printed.**"
 
 [steps]
 "1 fit tests" = """Try these on the real parts before you print anything else. Print one more file with them: [orange-pla/first-bar-j.3mf](orange-pla/first-bar-j.3mf), one bar j alone, 11 minutes, 3 g. It is a part of the robot and the test of the small bearing's seat.
@@ -28,7 +28,7 @@ With another printer or another plastic, print the gauge first: [orange-pla/bear
 "4 rest of the drive and legs" = "The other three corners and legs, the motor clamps and the first chain."
 "5 deck and second chain" = "Measure the boards and the battery first: the deck and the tray are drawn from typical sizes."
 "6 hull" = "White armour, black spine and details, orange, yellow and ice blue inlays."
-"7 optional voice" = "Skip this step if you do not fit the speaker."
+"7 optional voice" = "Print this bed if you fit the speaker **or the eye display**: without the speaker, the box carries the steel that balances the display. Neither of them? Skip it. Measure the speaker first: the box is drawn for one of 30 x 20 x 4.5 mm, and a smaller one falls through the opening in its floor."
 
 [[part]]
 stl = "cad/stl/0-test-fits/fit_bearing.stl"
@@ -410,7 +410,7 @@ spool = "black PLA+"
 use = "strong"
 step = "7 optional voice"
 optional = true
-note = "only for the speaker. The box has to be airtight, so it has thick walls."
+note = "for the speaker, or for the steel that balances the eye display. With a speaker it has to be airtight, so it has thick walls."
 
 [[part]]
 stl = "cad/stl/1-body/hull_voice_lid.stl"

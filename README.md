@@ -111,10 +111,10 @@ and `olivaw-pilot` drives it over BLE.
 - Keep the firmware's 55 percent duty cap on a 3S pack; the TT motors are 3 to 6 V parts.
 - Power wiring, the buck, the bulk capacitor and the battery divider are the same as the car:
   see `../P-Olivaw-Second-Brain/Hardware/Power and the 3S pack.md`.
-- Optional droid voice and eye: build `olivaw-fw` with `--features voice,eyes`
-  (`./scripts/flash.sh voice,eyes`). A passive buzzer through a transistor stage on GPIO 4 and a
-  0.96 inch SSD1306 on GPIO 32 (SDA) and 33 (SCL); wiring in the manual, step E1, the parts in
-  [`hardware/bom.md`](hardware/bom.md). Events, console mutes and timing:
+- Optional droid voice and eye: build `olivaw-fw` with `--features potro,voice,eyes`
+  (`./scripts/flash.sh potro,voice,eyes`). A passive buzzer through a transistor stage on GPIO 4 and a
+  0.96 inch SSD1306 on GPIO 32 (SDA) and 33 (SCL). All options, with parts, wiring and steps: the
+  [manual](docs/manual/README.md#choose-your-options), page "Choose your options" and its yellow squares. Events, console mutes and timing:
   [olivaw-fw `docs/voice-and-eyes.md`](https://github.com/Project-Olivaw/olivaw-fw/blob/master/docs/voice-and-eyes.md).
   Compiled, never flashed.
 

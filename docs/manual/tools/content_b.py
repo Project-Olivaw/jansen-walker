@@ -1,4 +1,7 @@
-"""Manual content, second half: the seven builds, wiring and first run."""
+"""Manual content, second half: the seven builds, wiring and first run. The optional builds are in content_opt.py; here is
+only their place."""
+import content_opt as opt
+
 BLOCKS = [
     ("h", "A  Drive unit"),
     ("step", "A1", "Couplers on a motor", "x 2", [(1, "motor"), (2, "coupler")], "a1",
@@ -84,35 +87,25 @@ BLOCKS = [
         ["GPIO 22", "`ENA`", "GPIO 23", "`ENB`"],
         ["GPIO 16", "`IN1`", "GPIO 18", "`IN3`"],
         ["GPIO 17", "`IN2`", "GPIO 19", "`IN4`"]]),
-    ("note", "Take the two jumpers off `ENA` and `ENB`. Battery voltage sensing on GPIO 34 (100 k and 22 k divider) "
-             "is optional and is the same as on the Olivaw car."),
-    ("p", "Optional voice and eye. Wire them now if you will fit them: the hull covers the deck. The firmware needs "
-          "its `voice` and `eyes` features (see First run)."),
-    ("table", ["Part", "Wire"], [
-        ["NPN transistor", "base to GPIO 4 through 1 kOhm, 10 kOhm from base to `GND`, emitter to `GND`"],
-        ["Buzzer", "plus to buck `OUT+` (5 V) through 33 Ohm, minus to the transistor's collector"],
-        ["1N4148 diode", "across the buzzer: stripe (cathode) to the 5 V side, the other end to the collector"],
-        ["10 uF capacitor", "across 5 V and `GND`, next to the stage"],
-        ["Eye display, four wires", "`SDA` to GPIO 32, `SCL` to GPIO 33, `VCC` to ESP32 `3V3`, `GND` to ESP32 `GND`"]]),
-    ("note", "Measure the buzzer before wiring it: 10 to 50 Ohm between its pins is a magnetic element and needs the "
-             "transistor and the diode; open is a piezo: leave the diode out and put 1 kOhm across it. Never wire a "
-             "buzzer straight to a GPIO. Its ground goes back to the ESP32's `GND` pin, not through the motor wiring. "
-             "On the KY-006 use `S` and `-`; check its pinout with the meter `[measure]`."),
+    ("note", "Take the two jumpers off `ENA` and `ENB`."),
+    opt.PINS, opt.BATTERY, opt.EYE_WIRES, opt.BUZZER, opt.MOTION, opt.SPEAKER,
     ("step", "E2", "Deck on", "", [(4, "M3x8")], "e2", "Motor wires up to the L298N, then four screws in the corners.", 8.0),
 
     ("h", "F  Battery"),
     ("step", "F1", "Battery tray", "", [(1, "tray"), (4, "M3x8")], "f1", "Robot on its back. Four screws.", 7.6),
+    opt.SPACER,
     ("step", "F2", "Spacer and battery", "", [(1, "bspacer"), (1, "battery")], "f2",
      "Thread the strap through the two slots in the tray floor. Push the 2 mm spacer in from the rear against the "
      "tray's front wall, then slide the pack in behind it and close the strap.", 7.0),
-    ("note", "The spacer moves the pack 1 mm back, which balances the hull over the feet. With the speaker box of the "
-             "optional voice fitted and no eye display, leave the spacer out: the box's grams do the same job from the "
-             "tail."),
+    ("note", "The spacer moves the pack 1 mm back, which balances the hull over the feet."),
 
     ("h", "First run"),
-    ("p", "Firmware: [olivaw-fw](https://github.com/Project-Olivaw/olivaw-fw) (`./scripts/flash.sh`; with the "
-          "voice and the eye, `./scripts/flash.sh voice,eyes`). "
+    ("p", "Firmware: [olivaw-fw](https://github.com/Project-Olivaw/olivaw-fw) (`./scripts/flash.sh potro`). "
+          "`potro` is this robot's own build: both motors always get the same power, the middle of the two sticks. "
           "App: [olivaw-pilot](https://github.com/Project-Olivaw/olivaw-pilot)."),
+    ("warn", "**Never two 5 V at once.** Take the buck's wire off the ESP32's `VIN` before you plug in the USB cable, every time, and put it "
+             "back afterwards."),
+    opt.FIRMWARE,
     ("table", ["Step", "Do", "Expect"], [
         ["1", "Put the robot on a box so the feet hang free. Switch on", "ESP32 LED on, nothing moves"],
         ["2", "Connect with the app. Both sticks forward, gently, the same amount", "the legs walk forward"],
@@ -125,34 +118,23 @@ BLOCKS = [
          "[`docs/bench`](../bench/README.md) says how to measure them"],
         ["a chain clicks or jumps", "chain too loose or dots not aligned: see A3"],
         ["it stalls on carpet", "too heavy for the motors: try a lighter battery"]]),
-    ("p", "With the voice and the eye (none of this has been tried on a walker yet):"),
-    ("table", ["Do", "Expect"], [
-        ["Switch on", "a boot arpeggio; the eye opens"],
-        ["Connect with the app, then walk and stop", "a greeting; two beeps when the legs start; the eye narrows as they speed up"],
-        ["Leave it alone", "chatter now and then, blinks; the eye gets sleepy after 45 s"],
-        ["Serial monitor (`./scripts/monitor.sh` in olivaw-fw), type `stats`", "whether the display answers, and the timings"],
-        ["Type `voice off` or `eyes off`", "silence, or a dark display (`on` brings them back; every boot starts on)"]]),
-    ("table", ["If", "Fix"], [
-        ["no sound", "check the stage against E1; a buzzer is loudest at 1.5 to 2.5 kHz and the motors may drown it"],
-        ["the eye stays dark and `stats` says the display does not answer", "SDA and SCL swapped, no 3.3 V, or an address other than 0x3C"],
-        ["the picture is shifted two columns with a stripe at one edge", "the module is an SH1106, not an SSD1306: see olivaw-eyes `docs/04-firmware.md`"]]),
     ("warn", "Always move both sticks together. Unequal commands make the two motors pull against each other through the "
              "chains. Keep the 55 percent power limit of the firmware on a 3S pack, and keep a cell alarm on the battery."),
+    opt.RUN_BATTERY, opt.RUN_SHOW, opt.RUN_MOTION,
 
     ("h", "G  Hull"),
     ("p", "Do the first run before this: the hull covers the wiring. It comes off again with ten screws."),
     ("step", "G1", "Chin", "", [(1, "chin"), (2, "M3x8")], "g1",
      "Chin plate against the keel's front face, platform forward. Two screws into the chin inserts.", 6.6),
+    opt.EYE,
     ("step", "G2", "Head", "", [(1, "head"), (2, "M3x8")], "g2",
      "Glue the bezel round the eye window, the ice-blue lens into the window from inside and the yellow status "
      "window into its hole. Head on the platform, two screws up from below into the rail.", 6.6),
-    ("note", "Optional eye display: a 0.96 inch SSD1306 module goes on the four standoffs behind the window instead "
-             "of the lens (four M2 x 5 self-tapping screws). Its four wires run along the ceiling, out of the open back "
-             "and down to the deck: SDA to GPIO 32, SCL to GPIO 33, VCC to 3.3 V, GND. With the display fitted the "
-             "walker is nose heavy: put 6 g of steel (washers) in the speaker box at the tail, or fit the speaker."),
+    opt.EYE_CABLE,
     ("step", "G3", "Front mass", "", [(1, "front"), (2, "M3x12")], "g3",
      "Take out the two front deck screws. Lower the front mass on; two M3 x 12 down through the holes in its roof "
      "and its tubes, through the deck into the same inserts.", 7.4),
+    opt.BUZZER_TAIL, opt.BOX,
     ("step", "G4", "Spine and rear mass", "", [(1, "spine"), (1, "rear"), (2, "M3x12")], "g4",
      "Push the spine's front end into the slot in the front mass. Take out the two rear deck screws. Set the rear mass "
      "down just behind its place and slide it forward over the spine's rear end, then two M3 x 12 as in G3.", 7.4),
