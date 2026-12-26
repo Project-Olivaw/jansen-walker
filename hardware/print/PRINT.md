@@ -1,6 +1,6 @@
 # Print it
 
-**Sliced. Printed on 25 December 2026: the motor shaft test (fits), both bearing gauges, the pivot test (the insert goes in, the ring turns; its screw still has to go all the way down), the first bar j and beds 06, 10 and 11: all orange parts of the four legs. Not reported yet: a 623ZZ in a bar j or bar k. Everything else has not been printed.**
+**Sliced. Printed on 25 December 2026: the motor shaft test (fits), the bearing seat of the keel and the pin spacers of bed 01 (all fit), both bearing gauges, the pivot test (the insert goes in, the ring turns; its screw still has to go all the way down), the first bar j and beds 06, 10 and 11: all orange parts of the four legs. Not reported yet: a 623ZZ in a bar j or bar k. Everything else has not been printed.**
 
 Open a file in [OrcaSlicer](https://github.com/SoftFever/OrcaSlicer), slice, upload, print. The settings are inside, for a Creality Ender-3 V3 KE with a 0.4 mm nozzle; with another printer, pick yours after opening. Print in the order of the numbers, and never scale a part. Grams and times are the slicer's, supports included.
 

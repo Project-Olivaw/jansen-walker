@@ -120,8 +120,8 @@ and `olivaw-pilot` drives it over BLE.
 
 ## Not done yet
 
-- The prints. The fit tests and the orange parts of the first leg are printed (25 December 2026): a real 627ZZ fits a 22.25 mm seat in black
-  PETG, a real 623ZZ is tight at 10.25 and loose at 10.40 in orange PLA+, so its seat is 10.30, and the motor's
+- The prints. The fit tests and the orange parts of all four legs are printed (25 December 2026): a real 627ZZ fits the 22.25 mm seat in black
+  PETG, on the gauge and in the piece cut from the keel, a real 623ZZ is tight at 10.25 and loose at 10.40 in orange PLA+, so its seat is 10.30, and the motor's
   shaft fits its socket. The first pivot turns; its play is judged once the screw is all the way down.
 - Measured motor torque. With the hull the walker is about 902 g and the torque margin 1.385
   (1.52 without it); both rest on a quoted stall figure. See `hardware/cad/CAD_REPORT.md` and the
@@ -135,3 +135,19 @@ and `olivaw-pilot` drives it over BLE.
   `eyes`) but has not been flashed, heard or seen. The PAM8403 amplifier and the speaker are not
   driven yet: their back end is not ported to the car firmware's esp-hal 1.1.
 - Steering (version 2): see the last section of `docs/reverse-engineering.md`.
+
+## Licence and credit
+
+You may build POTRO, change it, share it and sell it, under the [CERN Open Hardware Licence v2, permissive](LICENSE). In short, the licence itself decides:
+
+- **Keep the credit.** The [`NOTICE`](NOTICE) stays with copies and with changed versions, and you add a line that says what you changed and when.
+- **Products too.** Whoever gets a robot or a kit made from this must be able to find that notice: on the product's page, in its manual or on the box.
+
+The line to copy:
+
+> Based on P.O.T.R.O. by Juan Manuel Young Hoyos, Project Olivaw: https://github.com/Project-Olivaw/potro
+
+If you post a video or a remix, please put the line where people see it. I would love to see what you build.
+
+The leg is Theo Jansen's linkage. The idea of this walker comes from two short clips of another maker's robot ([what we saw in them](docs/reverse-engineering.md)); their stills, the fonts, the vendored
+figure kit and the Olivaw logo are not covered by this licence, see [`NOTICE`](NOTICE).

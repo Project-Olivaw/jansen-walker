@@ -5,7 +5,7 @@
 # chassis.stl and deck.stl are replaced by hull_keel and hull_deck. chain_link.stl is a single spare link.
 
 max_hours = 7
-status = "**Sliced. Printed on 25 December 2026: the motor shaft test (fits), both bearing gauges, the pivot test (the insert goes in, the ring turns; its screw still has to go all the way down), the first bar j and beds 06, 10 and 11: all orange parts of the four legs. Not reported yet: a 623ZZ in a bar j or bar k. Everything else has not been printed.**"
+status = "**Sliced. Printed on 25 December 2026: the motor shaft test (fits), the bearing seat of the keel and the pin spacers of bed 01 (all fit), both bearing gauges, the pivot test (the insert goes in, the ring turns; its screw still has to go all the way down), the first bar j and beds 06, 10 and 11: all orange parts of the four legs. Not reported yet: a 623ZZ in a bar j or bar k. Everything else has not been printed.**"
 
 [steps]
 "1 fit tests" = """Try these on the real parts before you print anything else. Print one more file with them: [orange-pla/first-bar-j.3mf](orange-pla/first-bar-j.3mf), one bar j alone, 11 minutes, 3 g. It is a part of the robot and the test of the small bearing's seat.
