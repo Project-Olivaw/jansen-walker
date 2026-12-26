@@ -33,7 +33,7 @@ def tex(s):
         else:
             url = m.group(4)
             if url.startswith("../"):
-                url = PJ.REPO + "/blob/%s/" % getattr(PJ, "BRANCH", "master") + url.replace("../", "")
+                url = PJ.REPO + "/blob/%s/" % getattr(PJ, "BRANCH", "master") + os.path.normpath(os.path.join("docs/manual", url))
             if url.startswith("#"):
                 out.append(r"\hyperlink{%s}{%s}" % (url[1:], tex(m.group(3))))
             else:

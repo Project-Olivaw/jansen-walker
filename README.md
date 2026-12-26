@@ -9,8 +9,7 @@
 > young horse, which is how it steps: the diagonal legs move in pairs.
 
 POTRO (formerly `jansen-walker`) is a 3D printed four-leg walker with Jansen-linkage legs, two TT
-gearmotors and two printed chains, reverse engineered from the clips in `../inspo/linkage.mp4` and
-`../inspo/linkage-2.mp4` and adapted to parts already on the bench.
+gearmotors and two printed chains, designed around parts that were already on the bench.
 
 ![POTRO with its Vanguard hull, as it will be printed: white armour, black spine and keel, orange legs](docs/design/img/hull-hero.png)
 
@@ -42,7 +41,7 @@ steps is in [`PRINT_ORDER.md`](hardware/cad/PRINT_ORDER.md). What has been print
 | [`docs/manual/`](docs/manual/README.md) | Assembly manual with step pictures, fit tests and wiring ([PDF](docs/manual/potro-assembly-manual.pdf)) |
 | [`video/`](video/README.md) | The YouTube build tutorial as a Remotion project: storyboard, shot list, overlays, thumbnail. Current render: [`video/dist/potro-tutorial.mp4`](video/dist/potro-tutorial.mp4) (placeholders until the footage is in) |
 | [`docs/figures/`](docs/figures/) | The explanatory figures (one leg and its foot path, the drive unit, the wiring): sources, live pages and the stills in the manual |
-| [`docs/reverse-engineering.md`](docs/reverse-engineering.md) | How the reference robot works and what this version changes |
+| [`docs/first-design.md`](docs/first-design.md) | How the walker works, and why it is built like this |
 | [`hardware/params.toml`](hardware/params.toml) | Single source of truth for dimensions, parts and masses |
 | [`hardware/bom.md`](hardware/bom.md) | Parts, driver choice, fastener counts |
 | [`hardware/print/`](hardware/print/PRINT.md) | Ready OrcaSlicer beds in printing order, with grams and times, made from `print.toml` |
@@ -134,7 +133,7 @@ and `olivaw-pilot` drives it over BLE.
 - The optional eye display and buzzer voice: the firmware is in `olivaw-fw` (features `voice` and
   `eyes`) but has not been flashed, heard or seen. The PAM8403 amplifier and the speaker are not
   driven yet: their back end is not ported to the car firmware's esp-hal 1.1.
-- Steering (version 2): see the last section of `docs/reverse-engineering.md`.
+- Steering (version 2): see the last section of `docs/first-design.md`.
 
 ## Licence and credit
 
@@ -149,5 +148,4 @@ The line to copy:
 
 If you post a video or a remix, please put the line where people see it. I would love to see what you build.
 
-The leg is Theo Jansen's linkage. The idea of this walker comes from two short clips of another maker's robot ([what we saw in them](docs/reverse-engineering.md)); their stills, the fonts, the vendored
-figure kit and the Olivaw logo are not covered by this licence, see [`NOTICE`](NOTICE).
+The leg uses the proportions that Theo Jansen published for his Strandbeest. The fonts and the vendored figure kit keep their own licences, and the Olivaw name and logo are reserved: see [`NOTICE`](NOTICE).

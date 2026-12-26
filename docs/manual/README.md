@@ -85,7 +85,7 @@ The display without weight at the tail comes out at 0.3 mm **outside**: the robo
 | What | Where | Why nothing happens with it |
 | --- | --- | --- |
 | Pocket for a hall sensor, with a slot for its wires | keel, inside both side walls, 15 mm from the rear axle | meant for steering. No pin and no firmware, and the magnet pocket in the coupler does not face it |
-| Steering: one motor for each side | both motors, the couplers | a second version: other couplers, two sensors and new firmware ([notes](../reverse-engineering.md)) |
+| Steering: one motor for each side | both motors, the couplers | a second version: other couplers, two sensors and new firmware ([notes](../first-design.md)) |
 | Pins `D13`, `D14`, `D35` | ESP32 | kept free for the amplifier and a sound player; no code uses them |
 | Pins `D25`, `D27` | ESP32 | a lidar on the Olivaw car. POTRO has no place for one |
 | Mast with a slot in its head | rear mass (G5) | decoration: no sensor and no wire goes in |

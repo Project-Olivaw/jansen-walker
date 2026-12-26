@@ -44,7 +44,7 @@ are drawn here at real size: hold a screw against the page.
 \bottomrule
 \end{tabularx}}
 
-\begin{goodbox}\textbf{For a first build: only the battery voltage.} It protects the pack, and the normal firmware reads it already. Leave the rest until the robot walks: every gram costs torque, and the motors are not measured yet (\href{https://github.com/Project-Olivaw/potro/blob/master/bench/README.md}{\code{docs/bench}}). To measure the walk, add the motion sensor. Waiting costs little: the hull comes off with ten screws, its rear mass alone with three, and its guides, posts and bosses are in the normal prints. Only a \textbf{glued} ice-blue lens (step G2) cannot be undone. If a display may come later, hold the lens with tape from inside.\end{goodbox}
+\begin{goodbox}\textbf{For a first build: only the battery voltage.} It protects the pack, and the normal firmware reads it already. Leave the rest until the robot walks: every gram costs torque, and the motors are not measured yet (\href{https://github.com/Project-Olivaw/potro/blob/master/docs/bench/README.md}{\code{docs/bench}}). To measure the walk, add the motion sensor. Waiting costs little: the hull comes off with ten screws, its rear mass alone with three, and its guides, posts and bosses are in the normal prints. Only a \textbf{glued} ice-blue lens (step G2) cannot be undone. If a display may come later, hold the lens with tape from inside.\end{goodbox}
 
 Where each one comes back:
 
@@ -85,7 +85,7 @@ The display without weight at the tail comes out at 0.3 mm \textbf{outside}: the
 \toprule
 \thd{What} & \thd{Where} & \thd{Why nothing happens with it} \\ \midrule
 Pocket for a hall sensor, with a slot for its wires & keel, inside both side walls, 15 mm from the rear axle & meant for steering. No pin and no firmware, and the magnet pocket in the coupler does not face it \\
-Steering: one motor for each side & both motors, the couplers & a second version: other couplers, two sensors and new firmware (\href{https://github.com/Project-Olivaw/potro/blob/master/reverse-engineering.md}{notes}) \\
+Steering: one motor for each side & both motors, the couplers & a second version: other couplers, two sensors and new firmware (\href{https://github.com/Project-Olivaw/potro/blob/master/docs/first-design.md}{notes}) \\
 Pins \code{D13}, \code{D14}, \code{D35} & ESP32 & kept free for the amplifier and a sound player; no code uses them \\
 Pins \code{D25}, \code{D27} & ESP32 & a lidar on the Olivaw car. POTRO has no place for one \\
 Mast with a slot in its head & rear mass (G5) & decoration: no sensor and no wire goes in \\
@@ -296,7 +296,7 @@ No option needs a heat-set insert. Two places look as if they did. Leave them em
 
 \begin{center}\includegraphics[width=0.62\linewidth]{a3-dots}\end{center}
 
-\begin{nota}Why one tooth: feet that are on the floor together move at different speeds, so some slide, and sliding costs torque. With the rear axle one tooth (36 degrees) behind, they slide about four times less. It does not matter which motor becomes the front one. One tooth \textbf{inwards} is worse than none. Calculated and simulated, not measured yet: \href{https://github.com/Project-Olivaw/potro/blob/master/bench/README.md}{\code{docs/bench}}.\end{nota}
+\begin{nota}Why one tooth: feet that are on the floor together move at different speeds, so some slide, and sliding costs torque. With the rear axle one tooth (36 degrees) behind, they slide about four times less. It does not matter which motor becomes the front one. One tooth \textbf{inwards} is worse than none. Calculated and simulated, not measured yet: \href{https://github.com/Project-Olivaw/potro/blob/master/docs/bench/README.md}{\code{docs/bench}}.\end{nota}
 
 \section{B  Keel}
 
@@ -553,7 +553,7 @@ To test the buzzer with the USB cable in, \code{VIN} free as above and the batte
 the motors hum and the legs do not move & the motors fight each other: swap the two wires of \textbf{one} motor at the L298N \\
 it walks backward & swap the wires of \textbf{both} motors \\
 one leg is out of step & that crank is half a turn off: see B6 \\
-it stops at the same point of every turn & look at B6 from the side: both chains one tooth back? Then the motors: \href{https://github.com/Project-Olivaw/potro/blob/master/bench/README.md}{\code{docs/bench}} says how to measure them \\
+it stops at the same point of every turn & look at B6 from the side: both chains one tooth back? Then the motors: \href{https://github.com/Project-Olivaw/potro/blob/master/docs/bench/README.md}{\code{docs/bench}} says how to measure them \\
 a chain clicks or jumps & chain too loose or dots not aligned: see A3 \\
 it stalls on carpet & too heavy for the motors: try a lighter battery \\
 \bottomrule
